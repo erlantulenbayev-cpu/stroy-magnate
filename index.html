@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Stroy Magnate — VIP Construction Empire</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg-dark: #080a0f;
+    --bg-card: #111520;
+    --bg-card-hover: #181e2e;
+    --gold-main: #f59e0b;
+    --gold-light: #fcd34d;
+    --gold-dark: #b45309;
+    --emerald: #10b981;
+    --emerald-light: #34d399;
+    --danger: #ef4444;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-gold: rgba(245, 158, 11, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #161d2f 0%, #080a0f 65%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 118px;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 6px;
+    gap: 8px;
+  }
+
+  .company-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    max-width: 65%;
+  }
+
+  .company-pill span.flag { font-size: 16px; }
+  .company-pill span.cname {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--gold-light);
+  }
+
+  .lang-btn {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* VIP BANK CARD */
+  .vip-card-wrap {
+    padding: 6px 14px 10px;
+  }
+
+  .vip-bank-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #1a1f2e 0%, #0d1018 55%, #231a0c 100%);
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .vip-bank-card::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 210px;
+    height: 210px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .chip-and-circles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .emv-chip {
+    width: 34px;
+    height: 24px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #fcd34d, #b45309);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    position: relative;
+  }
+
+  .mc-circles {
+    display: flex;
+    align-items: center;
+  }
+
+  .mc-circles span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .mc-circles span:first-child { background: #ef4444; opacity: 0.9; }
+  .mc-circles span:last-child { background: #f59e0b; margin-left: -7px; opacity: 0.9; }
+
+  .contract-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .balance-value {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .card-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .income-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-line {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--emerald-light);
+  }
+
+  .rank-info {
+    text-align: right;
+  }
+
+  .rank-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .rank-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* TAB CONTENT */
+  .tab-panel {
+    display: none;
+    padding: 4px 14px 16px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WORLD / CLICKER TAB */
+  .boost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ad-boost-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.35));
+    border: 1px solid var(--gold-main);
+    color: var(--gold-light);
+    padding: 9px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .ad-boost-btn:active { transform: scale(0.97); }
+  .ad-boost-btn.active-boost {
+    background: linear-gradient(90deg, #059669, #10b981);
+    border-color: #6ee7b7;
+    color: #fff;
+  }
+
+  .city-shortcut-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-main);
+    padding: 9px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* CLICKER ARENA + INVESTOR DRONE */
+  .clicker-arena {
+    position: relative;
+    height: 225px;
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.14) 0%, rgba(17, 21, 32, 0.92) 72%);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+
+  .globe-orb {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fcd34d 0%, #d97706 55%, #78350f 100%);
+    box-shadow: 0 0 38px rgba(245, 158, 11, 0.45), inset 0 -10px 20px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    transition: transform 0.08s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .clicker-arena:active .globe-orb {
+    transform: scale(0.92);
+  }
+
+  .tap-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.4px;
+    z-index: 2;
+  }
+
+  /* INVESTOR DRONE FLYING OBJECT */
+  .investor-drone {
+    position: absolute;
+    top: 14px;
+    left: -170px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1.5px solid var(--gold-main);
+    padding: 6px 11px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
+    cursor: pointer;
+    animation: dronePatrol 14s linear infinite;
+  }
+
+  .investor-drone:active {
+    transform: scale(0.94);
+  }
+
+  .drone-icon {
+    font-size: 20px;
+    animation: droneHover 0.8s ease-in-out infinite alternate;
+  }
+
+  .drone-tag {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .drone-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .drone-sub {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--emerald-light);
+  }
+
+  @keyframes dronePatrol {
+    0% { left: -180px; top: 14px; }
+    25% { left: 25%; top: 24px; }
+    50% { left: 55%; top: 12px; }
+    75% { left: 82%; top: 22px; }
+    100% { left: 112%; top: 14px; }
+  }
+
+  @keyframes droneHover {
+    from { transform: translateY(-2px); }
+    to { transform: translateY(2px); }
+  }
+
+  .float-cash {
+    position: absolute;
+    color: var(--emerald-light);
+    font-weight: 900;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 6;
+    animation: floatUp 0.85s ease-out forwards;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-65px) scale(1.2); }
+  }
+
+  /* ACTIVE BUILDING PROJECT CARD */
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 14px;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .project-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .project-reward {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--emerald-light);
+    background: rgba(16, 185, 129, 0.14);
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+
+  .tower-visual {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 76px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-bottom: 3px solid var(--gold-dark);
+    gap: 3px;
+  }
+
+  .floor-block {
+    width: 68%;
+    height: 11px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #d97706, #fcd34d, #d97706);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    animation: popFloor 0.2s ease;
+  }
+
+  @keyframes popFloor {
+    from { transform: scaleX(0.6); opacity: 0.4; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  .build-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .primary-gold-btn {
+    flex: 1;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #080a0f;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  }
+
+  .primary-gold-btn:active { transform: scale(0.98); }
+
+  .ad-instant-btn {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid var(--emerald);
+    color: var(--emerald-light);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* SECTION HEADERS & LIST ITEMS */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 6px 0 10px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .item-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .item-card.gold-border {
+    border-color: var(--border-gold);
+    background: linear-gradient(135deg, #131826, #1c1914);
+  }
+
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex: 1;
+  }
+
+  .item-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+  }
+
+  .item-info h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .item-info p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  .item-info .green-tag {
+    color: var(--emerald-light);
+    font-weight: 700;
+    font-size: 11.5px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .action-btn {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #080a0f;
+    border: none;
+    border-radius: 11px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .action-btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .action-btn.owned {
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--emerald-light);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  /* MY CITY SHOWCASE */
+  .city-showcase {
+    background: linear-gradient(180deg, #101626 0%, #0b0e17 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .city-skyline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    min-height: 92px;
+    padding: 10px 8px 6px;
+    background: radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.16), transparent 70%);
+    border-bottom: 2px solid var(--gold-main);
+    border-radius: 12px;
+    margin: 8px 0 10px;
+    flex-wrap: wrap;
+  }
+
+  .skyline-bldg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 26px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .skyline-bldg span {
+    font-size: 9.5px;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  /* LEADERBOARD FILTERS */
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .filter-pill {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .filter-pill.active {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: var(--gold-main);
+    color: var(--gold-light);
+  }
+
+  .rank-row {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .rank-row.top1 {
+    border-color: var(--gold-main);
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(17, 21, 32, 0.95));
+  }
+
+  .rank-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    margin-right: 10px;
+  }
+
+  .rank-row.top1 .rank-num {
+    background: var(--gold-main);
+    color: #000;
+  }
+
+  /* BOTTOM NAVIGATION & AD BANNER */
+  .bottom-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: #0b0e16;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    z-index: 50;
+  }
+
+  .nav-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 2px;
+    cursor: pointer;
+  }
+
+  .nav-btn span.ico { font-size: 19px; }
+  .nav-btn.active { color: var(--gold-light); }
+
+  .ad-banner-slot {
+    height: 44px;
+    background: linear-gradient(90deg, #13192b, #1d263b);
+    border-top: 1px solid rgba(245, 158, 11, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .ad-tag {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--gold-light);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 9.5px;
+  }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 400px;
+    background: #121725;
+    border: 1px solid var(--gold-main);
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+  }
+
+  .modal-box h3 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .modal-box p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .modal-input {
+    width: 100%;
+    background: #080a0f;
+    border: 1px solid var(--border-gold);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .ad-progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0;
+  }
+
+  .ad-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--emerald), var(--gold-light));
+    transition: width 0.2s linear;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="company-pill" onclick="openRenameModal()">
+      <span class="flag" id="userFlag">🇺🇿</span>
+      <span class="cname" id="companyNameDisplay">Stroy Magnate LLC</span>
+      <span style="font-size:11px; color:#94a3b8;">✏️</span>
+    </div>
+    <button class="lang-btn" id="langToggleBtn" onclick="cycleLanguage()">🌐 UZ</button>
+  </div>
+
+  <!-- VIP BANK CARD -->
+  <div class="vip-card-wrap">
+    <div class="vip-bank-card">
+      <div class="card-top-row">
+        <div class="chip-and-circles">
+          <div class="emv-chip"></div>
+          <div class="mc-circles"><span></span><span></span></div>
+        </div>
+        <div class="contract-badge" id="contractRoleBadge">SUBPODRYADCHIK</div>
+      </div>
+      <div class="balance-value" id="balanceDisplay">$150</div>
+      <div class="card-bottom-row">
+        <div class="income-stats">
+          <div class="stat-line" id="clickIncomeDisplay">+$10 / klik</div>
+          <div class="stat-line" id="hourIncomeDisplay">+$360 / soat</div>
+        </div>
+        <div class="rank-info">
+          <div class="rank-title" id="vipCardTitle">ODDIY USTA</div>
+          <div class="rank-sub" id="vipCardTier">1 / 6 VIP KARTA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: DUNYO & QURILISH -->
+  <div class="tab-panel active" id="tab-world">
+    <div class="boost-row">
+      <button class="ad-boost-btn" id="adBoostBtn" onclick="triggerAdBoost()">
+        <span>▶</span> <span id="adBoostText">×2 DAROMAD (5 MIN)</span>
+      </button>
+      <button class="city-shortcut-btn" onclick="switchTab('rank')">🏙 <span id="cityCountMini">0</span></button>
+    </div>
+
+    <div class="clicker-arena" id="clickerArena" onclick="handleGlobeTap(event)">
+      <!-- INVESTOR DRONE (CLAIM REWARD BY WATCHING AD) -->
+      <div class="investor-drone" id="investorDrone" onclick="openDroneAdModal(event)">
+        <span class="drone-icon">🚁</span>
+        <div class="drone-tag">
+          <span class="drone-title" id="droneTitleLabel">INVESTOR DRONI</span>
+          <span class="drone-sub" id="droneSubLabel">▶ Reklama: +$1,500</span>
+        </div>
+      </div>
+
+      <div class="globe-orb" id="globeOrb">🌍</div>
+      <div class="tap-hint" id="tapHintText">PUL ISHLASH UCHUN BOSING</div>
+    </div>
+
+    <!-- ACTIVE BUILDING CONSTRUCTION -->
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-name" id="projName">🏡 VIP Kottej (3 qavat)</div>
+          <div style="font-size:11.5px; color:#94a3b8;" id="projProgressLabel">Qavatlar: 0 / 3</div>
+        </div>
+        <div class="project-reward" id="projRewardLabel">Mukofot: +$600</div>
+      </div>
+      <div class="tower-visual" id="towerVisual"></div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="projProgressBar"></div>
+      </div>
+      <div class="build-actions">
+        <button class="primary-gold-btn" id="buildFloorBtn" onclick="buildNextFloor()">🏗 QAVAT QURISH ($40)</button>
+        <button class="ad-instant-btn" onclick="triggerAdInstantBuild()">▶ BITKAZISH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PUDRAT BIRJASI & TEXNIKA -->
+  <div class="tab-panel" id="tab-contracts">
+    <div class="section-head">
+      <div>
+        <div class="section-title" id="contractsSecTitle">🤝 Xalqaro Pudrat Birjasi</div>
+        <div class="section-sub" id="contractsSecSub">1-2 karta: Subpodryadchik | 3-6 karta: Genpodryadchik</div>
+      </div>
+    </div>
+    <div id="contractsList"></div>
+
+    <div class="section-head" style="margin-top:14px;">
+      <div>
+        <div class="section-title" id="crewSecTitle">🚜 Brigada va Texnika</div>
+        <div class="section-sub" id="crewSecSub">Avtomatik soatlik daromadni oshiring</div>
+      </div>
+    </div>
+    <div id="crewList"></div>
+  </div>
+
+  <!-- TAB 3: AKSIYALAR BIRJASI -->
+  <div class="tab-panel" id="tab-exchange">
+    <div class="section-head">
+      <div>
+        <div class="section-title" id="exchangeSecTitle">📈 Qurilish & Kripto Birjasi</div>
+        <div class="section-sub" id="exchangeSecSub">Arzon oling, qimmat soting</div>
+      </div>
+    </div>
+    <div id="stocksList"></div>
+  </div>
+
+  <!-- TAB 4: VIP KARTALAR & GARAJ -->
+  <div class="tab-panel" id="tab-garage">
+    <div class="section-head">
+      <div>
+        <div class="section-title" id="cardsSecTitle">👑 6 ta VIP Bank Kartasi</div>
+        <div class="section-sub" id="cardsSecSub">Yangi karta daromadni va pudrat maqomini oshiradi</div>
+      </div>
+    </div>
+    <div id="vipCardsList"></div>
+
+    <div class="section-head" style="margin-top:14px;">
+      <div>
+        <div class="section-title" id="garageSecTitle">🏎 VIP Garaj & Shaxsiy Samolyot</div>
+        <div class="section-sub" id="garageSecSub">Velosipeddan Bugatti va VIP Samolyotgacha</div>
+      </div>
+    </div>
+    <div id="vehiclesList"></div>
+  </div>
+
+  <!-- TAB 5: MENING SHAHRIM & REYTING -->
+  <div class="tab-panel" id="tab-rank">
+    <div class="city-showcase">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="section-title" id="myCityTitle">🏙 Mening Shahrim</div>
+        <button class="action-btn secondary" style="font-size:11px; padding:6px 10px;" onclick="shareCityModal()">📤 Do‘stga ko‘rsatish</button>
+      </div>
+      <div class="city-skyline" id="myCitySkyline"></div>
+      <div style="font-size:11.5px; color:#94a3b8; text-align:center;" id="myCityStats">Bitgan binolar: 0 ta • Shahar ijarasi: +$0/soat</div>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title" id="leaderboardTitle">🏆 Xalqaro Reyting</div>
+    </div>
+    <div class="filter-pills" id="countryFilters">
+      <button class="filter-pill active" onclick="setCountryFilter('ALL', this)">🌍 Dunyo</button>
+      <button class="filter-pill" onclick="setCountryFilter('UZ', this)">🇺🇿 O‘zbekiston</button>
+      <button class="filter-pill" onclick="setCountryFilter('US', this)">🇺🇸 AQSH</button>
+      <button class="filter-pill" onclick="setCountryFilter('KZ', this)">🇰🇿 Qozog‘iston</button>
+      <button class="filter-pill" onclick="setCountryFilter('TR', this)">🇹🇷 Turkiya</button>
+    </div>
+    <div id="leaderboardList"></div>
+  </div>
+
+  <!-- BOTTOM FIXED NAVIGATION + AD BANNER -->
+  <div class="bottom-fixed">
+    <div class="nav-bar">
+      <button class="nav-btn active" onclick="switchTab('world')" id="nav-world">
+        <span class="ico">🌍</span><span id="navTxtWorld">Dunyo</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('contracts')" id="nav-contracts">
+        <span class="ico">🤝</span><span id="navTxtContracts">Pudrat</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('exchange')" id="nav-exchange">
+        <span class="ico">📈</span><span id="navTxtExchange">Birja</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('garage')" id="nav-garage">
+        <span class="ico">🏎</span><span id="navTxtGarage">Garaj</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('rank')" id="nav-rank">
+        <span class="ico">🏆</span><span id="navTxtRank">Reyting</span>
+      </button>
+    </div>
+    <div class="ad-banner-slot">
+      <div><span class="ad-tag">AD</span> <span>StroyDoc AI PRO — Qurilish hujjatlari 24/7</span></div>
+      <span style="color:#fcd34d; font-weight:800;">VIP</span>
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSAL MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+// ================= TELEGRAM WEBAPP INIT =================
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
+
+// ================= LANGUAGES =================
+const LANGS = ['UZ', 'RU', 'EN', 'TR'];
+const I18N = {
+  UZ: {
+    tapHint: "PUL ISHLASH UCHUN BOSING",
+    boostBtn: "×2 DAROMAD (5 MIN)",
+    boostActive: "×2 AKTIV:",
+    droneTitle: "INVESTOR DRONI",
+    droneAdSub: "▶ Reklama:",
+    buildFloor: "QAVAT QURISH",
+    instantBuild: "▶ BITKAZISH",
+    navWorld: "Dunyo",
+    navContracts: "Pudrat",
+    navExchange: "Birja",
+    navGarage: "Garaj",
+    navRank: "Reyting",
+    myCity: "🏙 Mening Shahrim",
+    leaderboard: "🏆 Xalqaro Reyting",
+    perClick: "/ klik",
+    perHour: "/ soat",
+    vipCardSuffix: "VIP KARTA",
+    subRole: "SUBPODRYADCHIK",
+    genRole: "GENPODRYADCHIK",
+    invRole: "BOSH INVESTOR",
+    watchAdTitle: "📺 Investorlar Droni Sarmoyasi",
+    watchAdDesc: "Xalqaro investorlar jo‘natgan sarmoya yukini olish uchun qisqa videoni tomosha qiling:",
+    watchingText: "Reklama ko‘rilmoqda... Iltimos kuting",
+    claimRewardBtn: "💰 MUKOFOTNI OLISH",
+    closeBtn: "Yopish",
+    welcomeDoubleTitle: "🎉 Xush Kelibsiz! Kapitalni ×2 Qiling!",
+    welcomeDoubleDesc: "O‘yinga kirganingiz munosabati bilan hozirgi pulingizni (va yo‘qligingizda yig‘ilgan daromadni) reklama ko‘rib <b>2 barobar (×2)</b> ko‘paytirib oling!",
+    welcomeWatchAdBtn: "▶ Reklama ko‘rib ×2 Olish",
+    welcomeSkipBtn: "Oddiy davom etish"
+  },
+  RU: {
+    tapHint: "НАЖИМАЙ, ЧТОБЫ ЗАРАБАТЫВАТЬ",
+    boostBtn: "×2 ДОХОД (5 МИН)",
+    boostActive: "×2 АКТИВНО:",
+    droneTitle: "ДРОН ИНВЕСТОРОВ",
+    droneAdSub: "▶ Реклама:",
+    buildFloor: "ПОСТРОИТЬ ЭТАЖ",
+    instantBuild: "▶ ЗАВЕРШИТЬ",
+    navWorld: "Мир",
+    navContracts: "Подряд",
+    navExchange: "Биржа",
+    navGarage: "Гараж",
+    navRank: "Рейтинг",
+    myCity: "🏙 Мой Город",
+    leaderboard: "🏆 Мировой Рейтинг",
+    perClick: "/ клик",
+    perHour: "/ ч",
+    vipCardSuffix: "VIP КАРТА",
+    subRole: "СУБПОДРЯДЧИК",
+    genRole: "ГЕНПОДРЯДЧИК",
+    invRole: "ГЛАВНЫЙ ИНВЕСТОР",
+    watchAdTitle: "📺 Груз от Дрона Инвесторов",
+    watchAdDesc: "Посмотрите короткую рекламу, чтобы забрать инвестиции от дрона:",
+    watchingText: "Просмотр рекламы... Подождите",
+    claimRewardBtn: "💰 ЗАБРАТЬ НАГРАДУ",
+    closeBtn: "Закрыть",
+    welcomeDoubleTitle: "🎉 С возвращением! Удвойте капитал!",
+    welcomeDoubleDesc: "При входе в игру посмотрите короткую рекламу и умножьте ваши деньги (и офлайн-доход) на <b>2 (×2)</b>!",
+    welcomeWatchAdBtn: "▶ Смотреть рекламу ×2",
+    welcomeSkipBtn: "Продолжить обычно"
+  },
+  EN: {
+    tapHint: "TAP TO EARN MONEY",
+    boostBtn: "×2 INCOME (5 MIN)",
+    boostActive: "×2 ACTIVE:",
+    droneTitle: "INVESTOR DRONE",
+    droneAdSub: "▶ Watch Ad:",
+    buildFloor: "BUILD FLOOR",
+    instantBuild: "▶ FINISH NOW",
+    navWorld: "World",
+    navContracts: "Contracts",
+    navExchange: "Exchange",
+    navGarage: "Garage",
+    navRank: "Top",
+    myCity: "🏙 My City",
+    leaderboard: "🏆 Global Leaderboard",
+    perClick: "/ tap",
+    perHour: "/ hr",
+    vipCardSuffix: "VIP CARD",
+    subRole: "SUBCONTRACTOR",
+    genRole: "GENERAL CONTRACTOR",
+    invRole: "MASTER INVESTOR",
+    watchAdTitle: "📺 Investor Drone Drop",
+    watchAdDesc: "Watch a short video ad to claim the investor funds delivered by the drone:",
+    watchingText: "Watching ad... Please wait",
+    claimRewardBtn: "💰 CLAIM REWARD",
+    closeBtn: "Close",
+    welcomeDoubleTitle: "🎉 Welcome Back! Double Your Cash!",
+    welcomeDoubleDesc: "Watch a short ad upon entering the game to multiply your current balance (and offline earnings) by <b>2 (×2)</b>!",
+    welcomeWatchAdBtn: "▶ Watch Ad for ×2",
+    welcomeSkipBtn: "Continue Normally"
+  },
+  TR: {
+    tapHint: "KAZANMAK İÇİN DOKUN",
+    boostBtn: "×2 GELİR (5 DK)",
+    boostActive: "×2 AKTİF:",
+    droneTitle: "YATIRIMCI DRONU",
+    droneAdSub: "▶ Reklam İzle:",
+    buildFloor: "KAT İNŞA ET",
+    instantBuild: "▶ HEMEN BİTİR",
+    navWorld: "Dünya",
+    navContracts: "İhale",
+    navExchange: "Borsa",
+    navGarage: "Garaj",
+    navRank: "Sıralama",
+    myCity: "🏙 Şehrim",
+    leaderboard: "🏆 Dünya Sıralaması",
+    perClick: "/ tık",
+    perHour: "/ sa",
+    vipCardSuffix: "VIP KART",
+    subRole: "TAŞERON",
+    genRole: "ANA MÜTEAHHİT",
+    invRole: "BAŞ YATIRIMCI",
+    watchAdTitle: "📺 Yatırımcı Dronu Ödülü",
+    watchAdDesc: "Dronun getirdiği yatırımcı ödülünü almak için kısa reklamı izleyin:",
+    watchingText: "Reklam izleniyor... Lütfen bekleyin",
+    claimRewardBtn: "💰 ÖDÜLÜ AL",
+    closeBtn: "Kapat",
+    welcomeDoubleTitle: "🎉 Hoş Geldiniz! Paranızı 2'ye Katlayın!",
+    welcomeDoubleDesc: "Oyuna girişte kısa bir reklam izleyerek mevcut paranızı (ve çevrimdışı kazancınızı) <b>2 katına (×2)</b> çıkarın!",
+    welcomeWatchAdBtn: "▶ Reklam İzle ×2 Al",
+    welcomeSkipBtn: "Normal Devam Et"
+  }
+};
+
+// ================= GAME DATA =================
+const VIP_CARDS = [
+  { id: 0, name: "ODDIY USTA", mult: 1.0, price: 0, role: "SUB" },
+  { id: 1, name: "TAJRIBALI PRORAB", mult: 1.5, price: 2500, role: "SUB" },
+  { id: 2, name: "BOSH MUHANDIS", mult: 2.4, price: 18000, role: "GEN" },
+  { id: 3, name: "QURILISH DIREKTORI", mult: 4.0, price: 120000, role: "GEN" },
+  { id: 4, name: "SHAHAR MAGNATI", mult: 7.5, price: 950000, role: "INV" },
+  { id: 5, name: "IMPERATOR / LORD", mult: 15.0, price: 8500000, role: "INV" }
+];
+
+const PROJECTS = [
+  { name: "VIP Kottej", icon: "🏡", floors: 3, floorCost: 40, reward: 600, rentHour: 1200 },
+  { name: "4-Qavatli Turar-Joy", icon: "🏢", floors: 4, floorCost: 180, reward: 2600, rentHour: 4800 },
+  { name: "Zamonaviy Maktab", icon: "🏫", floors: 5, floorCost: 750, reward: 11000, rentHour: 18000 },
+  { name: "Savdo Markazi (Mall)", icon: "🏬", floors: 6, floorCost: 3200, reward: 48000, rentHour: 72000 },
+  { name: "5-Yulduzli Mehmonxona", icon: "🏨", floors: 8, floorCost: 15000, reward: 240000, rentHour: 350000 },
+  { name: "Stroy Magnate Tower", icon: "🏙", floors: 12, floorCost: 85000, reward: 1650000, rentHour: 2400000 }
+];
+
+const CREW_ITEMS = [
+  { id: "brigade", icon: "👷", name: "Ustalar Brigadasi", baseCost: 120, hourAdd: 720 },
+  { id: "safety", icon: "⛑️", name: "TX Nazorati & Kaskalar", baseCost: 450, hourAdd: 2800 },
+  { id: "excavator", icon: "🚜", name: "Ekskavator Texnikasi", baseCost: 1800, hourAdd: 11500 },
+  { id: "crane", icon: "🏗️", name: "Minora Kran (Tower Crane)", baseCost: 8500, hourAdd: 54000 },
+  { id: "plant", icon: "🏭", name: "Beton-Armatura Zavodi", baseCost: 42000, hourAdd: 280000 }
+];
+
+const SUB_CONTRACTS = [
+  { id: "sc1", flag: "🇺🇿", client: "Tashkent City Investor", task: "12-qavat beton quyish (Subpodryad)", payout: 1400, minCard: 0 },
+  { id: "sc2", flag: "🇹🇷", client: "Istanbul Bosphorus Group", task: "Fasad va oyna montaji (Subpodryad)", payout: 4800, minCard: 0 },
+  { id: "sc3", flag: "🇦🇪", client: "Dubai Marina Tower", task: "VIP ichki pardozlash (Subpodryad)", payout: 16500, minCard: 1 }
+];
+
+const GEN_CONTRACTS = [
+  { id: "gc1", flag: "🇺🇿", subFirm: "1-Karta Brigadasi (Ustalar)", task: "Turar-joy majmuasini qurdirish", cost: 12000, profit: 26000, minCard: 2 },
+  { id: "gc2", flag: "🇰🇿", subFirm: "2-Karta Prorab Jamoasi", task: "Logistika markazi qurdirish", cost: 65000, profit: 145000, minCard: 2 },
+  { id: "gc3", flag: "🇺🇸", subFirm: "Xalqaro Subpodryadchilar", task: "Osmono‘par Biznes-Markaz qurdirish", cost: 420000, profit: 980000, minCard: 3 }
+];
+
+const STOCKS = [
+  { id: "cem", icon: "🧱", name: "StroyCement", price: 18, prev: 16 },
+  { id: "btc", icon: "₿", name: "ByteCoin", price: 120, prev: 105 },
+  { id: "dxb", icon: "🏙", name: "DubaiTower REIT", price: 65, prev: 70 },
+  { id: "gld", icon: "🪙", name: "Oltin Zaxira", price: 240, prev: 230 }
+];
+
+const VEHICLES = [
+  { id: "bike", icon: "🚲", name: "Tog‘ Velosipedi", price: 100, hourAdd: 360, reqCard: 0 },
+  { id: "matiz", icon: "🚗", name: "Chevrolet Matiz / Damas", price: 1200, hourAdd: 3600, reqCard: 0 },
+  { id: "cobalt", icon: "🚙", name: "Chevrolet Cobalt VIP", price: 6500, hourAdd: 18000, reqCard: 1 },
+  { id: "malibu", icon: "🚘", name: "Chevrolet Malibu 2 Turbo", price: 24000, hourAdd: 68000, reqCard: 1 },
+  { id: "lc300", icon: "🛻", name: "Toyota Land Cruiser 300", price: 95000, hourAdd: 260000, reqCard: 2 },
+  { id: "gclass", icon: "🚙", name: "Mercedes-Benz G-Class", price: 320000, hourAdd: 920000, reqCard: 3 },
+  { id: "rr", icon: "👑", name: "Rolls-Royce Cullinan", price: 1100000, hourAdd: 3400000, reqCard: 4 },
+  { id: "bugatti", icon: "🏎", name: "Bugatti Chiron VIP", price: 4500000, hourAdd: 14500000, reqCard: 5 },
+  { id: "jet", icon: "✈️", name: "Gulfstream G650 Shaxsiy Samolyot", price: 18000000, hourAdd: 62000000, reqCard: 5 }
+];
+
+const RIVALS = [
+  { name: "Smirnov.75#1031", country: "UZ", flag: "🇺🇿", net: 60100000000000, card: "IMPERATOR / LORD", car: "Gulfstream G650 + Bugatti", city: ["🏙", "🏙", "🏨", "🏬", "🏫", "🏡"] },
+  { name: "Alexander_NYC#0101", country: "US", flag: "🇺🇸", net: 48500000000000, card: "IMPERATOR / LORD", car: "Gulfstream G650", city: ["🏙", "🏙", "🏨", "🏨", "🏬"] },
+  { name: "Nurlan_Astana#0777", country: "KZ", flag: "🇰🇿", net: 19200000000000, card: "SHAHAR MAGNATI", car: "Rolls-Royce Cullinan", city: ["🏙", "🏨", "🏬", "🏫", "🏡"] },
+  { name: "Emre_Istanbul#0034", country: "TR", flag: "🇹🇷", net: 14800000000000, card: "SHAHAR MAGNATI", car: "Mercedes G-Class", city: ["🏙", "🏨", "🏬", "🏡"] },
+  { name: "Blade_07#2670", country: "UZ", flag: "🇺🇿", net: 427000000000, card: "QURILISH DIREKTORI", car: "Toyota Land Cruiser 300", city: ["🏨", "🏬", "🏫", "🏡"] }
+];
+
+// ================= STATE =================
+let state = {
+  lang: "UZ",
+  companyName: "Stroy Magnate LLC",
+  balance: 150,
+  vipCardIndex: 0,
+  projIndex: 0,
+  projFloorsBuilt: 0,
+  completedBuildings: [],
+  crewLevels: { brigade: 0, safety: 0, excavator: 0, crane: 0, plant: 0 },
+  ownedVehicles: [],
+  portfolio: { cem: 0, btc: 0, dxb: 0, gld: 0 },
+  boostEndTime: 0,
+  countryFilter: "ALL",
+  lastSaved: Date.now()
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("stroy_magnate_vip_v3");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+    }
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
+      const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+      if (state.companyName === "Stroy Magnate LLC" && tgUser.first_name) {
+        state.companyName = tgUser.first_name + " Stroy";
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  state.lastSaved = Date.now();
+  try {
+    localStorage.setItem("stroy_magnate_vip_v3", JSON.stringify(state));
+  } catch (e) {}
+}
+
+// ================= HELPERS =================
+function formatMoney(num) {
+  if (num < 1000) return "$" + Math.floor(num).toLocaleString("en-US");
+  const units = ["", "K", "M", "B", "T", "Qa", "Qi"];
+  const tier = Math.min(Math.floor(Math.log10(Math.abs(num)) / 3), units.length - 1);
+  const scaled = num / Math.pow(10, tier * 3);
+  return "$" + scaled.toFixed(scaled >= 100 ? 1 : 2) + units[tier];
+}
+
+function getMultiplier() {
+  const cardMult = VIP_CARDS[state.vipCardIndex].mult;
+  const boostMult = Date.now() < state.boostEndTime ? 2 : 1;
+  return cardMult * boostMult;
+}
+
+function getClickValue() {
+  const base = 10 + state.completedBuildings.length * 15;
+  return base * getMultiplier();
+}
+
+function getHourlyIncome() {
+  let baseHour = 360;
+  CREW_ITEMS.forEach(item => {
+    baseHour += (state.crewLevels[item.id] || 0) * item.hourAdd;
+  });
+  VEHICLES.forEach(v => {
+    if (state.ownedVehicles.includes(v.id)) baseHour += v.hourAdd;
+  });
+  state.completedBuildings.forEach(b => {
+    baseHour += b.rentHour;
+  });
+  return baseHour * getMultiplier();
+}
+
+function getDroneRewardAmount() {
+  return Math.max(1500, Math.floor(getHourlyIncome() * 0.25 + getClickValue() * 35));
+}
+
+// ================= ENTRY DOUBLE CAPITAL OFFER =================
+function triggerEntryDoubleBonus() {
+  const t = I18N[state.lang];
+  const now = Date.now();
+  const elapsedSec = Math.min(10800, Math.max(0, Math.floor((now - (state.lastSaved || now)) / 1000)));
+  const offlineEarned = Math.floor((getHourlyIncome() / 3600) * elapsedSec);
+  const baseTotal = Math.floor(state.balance + offlineEarned);
+  const doubledTotal = baseTotal * 2;
+
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  backdrop.classList.add("open");
+
+  const offlineLine = offlineEarned > 0
+    ? `<br><span style="color:#94a3b8; font-size:12px;">(Kapital: ${formatMoney(state.balance)} + Oflayn daromad: ${formatMoney(offlineEarned)})</span>`
+    : "";
+
+  box.innerHTML = `
+    <h3>${t.welcomeDoubleTitle}</h3>
+    <p>${t.welcomeDoubleDesc}${offlineLine}<br><br>
+      <span style="color:#94a3b8; text-decoration:line-through;">${formatMoney(baseTotal)}</span>
+      &nbsp;➔&nbsp;
+      <b style="color:#34d399; font-size:21px;">${formatMoney(doubledTotal)}</b>
+    </p>
+    <div style="display:flex; gap:8px;">
+      <button class="action-btn secondary" style="flex:1;" id="skipEntryBonusBtn">${t.welcomeSkipBtn}</button>
+      <button class="primary-gold-btn" style="flex:2;" id="watchEntryDoubleBtn">${t.welcomeWatchAdBtn}</button>
+    </div>
+  `;
+
+  document.getElementById("skipEntryBonusBtn").onclick = () => {
+    state.balance = baseTotal;
+    backdrop.classList.remove("open");
+    saveState();
+    updateAllUI();
+  };
+
+  document.getElementById("watchEntryDoubleBtn").onclick = () => {
+    playRewardedAd(
+      t.welcomeDoubleTitle,
+      `Kapitalingiz 2 barobar ko‘paydi: ${formatMoney(doubledTotal)}!`,
+      () => {
+        state.balance = doubledTotal;
+      }
+    );
+  };
+}
+
+// ================= UI RENDERING =================
+function updateAllUI() {
+  const t = I18N[state.lang];
+  document.getElementById("langToggleBtn").textContent = "🌐 " + state.lang;
+  document.getElementById("companyNameDisplay").textContent = state.companyName;
+  document.getElementById("balanceDisplay").textContent = formatMoney(state.balance);
+  document.getElementById("clickIncomeDisplay").textContent = "+" + formatMoney(getClickValue()) + " " + t.perClick;
+  document.getElementById("hourIncomeDisplay").textContent = "+" + formatMoney(getHourlyIncome()) + " " + t.perHour;
+
+  const currentCard = VIP_CARDS[state.vipCardIndex];
+  document.getElementById("vipCardTitle").textContent = currentCard.name;
+  document.getElementById("vipCardTier").textContent = `${state.vipCardIndex + 1} / 6 ${t.vipCardSuffix}`;
+
+  const roleBadge = document.getElementById("contractRoleBadge");
+  if (currentCard.role === "SUB") roleBadge.textContent = t.subRole;
+  else if (currentCard.role === "GEN") roleBadge.textContent = t.genRole;
+  else roleBadge.textContent = t.invRole;
+
+  document.getElementById("tapHintText").textContent = t.tapHint;
+  document.getElementById("navTxtWorld").textContent = t.navWorld;
+  document.getElementById("navTxtContracts").textContent = t.navContracts;
+  document.getElementById("navTxtExchange").textContent = t.navExchange;
+  document.getElementById("navTxtGarage").textContent = t.navGarage;
+  document.getElementById("navTxtRank").textContent = t.navRank;
+  document.getElementById("myCityTitle").textContent = t.myCity;
+  document.getElementById("leaderboardTitle").textContent = t.leaderboard;
+  document.getElementById("cityCountMini").textContent = state.completedBuildings.length;
+
+  // Drone label
+  document.getElementById("droneTitleLabel").textContent = t.droneTitle;
+  document.getElementById("droneSubLabel").textContent = `${t.droneAdSub} +${formatMoney(getDroneRewardAmount())}`;
+
+  // Boost button
+  const boostBtn = document.getElementById("adBoostBtn");
+  const boostText = document.getElementById("adBoostText");
+  if (Date.now() < state.boostEndTime) {
+    const remSec = Math.ceil((state.boostEndTime - Date.now()) / 1000);
+    const m = Math.floor(remSec / 60);
+    const s = String(remSec % 60).padStart(2, "0");
+    boostBtn.classList.add("active-boost");
+    boostText.textContent = `${t.boostActive} ${m}:${s}`;
+  } else {
+    boostBtn.classList.remove("active-boost");
+    boostText.textContent = t.boostBtn;
+  }
+
+  renderProject();
+  renderContractsAndCrew();
+  renderStocks();
+  renderGarage();
+  renderCityAndLeaderboard();
+}
+
+function renderProject() {
+  const t = I18N[state.lang];
+  const proj = PROJECTS[state.projIndex % PROJECTS.length];
+  const scale = Math.pow(2.2, Math.floor(state.projIndex / PROJECTS.length));
+  const floorCost = Math.floor(proj.floorCost * scale);
+  const reward = Math.floor(proj.reward * scale);
+
+  document.getElementById("projName").textContent = `${proj.icon} ${proj.name} (${proj.floors} qavat)`;
+  document.getElementById("projProgressLabel").textContent = `Qavatlar: ${state.projFloorsBuilt} / ${proj.floors}`;
+  document.getElementById("projRewardLabel").textContent = `Mukofot: +${formatMoney(reward)}`;
+  document.getElementById("buildFloorBtn").textContent = `🏗 ${t.buildFloor} (${formatMoney(floorCost)})`;
+  document.getElementById("projProgressBar").style.width = `${(state.projFloorsBuilt / proj.floors) * 100}%`;
+
+  const vis = document.getElementById("towerVisual");
+  vis.innerHTML = "";
+  for (let i = 0; i < state.projFloorsBuilt; i++) {
+    const div = document.createElement("div");
+    div.className = "floor-block";
+    vis.appendChild(div);
+  }
+}
+
+function renderContractsAndCrew() {
+  const cList = document.getElementById("contractsList");
+  cList.innerHTML = "";
+
+  SUB_CONTRACTS.forEach(sc => {
+    const locked = state.vipCardIndex < sc.minCard;
+    const payout = Math.floor(sc.payout * getMultiplier());
+    const card = document.createElement("div");
+    card.className = "item-card";
+    card.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">${sc.flag}</div>
+        <div class="item-info">
+          <h4>${sc.client}</h4>
+          <p>${sc.task}</p>
+          <span class="green-tag">Subpodryad gonorari: +${formatMoney(payout)}</span>
+        </div>
+      </div>
+      <button class="action-btn ${locked ? 'secondary' : ''}" onclick="executeSubContract('${sc.id}')">
+        ${locked ? '🔒 ' + (sc.minCard + 1) + '-Karta' : '🔨 Qurib berish'}
+      </button>
+    `;
+    cList.appendChild(card);
+  });
+
+  GEN_CONTRACTS.forEach(gc => {
+    const locked = state.vipCardIndex < gc.minCard;
+    const profit = Math.floor(gc.profit * getMultiplier());
+    const card = document.createElement("div");
+    card.className = "item-card gold-border";
+    card.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">🏛</div>
+        <div class="item-info">
+          <h4>${gc.flag} ${gc.subFirm}</h4>
+          <p>${gc.task} (Xarajat: ${formatMoney(gc.cost)})</p>
+          <span class="green-tag">Genpodryad foydasi: +${formatMoney(profit)}</span>
+        </div>
+      </div>
+      <button class="action-btn ${locked ? 'secondary' : ''}" onclick="executeGenContract('${gc.id}')">
+        ${locked ? '🔒 ' + (gc.minCard + 1) + '-Karta' : '🤝 Qurdirish'}
+      </button>
+    `;
+    cList.appendChild(card);
+  });
+
+  const crewEl = document.getElementById("crewList");
+  crewEl.innerHTML = "";
+  CREW_ITEMS.forEach(item => {
+    const lvl = state.crewLevels[item.id] || 0;
+    const cost = Math.floor(item.baseCost * Math.pow(1.45, lvl));
+    const row = document.createElement("div");
+    row.className = "item-card";
+    row.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">${item.icon}</div>
+        <div class="item-info">
+          <h4>${item.name} <span style="color:#fcd34d;">(Lv.${lvl})</span></h4>
+          <span class="green-tag">+${formatMoney(item.hourAdd * getMultiplier())} / soat</span>
+        </div>
+      </div>
+      <button class="action-btn" onclick="buyCrew('${item.id}')">${formatMoney(cost)}</button>
+    `;
+    crewEl.appendChild(row);
+  });
+}
+
+function renderStocks() {
+  const el = document.getElementById("stocksList");
+  el.innerHTML = "";
+  STOCKS.forEach(st => {
+    const diff = (((st.price - st.prev) / st.prev) * 100).toFixed(1);
+    const up = st.price >= st.prev;
+    const owned = state.portfolio[st.id] || 0;
+    const row = document.createElement("div");
+    row.className = "item-card";
+    row.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">${st.icon}</div>
+        <div class="item-info">
+          <h4>${st.name}</h4>
+          <p>Portfel: <b>${owned}</b> aksiya</p>
+          <span class="green-tag" style="color:${up ? '#34d399' : '#ef4444'}">
+            $${st.price} (${up ? '+' : ''}${diff}%)
+          </span>
+        </div>
+      </div>
+      <div style="display:flex; gap:5px;">
+        <button class="action-btn" onclick="tradeStock('${st.id}', 1)">+1</button>
+        <button class="action-btn secondary" onclick="tradeStock('${st.id}', -1)">Sotish</button>
+      </div>
+    `;
+    el.appendChild(row);
+  });
+}
+
+function renderGarage() {
+  const cardsEl = document.getElementById("vipCardsList");
+  cardsEl.innerHTML = "";
+  VIP_CARDS.forEach((c, idx) => {
+    const owned = state.vipCardIndex >= idx;
+    const isCurrent = state.vipCardIndex === idx;
+    const row = document.createElement("div");
+    row.className = `item-card ${isCurrent ? 'gold-border' : ''}`;
+    row.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">💳</div>
+        <div class="item-info">
+          <h4>${idx + 1}. ${c.name}</h4>
+          <p>Daromad koeffitsiyenti: <b>×${c.mult}</b></p>
+        </div>
+      </div>
+      <button class="action-btn ${owned ? 'owned' : ''}" onclick="buyVipCard(${idx})">
+        ${isCurrent ? 'AKTIV' : owned ? 'OCHILGAN' : formatMoney(c.price)}
+      </button>
+    `;
+    cardsEl.appendChild(row);
+  });
+
+  const vehEl = document.getElementById("vehiclesList");
+  vehEl.innerHTML = "";
+  VEHICLES.forEach(v => {
+    const owned = state.ownedVehicles.includes(v.id);
+    const locked = state.vipCardIndex < v.reqCard;
+    const row = document.createElement("div");
+    row.className = "item-card";
+    row.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">${v.icon}</div>
+        <div class="item-info">
+          <h4>${v.name}</h4>
+          <span class="green-tag">+${formatMoney(v.hourAdd * getMultiplier())} / soat</span>
+        </div>
+      </div>
+      <button class="action-btn ${owned ? 'owned' : locked ? 'secondary' : ''}" onclick="buyVehicle('${v.id}')">
+        ${owned ? 'GARAJDA' : locked ? '🔒 ' + (v.reqCard + 1) + '-Karta' : formatMoney(v.price)}
+      </button>
+    `;
+    vehEl.appendChild(row);
+  });
+}
+
+function renderCityAndLeaderboard() {
+  const sky = document.getElementById("myCitySkyline");
+  sky.innerHTML = "";
+  if (state.completedBuildings.length === 0) {
+    sky.innerHTML = `<span style="font-size:12px; color:#94a3b8;">Hali bino bitkazilmagan — Dunyo bo‘limida qavat quring!</span>`;
+  } else {
+    state.completedBuildings.slice(-14).forEach(b => {
+      const div = document.createElement("div");
+      div.className = "skyline-bldg";
+      div.innerHTML = `${b.icon}<span>${b.floors}q</span>`;
+      sky.appendChild(div);
+    });
+  }
+
+  let totalRent = 0;
+  state.completedBuildings.forEach(b => totalRent += b.rentHour);
+  document.getElementById("myCityStats").textContent =
+    `Bitgan binolar: ${state.completedBuildings.length} ta • Shahar ijarasi: +${formatMoney(totalRent * getMultiplier())}/soat`;
+
+  const lb = document.getElementById("leaderboardList");
+  lb.innerHTML = "";
+  const userEntry = {
+    name: state.companyName + " (Siz)",
+    country: "UZ",
+    flag: "🇺🇿",
+    net: state.balance + state.completedBuildings.length * 5000,
+    card: VIP_CARDS[state.vipCardIndex].name,
+    car: state.ownedVehicles.length ? VEHICLES.find(v => v.id === state.ownedVehicles[state.ownedVehicles.length - 1]).name : "Piyoda",
+    city: state.completedBuildings.length ? state.completedBuildings.map(b => b.icon) : ["🏗️"],
+    isUser: true
+  };
+
+  let combined = [...RIVALS, userEntry];
+  if (state.countryFilter !== "ALL") {
+    combined = combined.filter(p => p.country === state.countryFilter);
+  }
+  combined.sort((a, b) => b.net - a.net);
+
+  combined.forEach((p, index) => {
+    const row = document.createElement("div");
+    row.className = `rank-row ${index === 0 ? 'top1' : ''}`;
+    row.onclick = () => openPlayerCityModal(p);
+    row.innerHTML = `
+      <div style="display:flex; align-items:center;">
+        <div class="rank-num">${index + 1}</div>
+        <div>
+          <div style="font-size:13.5px; font-weight:800; color:${p.isUser ? '#34d399' : '#fff'}">${p.flag} ${p.name}</div>
+          <div style="font-size:11px; color:#94a3b8;">${p.card} • Shaharni ko‘rish 👁</div>
+        </div>
+      </div>
+      <div style="font-size:13.5px; font-weight:900; color:#fcd34d;">${formatMoney(p.net)}</div>
+    `;
+    lb.appendChild(row);
+  });
+}
+
+// ================= INTERACTIONS =================
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tabName).classList.add("active");
+  document.getElementById("nav-" + tabName).classList.add("active");
+}
+
+function cycleLanguage() {
+  const idx = LANGS.indexOf(state.lang);
+  state.lang = LANGS[(idx + 1) % LANGS.length];
+  saveState();
+  updateAllUI();
+}
+
+function handleGlobeTap(e) {
+  if (e.target.closest("#investorDrone")) return;
+  const gain = getClickValue();
+  state.balance += gain;
+
+  const arena = document.getElementById("clickerArena");
+  const rect = arena.getBoundingClientRect();
+  const tag = document.createElement("div");
+  tag.className = "float-cash";
+  tag.textContent = "+" + formatMoney(gain);
+  tag.style.left = ((e.clientX || rect.left + rect.width / 2) - rect.left - 25) + "px";
+  tag.style.top = ((e.clientY || rect.top + rect.height / 2) - rect.top - 15) + "px";
+  arena.appendChild(tag);
+  setTimeout(() => tag.remove(), 850);
+
+  updateAllUI();
+}
+
+// ================= AD WATCH SIMULATION FOR DRONE & BOOSTS =================
+function playRewardedAd(title, rewardText, onComplete) {
+  const t = I18N[state.lang];
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  backdrop.classList.add("open");
+
+  box.innerHTML = `
+    <h3>${title}</h3>
+    <p>${rewardText}</p>
+    <div style="font-size:12px; color:#fcd34d; font-weight:700;" id="adTimerText">${t.watchingText} (3s)</div>
+    <div class="ad-progress-wrap"><div class="ad-progress-fill" id="adFill"></div></div>
+  `;
+
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += 10;
+    const fill = document.getElementById("adFill");
+    if (fill) fill.style.width = progress + "%";
+    const secLeft = Math.max(0, Math.ceil((100 - progress) / 33));
+    const timerTxt = document.getElementById("adTimerText");
+    if (timerTxt) timerTxt.textContent = `${t.watchingText} (${secLeft}s)`;
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      box.innerHTML = `
+        <h3>✅ Reklama yakunlandi!</h3>
+        <p>${rewardText}</p>
+        <button class="primary-gold-btn" style="width:100%;" id="claimAdBtn">${t.claimRewardBtn}</button>
+      `;
+      document.getElementById("claimAdBtn").onclick = () => {
+        onComplete();
+        backdrop.classList.remove("open");
+        saveState();
+        updateAllUI();
+      };
+    }
+  }, 250);
+}
+
+function openDroneAdModal(e) {
+  e.stopPropagation();
+  const t = I18N[state.lang];
+  const reward = getDroneRewardAmount();
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  backdrop.classList.add("open");
+
+  box.innerHTML = `
+    <h3>${t.watchAdTitle}</h3>
+    <p>${t.watchAdDesc}<br><b style="color:#34d399; font-size:20px;">+${formatMoney(reward)}</b></p>
+    <div style="display:flex; gap:8px;">
+      <button class="action-btn secondary" style="flex:1;" onclick="closeModal()">${t.closeBtn}</button>
+      <button class="primary-gold-btn" style="flex:2;" id="startDroneAdBtn">▶ Reklama ko‘rish (+${formatMoney(reward)})</button>
+    </div>
+  `;
+
+  document.getElementById("startDroneAdBtn").onclick = () => {
+    playRewardedAd(
+      t.watchAdTitle,
+      `Investorlar Droni sarmoyasi: +${formatMoney(reward)}`,
+      () => {
+        state.balance += reward;
+      }
+    );
+  };
+}
+
+function triggerAdBoost() {
+  playRewardedAd(
+    "▶ ×2 Daromad Bonusi",
+    "5 daqiqa davomida barcha klik va soatlik daromadingiz 2 barobar oshadi!",
+    () => {
+      state.boostEndTime = Date.now() + 5 * 60 * 1000;
+    }
+  );
+}
+
+function triggerAdInstantBuild() {
+  const proj = PROJECTS[state.projIndex % PROJECTS.length];
+  const scale = Math.pow(2.2, Math.floor(state.projIndex / PROJECTS.length));
+  const reward = Math.floor(proj.reward * scale);
+
+  playRewardedAd(
+    "⚡ Tezkor Qurilish",
+    `${proj.name} binosi darhol bitkaziladi va +${formatMoney(reward)} mukofot beriladi!`,
+    () => {
+      completeCurrentProject(proj, scale, reward);
+    }
+  );
+}
+
+function buildNextFloor() {
+  const proj = PROJECTS[state.projIndex % PROJECTS.length];
+  const scale = Math.pow(2.2, Math.floor(state.projIndex / PROJECTS.length));
+  const floorCost = Math.floor(proj.floorCost * scale);
+  const reward = Math.floor(proj.reward * scale);
+
+  if (state.balance < floorCost) {
+    showSimpleModal("Mablag‘ yetarli emas", `Keyingi qavat uchun ${formatMoney(floorCost)} kerak. Dunyo xaritasini bosing yoki Investorlar Droni reklamasini ko‘ring!`);
+    return;
+  }
+
+  state.balance -= floorCost;
+  state.projFloorsBuilt += 1;
+
+  if (state.projFloorsBuilt >= proj.floors) {
+    completeCurrentProject(proj, scale, reward);
+  }
+  saveState();
+  updateAllUI();
+}
+
+function completeCurrentProject(proj, scale, reward) {
+  state.balance += reward;
+  state.completedBuildings.push({
+    name: proj.name,
+    icon: proj.icon,
+    floors: proj.floors,
+    rentHour: Math.floor(proj.rentHour * scale)
+  });
+  state.projFloorsBuilt = 0;
+  state.projIndex += 1;
+}
+
+function executeSubContract(id) {
+  const sc = SUB_CONTRACTS.find(x => x.id === id);
+  if (!sc || state.vipCardIndex < sc.minCard) return;
+  const payout = Math.floor(sc.payout * getMultiplier());
+  state.balance += payout;
+  showSimpleModal("✅ Subpodryad Bajarildi!", `${sc.client} buyurtmasi topshirildi va hisobingizga +${formatMoney(payout)} o‘tkazildi.`);
+  saveState();
+  updateAllUI();
+}
+
+function executeGenContract(id) {
+  const gc = GEN_CONTRACTS.find(x => x.id === id);
+  if (!gc || state.vipCardIndex < gc.minCard) return;
+  if (state.balance < gc.cost) {
+    showSimpleModal("Mablag‘ yetarli emas", `Subpodryadchilarga avans berish uchun ${formatMoney(gc.cost)} kerak.`);
+    return;
+  }
+  const profit = Math.floor(gc.profit * getMultiplier());
+  state.balance = state.balance - gc.cost + profit;
+  showSimpleModal("🏛 Genpodryad Foyda!", `${gc.subFirm} obyektni qurib bitirdi! Sof foydangiz: +${formatMoney(profit - gc.cost)}.`);
+  saveState();
+  updateAllUI();
+}
+
+function buyCrew(id) {
+  const item = CREW_ITEMS.find(x => x.id === id);
+  const lvl = state.crewLevels[id] || 0;
+  const cost = Math.floor(item.baseCost * Math.pow(1.45, lvl));
+  if (state.balance < cost) return;
+  state.balance -= cost;
+  state.crewLevels[id] = lvl + 1;
+  saveState();
+  updateAllUI();
+}
+
+function tradeStock(id, dir) {
+  const st = STOCKS.find(s => s.id === id);
+  if (dir > 0) {
+    if (state.balance < st.price) return;
+    state.balance -= st.price;
+    state.portfolio[id] = (state.portfolio[id] || 0) + 1;
+  } else {
+    if ((state.portfolio[id] || 0) <= 0) return;
+    state.portfolio[id] -= 1;
+    state.balance += st.price;
+  }
+  saveState();
+  updateAllUI();
+}
+
+function buyVipCard(idx) {
+  if (idx <= state.vipCardIndex) return;
+  const card = VIP_CARDS[idx];
+  if (state.balance < card.price) {
+    showSimpleModal("VIP Karta Narxi", `${card.name} kartasini ochish uchun ${formatMoney(card.price)} kerak.`);
+    return;
+  }
+  state.balance -= card.price;
+  state.vipCardIndex = idx;
+  saveState();
+  updateAllUI();
+}
+
+function buyVehicle(id) {
+  const v = VEHICLES.find(x => x.id === id);
+  if (!v || state.ownedVehicles.includes(id) || state.vipCardIndex < v.reqCard) return;
+  if (state.balance < v.price) return;
+  state.balance -= v.price;
+  state.ownedVehicles.push(id);
+  saveState();
+  updateAllUI();
+}
+
+function setCountryFilter(code, btn) {
+  state.countryFilter = code;
+  document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  renderCityAndLeaderboard();
+}
+
+function openPlayerCityModal(player) {
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  backdrop.classList.add("open");
+  const skylineHtml = player.city.map(ico => `<span style="font-size:30px; margin:0 4px;">${ico}</span>`).join("");
+
+  box.innerHTML = `
+    <h3>${player.flag} ${player.name}</h3>
+    <p>Unvon: <b style="color:#fcd34d;">${player.card}</b><br>Transport: <b>${player.car}</b><br>Kapital: <b style="color:#34d399;">${formatMoney(player.net)}</b></p>
+    <div style="background:#080a0f; border:1px solid rgba(245,158,11,0.3); border-radius:12px; padding:12px; margin-bottom:14px;">
+      <div style="font-size:11px; color:#94a3b8; margin-bottom:6px;">🏙 QURILGAN SHAHARCHASI</div>
+      <div>${skylineHtml}</div>
+    </div>
+    <button class="primary-gold-btn" style="width:100%;" onclick="closeModal()">Yopish</button>
+  `;
+}
+
+function shareCityModal() {
+  const text = `🏗 ${state.companyName} — Mening Shahrimda ${state.completedBuildings.length} ta bino qurildi! Kapital: ${formatMoney(state.balance)} (${VIP_CARDS[state.vipCardIndex].name})`;
+  showSimpleModal("📤 Do‘stga Ko‘rsatish", `Quyidagi shahar pasportingiz tayyor:\n\n"${text}"`);
+}
+
+function openRenameModal() {
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  backdrop.classList.add("open");
+  box.innerHTML = `
+    <h3>🏢 Kompaniya Nomi</h3>
+    <p>Qurilish kompaniyangiz nomini kiriting:</p>
+    <input class="modal-input" id="newCompanyInput" value="${state.companyName}" maxlength="24">
+    <div style="display:flex; gap:8px;">
+      <button class="action-btn secondary" style="flex:1;" onclick="closeModal()">Bekor</button>
+      <button class="primary-gold-btn" style="flex:1;" onclick="saveCompanyName()">Saqlash</button>
+    </div>
+  `;
+}
+
+function saveCompanyName() {
+  const val = document.getElementById("newCompanyInput").value.trim();
+  if (val) state.companyName = val;
+  closeModal();
+  saveState();
+  updateAllUI();
+}
+
+function showSimpleModal(title, msg) {
+  const backdrop = document.getElementById("modalBackdrop");
+  const box = document.getElementById("modalBox");
+  backdrop.classList.add("open");
+  box.innerHTML = `
+    <h3>${title}</h3>
+    <p>${msg}</p>
+    <button class="primary-gold-btn" style="width:100%;" onclick="closeModal()">OK</button>
+  `;
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+// ================= LOOPS & INIT =================
+loadState();
+updateAllUI();
+setTimeout(triggerEntryDoubleBonus, 300);
+
+// Passive income & boost timer every second
+setInterval(() => {
+  state.balance += getHourlyIncome() / 3600;
+  updateAllUI();
+}, 1000);
+
+// Stock market fluctuation every 6 seconds
+setInterval(() => {
+  STOCKS.forEach(st => {
+    st.prev = st.price;
+    const change = (Math.random() - 0.48) * 0.18;
+    st.price = Math.max(4, Math.round(st.price * (1 + change)));
+  });
+  if (document.getElementById("tab-exchange").classList.contains("active")) {
+    renderStocks();
+  }
+}, 6000);
+
+// Auto-save every 5 seconds
+setInterval(saveState, 5000);
+</script>
+</body>
+</html>
