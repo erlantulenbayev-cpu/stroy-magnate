@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Stroy Magnate PRO 7D • 2027 Edition</title>
+  <title>Stroy Magnate PRO 7D • 2027 Nano Edition</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg: #040711;
-      --glass: rgba(16, 24, 44, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass: rgba(12, 19, 36, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --gold: #f59e0b;
       --gold-bright: #fde047;
       --emerald: #10b981;
       --cyan: #38bdf8;
-      --purple: #a855f7;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -25,14 +24,13 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 114px;
+      padding-bottom: 138px;
       transition: background 0.6s ease;
     }
     body.day-theme {
       background: radial-gradient(circle at 50% -10%, #0284c7 0%, #1e3a8a 60%, #0f172a 100%);
     }
 
-    /* 2027 LIQUID GLASS TOP HUD */
     .top-hud {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       padding: 10px 12px 6px; position: relative; z-index: 25;
@@ -54,20 +52,19 @@
     }
     .lang-picker option { background: #0b1120; color: #fff; }
 
-    /* NEXT-GEN HOLOGRAPHIC BANK CARD */
     .holo-card {
-      margin: 4px 12px 10px; border-radius: 24px; padding: 15px 17px; position: relative; overflow: hidden;
+      margin: 4px 12px 10px; border-radius: 24px; padding: 14px 17px; position: relative; overflow: hidden;
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(253, 224, 71, 0.45);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255,255,255,0.3);
+      border: 1px solid rgba(253, 224, 71, 0.48);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255,255,255,0.35);
       transition: background 0.5s ease;
     }
     .holo-card::before {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, transparent 40%, rgba(56,189,248,0.12) 75%, rgba(253,224,71,0.18) 100%);
+      background: linear-gradient(120deg, rgba(255,255,255,0.16) 0%, transparent 40%, rgba(56,189,248,0.14) 75%, rgba(253,224,71,0.2) 100%);
       pointer-events: none;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .chip-group { display: flex; align-items: center; gap: 8px; }
     .gold-chip { width: 34px; height: 23px; border-radius: 6px; background: linear-gradient(135deg, #fef08a, #d97706); border: 1px solid rgba(255,255,255,0.6); }
     .card-circles { display: flex; }
@@ -78,29 +75,28 @@
       background: rgba(0,0,0,0.55); border: 1px solid rgba(253,224,71,0.5); color: var(--gold-bright);
       font-size: 10px; font-weight: 900; padding: 4px 11px; border-radius: 20px; letter-spacing: 0.5px;
     }
-    .balance-main { font-size: 28px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+    .balance-main { font-size: 27px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
     .balance-cents { font-size: 18px; color: var(--gold-bright); }
-    .card-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; }
-    .income-stats { font-size: 11px; font-weight: 800; line-height: 1.45; }
+    .card-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 5px; }
+    .income-stats { font-size: 11px; font-weight: 800; line-height: 1.4; }
     .income-stats .tap-v { color: #34d399; }
     .income-stats .hr-v { color: #38bdf8; }
     .tier-info { text-align: right; }
     .tier-name { font-size: 11px; font-weight: 900; color: var(--gold-bright); }
     .tier-tower { font-size: 10px; color: #cbd5e1; font-weight: 700; }
-    .bar-bg { margin-top: 8px; height: 6px; background: rgba(0,0,0,0.5); border-radius: 8px; overflow: hidden; }
+    .bar-bg { margin-top: 7px; height: 6px; background: rgba(0,0,0,0.5); border-radius: 8px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8); width: 0%; transition: width 0.25s; }
     .rebirth-cta {
-      margin-top: 9px; width: 100%; border: none; border-radius: 12px; padding: 9px;
+      margin-top: 8px; width: 100%; border: none; border-radius: 12px; padding: 9px;
       background: linear-gradient(90deg, #f59e0b, #fde047); color: #000;
       font-size: 11px; font-weight: 900; cursor: pointer; display: none;
       box-shadow: 0 0 20px rgba(253,224,71,0.6);
     }
 
-    /* PAGES */
     .tab-page { display: none; padding: 0 12px; }
     .tab-page.active { display: block; }
 
-    .quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .quick-row { display: flex; gap: 8px; margin-bottom: 9px; }
     .sq-glass {
       width: 44px; height: 44px; border-radius: 15px; background: var(--glass); backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border); color: var(--gold-bright); font-size: 19px;
@@ -114,35 +110,47 @@
     }
     .turbo-btn.active { background: linear-gradient(90deg, #059669, #10b981); color: #fff; border-color: #6ee7b7; }
 
-    /* 7D STAGE */
+    /* NANO PHOTOREALISTIC STAGE */
     .stage-7d {
       position: relative; height: 345px; border-radius: 26px; overflow: hidden; cursor: pointer;
-      background: radial-gradient(circle at 50% 30%, #1e3b70 0%, #050914 90%);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 45px rgba(56,189,248,0.16);
+      background: #060b19;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 22px 55px rgba(0,0,0,0.85), inset 0 0 35px rgba(56,189,248,0.22);
     }
-    body.day-theme .stage-7d { background: radial-gradient(circle at 50% 20%, #38bdf8 0%, #1d4ed8 88%); }
-    canvas { width: 100%; height: 100%; display: block; }
+    .nano-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.95) contrast(1.08) saturate(1.15);
+      transform: scale(1.03); transition: transform 0.6s ease; pointer-events: none;
+    }
+    .stage-7d:active .nano-bg-img { transform: scale(1.07); }
+    .stage-vignette {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(4,7,17,0.48) 0%, rgba(4,7,17,0.08) 45%, rgba(4,7,17,0.72) 100%);
+      pointer-events: none;
+    }
+    canvas { position: relative; z-index: 5; width: 100%; height: 100%; display: block; }
+
     .drone-badge {
       position: absolute; top: 12px; left: 12px; z-index: 15; display: flex; align-items: center; gap: 8px;
-      background: rgba(8, 13, 26, 0.86); backdrop-filter: blur(14px);
-      border: 1px solid rgba(253,224,71,0.7); padding: 6px 12px; border-radius: 28px; cursor: pointer;
+      background: rgba(8, 13, 26, 0.85); backdrop-filter: blur(14px);
+      border: 1px solid rgba(253,224,71,0.75); padding: 6px 12px; border-radius: 28px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
     }
     .pulse-green { width: 9px; height: 9px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981; }
     .zone-chip {
-      position: absolute; top: 12px; right: 12px; background: rgba(12, 19, 36, 0.85); backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border); color: var(--gold-bright); font-size: 10px; font-weight: 900;
+      position: absolute; top: 12px; right: 12px; z-index: 15; background: rgba(12, 19, 36, 0.85); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); color: var(--gold-bright); font-size: 10px; font-weight: 900;
       padding: 6px 11px; border-radius: 16px; pointer-events: none;
     }
     .stage-hint {
-      position: absolute; bottom: 10px; width: 100%; text-align: center; font-size: 10px; font-weight: 800;
-      color: rgba(255,255,255,0.92); text-shadow: 0 2px 10px rgba(0,0,0,0.95); pointer-events: none;
+      position: absolute; bottom: 10px; width: 100%; z-index: 15; text-align: center; font-size: 10px; font-weight: 900;
+      color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.98); pointer-events: none; letter-spacing: 0.4px;
     }
     .pop-money {
-      position: absolute; font-weight: 900; font-size: 19px; color: #fde047;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.95); pointer-events: none; animation: popRise 0.85s ease-out forwards; z-index: 30;
+      position: absolute; font-weight: 900; font-size: 20px; color: #fde047;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.98); pointer-events: none; animation: popRise 0.85s ease-out forwards; z-index: 30;
     }
-    @keyframes popRise { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-78px) scale(1.18); } }
+    @keyframes popRise { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-82px) scale(1.2); } }
 
     .glass-panel {
       margin-top: 10px; background: var(--glass); backdrop-filter: blur(18px);
@@ -163,41 +171,49 @@
     }
     .item-l { display: flex; align-items: center; gap: 10px; }
     .ico-box {
-      width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.07);
+      width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,0.08);
       display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0;
     }
     .t-main { font-size: 13px; font-weight: 800; }
     .t-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .t-gain { font-size: 11px; color: #34d399; font-weight: 800; margin-top: 2px; }
     .cta-gold {
-      border: none; border-radius: 13px; padding: 9px 12px; font-size: 11px; font-weight: 900;
-      background: linear-gradient(90deg, #f59e0b, #eab308); color: #000; cursor: pointer; white-space: nowrap;
+      border: none; border-radius: 13px; padding: 10px 13px; font-size: 12px; font-weight: 900;
+      background: linear-gradient(90deg, #f59e0b, #fde047); color: #000; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(245,158,11,0.35);
     }
-    .cta-gold.done { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
-    .cta-gold:disabled { background: rgba(30,41,59,0.75); color: #64748b; }
+    .cta-gold.done { background: rgba(16,185,129,0.22); color: #34d399; border: 1px solid rgba(16,185,129,0.45); box-shadow: none; }
+    .cta-gold:disabled { background: rgba(30,41,59,0.78); color: #64748b; box-shadow: none; }
 
-    /* TOWN & ARCHITECTURE CARDS */
+    /* NANO TOWN VIEWPORT */
     .town-viewport {
-      background: radial-gradient(circle at 50% 25%, #1c396b 0%, #060c1a 90%);
-      border: 1px solid rgba(56,189,248,0.42); border-radius: 22px; padding: 8px; margin-bottom: 10px;
+      position: relative; border: 1px solid rgba(253,224,71,0.45); border-radius: 22px; overflow: hidden; margin-bottom: 10px;
+      background: #060c1a; box-shadow: 0 15px 35px rgba(0,0,0,0.75);
     }
-    #town7DCanvas { height: 255px; border-radius: 15px; }
-    .town-bar { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #cbd5e1; margin-top: 6px; padding: 0 4px; }
+    .town-bg-img {
+      position: absolute; inset: 0; width: 100%; height: 265px; object-fit: cover;
+      filter: brightness(0.92) contrast(1.08); pointer-events: none;
+    }
+    #town7DCanvas { position: relative; z-index: 5; height: 265px; }
+    .town-bar {
+      position: relative; z-index: 10; background: rgba(8, 13, 26, 0.88); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #fde047; padding: 8px 12px;
+    }
     .cards-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
     .arch-card {
-      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid rgba(56,189,248,0.3);
+      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid rgba(253,224,71,0.28);
       border-radius: 18px; padding: 10px; text-align: center;
     }
-    .arch-preview { height: 78px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
-    .lvl-pill { display: inline-block; font-size: 10px; font-weight: 900; background: rgba(56,189,248,0.2); color: #38bdf8; padding: 2px 9px; border-radius: 10px; }
+    .arch-preview { height: 82px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+    .lvl-pill { display: inline-block; font-size: 10px; font-weight: 900; background: rgba(56,189,248,0.22); color: #38bdf8; padding: 2px 9px; border-radius: 10px; }
 
     /* FLOATING DOCK NAV */
     .dock-nav {
       position: fixed; bottom: 32px; left: 10px; right: 10px; height: 66px;
-      background: rgba(10, 16, 30, 0.86); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255,255,255,0.15); border-radius: 24px;
+      background: rgba(10, 16, 30, 0.88); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 24px;
       display: flex; justify-content: space-around; align-items: center; padding: 0 4px; z-index: 50;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.85);
     }
     .dock-btn {
       background: transparent; border: 1px solid transparent; color: var(--muted);
@@ -206,18 +222,17 @@
     }
     .dock-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.1; }
     .dock-btn span { font-size: 10px; font-weight: 800; }
-    .dock-btn.active { color: var(--gold-bright); background: rgba(245,158,11,0.18); border-color: rgba(253,224,71,0.45); transform: translateY(-2px); }
-    .dock-btn.w-center.active { background: linear-gradient(135deg, rgba(16,185,129,0.28), rgba(245,158,11,0.25)); border-color: #34d399; color: #6ee7b7; }
+    .dock-btn.active { color: var(--gold-bright); background: rgba(245,158,11,0.2); border-color: rgba(253,224,71,0.5); transform: translateY(-2px); }
+    .dock-btn.w-center.active { background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(245,158,11,0.25)); border-color: #34d399; color: #6ee7b7; }
 
     .ad-footer {
       position: fixed; bottom: 0; left: 0; right: 0; height: 28px; background: #050811;
-      border-top: 1px solid rgba(245,158,11,0.22); display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(245,158,11,0.25); display: flex; align-items: center; justify-content: space-between;
       padding: 0 14px; font-size: 10px; z-index: 55;
     }
     .ad-badge { background: var(--gold); color: #000; font-weight: 900; padding: 1px 5px; border-radius: 4px; margin-right: 6px; }
 
-    /* MODALS & TOAST */
-    .modal-wrap { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-wrap { position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-wrap.open { display: flex; }
     .modal-inner { width: 100%; max-width: 390px; background: #0f172a; border: 1px solid rgba(253,224,71,0.45); border-radius: 24px; padding: 18px; text-align: center; }
     .days-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0; }
@@ -238,7 +253,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- TOP HUD -->
   <div class="top-hud">
     <div class="user-glass">
       <span>🌐</span>
@@ -260,7 +274,6 @@
     </div>
   </div>
 
-  <!-- HOLOGRAPHIC VIP CARD -->
   <div class="holo-card" id="vipCard" style="background: linear-gradient(135deg, rgba(30,41,59,0.88), rgba(15,23,42,0.95));">
     <div class="card-header">
       <div class="chip-group">
@@ -284,7 +297,7 @@
     <button class="rebirth-cta" id="rebirthBtn" onclick="upgradeToNextCardReset()"></button>
   </div>
 
-  <!-- 1. DUNYO -->
+  <!-- 1. DUNYO (NANO 8K RENDER + LIVE OVERLAY) -->
   <div id="page-dunyo" class="tab-page active">
     <div class="quick-row">
       <button class="sq-glass" onclick="openDailyModal()">🎁<span class="notif-dot" id="dailyDot"></span></button>
@@ -293,6 +306,8 @@
     </div>
 
     <div class="stage-7d" id="arenaBox" onclick="handleArenaClick(event)">
+      <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTpiZTg4NzY3YzYzOTE3NWM4OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1MjM2ZmEwMzM2ODowMDA2NjNlYmE0ZTEwYjhmEAIYASIKaW1hZ2UvanBlZw==" class="nano-bg-img" alt="7D Metropolis" />
+      <div class="stage-vignette"></div>
       <div class="drone-badge" onclick="event.stopPropagation(); triggerDroneReward();">
         <div class="pulse-green"></div>
         <div>
@@ -311,11 +326,11 @@
         <div style="font-size:12px; font-weight:900; color:var(--gold);" id="activeProjFloor">0 / 4 qavat</div>
       </div>
       <div class="bar-bg" style="height:8px; margin-bottom:10px;"><div class="bar-fill" id="activeProjFill" style="background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
-      <button class="cta-gold" style="width:100%; padding:11px; font-size:13px;" id="buildFloorBtn" onclick="buildNextFloor()">QAVAT QURISH</button>
+      <button class="cta-gold" style="width:100%; padding:12px; font-size:13px;" id="buildFloorBtn" onclick="buildNextFloor()">QAVAT QURISH</button>
     </div>
   </div>
 
-  <!-- 2. SHAHRIM -->
+  <!-- 2. SHAHRIM (NANO 8K RENDER + LIVE BUILDINGS) -->
   <div id="page-shahrim" class="tab-page">
     <div class="sec-title">
       <span id="secTownTitle">🏙 Mening Shaharcham (7D)</span>
@@ -325,6 +340,8 @@
     <div class="pill-row" id="districtTabs"></div>
 
     <div class="town-viewport">
+      <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTpiZTg4NzY3YzYzOTE3NWM4OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1MjM2ZmEwMzM2ODowMDA2NjNlYmE0ZTEwYjhmEAIYASIKaW1hZ2UvanBlZw==" class="town-bg-img" alt="7D Town" />
+      <div class="stage-vignette"></div>
       <canvas id="town7DCanvas"></canvas>
       <div class="town-bar">
         <span id="townCountText">Binolar: 0</span>
@@ -457,7 +474,6 @@
     </div>
   </div>
 
-  <!-- 2-FAYL: 7D ARXITEKTURA VA O'YIN MANTIQI -->
   <script src="engine7d.js"></script>
 </body>
 </html>

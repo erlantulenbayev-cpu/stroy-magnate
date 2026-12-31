@@ -226,51 +226,50 @@ const VIP_CARDS = [
   { id: 5, req: 3e24, mult: 6500, landmark: "Jeddah Tower (1,008m) & Mega-Tower #∞", bg: "linear-gradient(135deg, rgba(24,24,27,0.95), rgba(0,0,0,0.98))" }
 ];
 
-// DISTINCT 7D ARCHITECTURAL SHAPES: cottage, poolvilla, campus, hotel, dome, tower, spire
 const DISTRICTS = [
   {
     id: 0, unlockCost: 0,
     buildings: [
-      { id: "villa", arch: "cottage", name: "Zamonaviy Kottej", baseCost: 2e6, rent: 1.5e7, h: 1.3, color: "#f59e0b" },
-      { id: "townhouse", arch: "poolvilla", name: "Smart Villa & Hovuz", baseCost: 1.8e7, rent: 9.5e7, h: 1.5, color: "#38bdf8" }
+      { id: "villa", arch: "cottage", name: "Zamonaviy Kottej", baseCost: 2e6, rent: 1.5e7, h: 1.5, color: "#f59e0b" },
+      { id: "townhouse", arch: "poolvilla", name: "Smart Villa & Hovuz", baseCost: 1.8e7, rent: 9.5e7, h: 1.7, color: "#38bdf8" }
     ]
   },
   {
     id: 1, unlockCost: 5e8,
     buildings: [
-      { id: "school", arch: "campus", name: "Xalqaro Maktab", baseCost: 1.2e9, rent: 4.8e9, h: 1.8, color: "#3b82f6" },
-      { id: "campus", arch: "campus", name: "Smart Residence & Campus", baseCost: 1.5e10, rent: 4.5e10, h: 2.1, color: "#60a5fa" }
+      { id: "school", arch: "campus", name: "Xalqaro Maktab", baseCost: 1.2e9, rent: 4.8e9, h: 2.0, color: "#3b82f6" },
+      { id: "campus", arch: "campus", name: "Smart Residence & Campus", baseCost: 1.5e10, rent: 4.5e10, h: 2.3, color: "#60a5fa" }
     ]
   },
   {
     id: 2, unlockCost: 3e11,
     buildings: [
-      { id: "hotel", arch: "hotel", name: "5★ Garden Hotel", baseCost: 8e11, rent: 2.4e12, h: 2.5, color: "#10b981" },
-      { id: "burjalarab", arch: "spire", name: "Burj Al Arab Resort (321m)", baseCost: 9e12, rent: 2.2e13, h: 2.9, color: "#34d399" }
+      { id: "hotel", arch: "hotel", name: "5★ Garden Hotel", baseCost: 8e11, rent: 2.4e12, h: 2.7, color: "#10b981" },
+      { id: "burjalarab", arch: "spire", name: "Burj Al Arab Resort (321m)", baseCost: 9e12, rent: 2.2e13, h: 3.1, color: "#34d399" }
     ]
   },
   {
     id: 3, unlockCost: 1.5e14,
     buildings: [
-      { id: "mall", arch: "dome", name: "Tashkent City Mall", baseCost: 4e14, rent: 1.1e15, h: 2.2, color: "#a855f7" },
-      { id: "futuremuseum", arch: "dome", name: "Museum of the Future & Expo", baseCost: 5e15, rent: 1.2e16, h: 2.6, color: "#c084fc" }
+      { id: "mall", arch: "dome", name: "Tashkent City Mall", baseCost: 4e14, rent: 1.1e15, h: 2.4, color: "#a855f7" },
+      { id: "futuremuseum", arch: "dome", name: "Museum of the Future & Expo", baseCost: 5e15, rent: 1.2e16, h: 2.8, color: "#c084fc" }
     ]
   },
   {
     id: 4, unlockCost: 8e16,
     buildings: [
-      { id: "nestone", arch: "tower", name: "Nest One & Stroy Magnat Tower (266.5m)", baseCost: 2e17, rent: 4.5e17, h: 3.1, color: "#fbbf24" },
-      { id: "abudhabi", arch: "spire", name: "Abu Dhabi Plaza (311m) & Çamlıca (369m)", baseCost: 1.5e18, rent: 3.1e18, h: 3.4, color: "#38bdf8" },
-      { id: "lakhta", arch: "spire", name: "Lakhta Center (462m) & One WTC (541m)", baseCost: 1.2e19, rent: 2.4e19, h: 3.7, color: "#60a5fa" },
-      { id: "shanghai", arch: "tower", name: "Abraj Al-Bait (601m) & Shanghai Tower (632m)", baseCost: 9e19, rent: 1.7e20, h: 4.0, color: "#34d399" },
-      { id: "burjkhalifa", arch: "spire", name: "Merdeka 118 (678.9m) & Burj Khalifa (828m)", baseCost: 7e20, rent: 1.3e21, h: 4.5, color: "#fde047" }
+      { id: "nestone", arch: "tower", name: "Nest One & Stroy Magnat Tower (266.5m)", baseCost: 2e17, rent: 4.5e17, h: 3.3, color: "#fbbf24" },
+      { id: "abudhabi", arch: "spire", name: "Abu Dhabi Plaza (311m) & Çamlıca (369m)", baseCost: 1.5e18, rent: 3.1e18, h: 3.6, color: "#38bdf8" },
+      { id: "lakhta", arch: "spire", name: "Lakhta Center (462m) & One WTC (541m)", baseCost: 1.2e19, rent: 2.4e19, h: 3.9, color: "#60a5fa" },
+      { id: "shanghai", arch: "tower", name: "Abraj Al-Bait (601m) & Shanghai Tower (632m)", baseCost: 9e19, rent: 1.7e20, h: 4.2, color: "#34d399" },
+      { id: "burjkhalifa", arch: "spire", name: "Merdeka 118 (678.9m) & Burj Khalifa (828m)", baseCost: 7e20, rent: 1.3e21, h: 4.7, color: "#fde047" }
     ]
   },
   {
     id: 5, unlockCost: 5e21,
     buildings: [
-      { id: "jeddah", arch: "spire", name: "Jeddah Tower (1,008m • 1 KM)", baseCost: 1.5e22, rent: 2.8e22, h: 4.9, color: "#f59e0b" },
-      { id: "megainf", arch: "spire", name: "Mega-Tower #∞ (Orbital Skyscraper)", baseCost: 2e23, rent: 3.5e23, h: 5.3, color: "#ec4899" }
+      { id: "jeddah", arch: "spire", name: "Jeddah Tower (1,008m • 1 KM)", baseCost: 1.5e22, rent: 2.8e22, h: 5.1, color: "#f59e0b" },
+      { id: "megainf", arch: "spire", name: "Mega-Tower #∞ (Orbital Skyscraper)", baseCost: 2e23, rent: 3.5e23, h: 5.5, color: "#ec4899" }
     ]
   }
 ];
@@ -361,140 +360,67 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 2300);
 }
 
-// ==================== 7D ARCHITECTURAL SVG MINIATURE FOR CARDS ====================
+// ==================== LIFELIKE 3D ARCHITECTURAL SVG MINIATURES ====================
 function getArchSVG(arch, color) {
+  const uid = arch + Math.floor(Math.random() * 10000);
   if (arch === "cottage") {
-    return `<svg width="86" height="72" viewBox="0 0 86 72">
-      <polygon points="43,10 14,32 72,32" fill="${color}" stroke="#fff" stroke-width="1.2"/>
-      <rect x="20" y="32" width="46" height="30" rx="3" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1"/>
-      <rect x="27" y="40" width="10" height="10" fill="#fde047"/><rect x="49" y="40" width="10" height="10" fill="#fde047"/>
-      <rect x="38" y="47" width="10" height="15" fill="#f59e0b"/>
+    return `<svg width="96" height="78" viewBox="0 0 96 78">
+      <defs>
+        <linearGradient id="rf_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+        <linearGradient id="wl_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+      </defs>
+      <ellipse cx="48" cy="68" rx="36" ry="7" fill="rgba(16,185,129,0.35)"/>
+      <polygon points="48,10 14,34 82,34" fill="url(#rf_${uid})" stroke="#fef08a" stroke-width="1"/>
+      <rect x="20" y="34" width="56" height="32" rx="3" fill="url(#wl_${uid})"/>
+      <rect x="26" y="40" width="14" height="12" rx="1.5" fill="#fde047" stroke="#1e293b"/>
+      <rect x="55" y="40" width="14" height="12" rx="1.5" fill="#fde047" stroke="#1e293b"/>
+      <rect x="42" y="48" width="11" height="18" rx="1" fill="#78350f"/>
+      <circle cx="15" cy="58" r="7" fill="#10b981"/><circle cx="81" cy="58" r="7" fill="#059669"/>
     </svg>`;
   }
   if (arch === "poolvilla") {
-    return `<svg width="86" height="72" viewBox="0 0 86 72">
-      <rect x="10" y="24" width="42" height="36" rx="4" fill="#1e40af" stroke="#60a5fa" stroke-width="1.2"/>
-      <polygon points="31,10 8,24 54,24" fill="${color}"/>
-      <rect x="16" y="32" width="12" height="10" fill="#fde047"/><rect x="34" y="32" width="12" height="10" fill="#fde047"/>
-      <ellipse cx="66" cy="54" rx="15" ry="7" fill="#06b6d4" stroke="#67e8f9" stroke-width="1.5"/>
+    return `<svg width="96" height="78" viewBox="0 0 96 78">
+      <defs>
+        <linearGradient id="pl_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+        <linearGradient id="vl_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
+      </defs>
+      <rect x="10" y="24" width="46" height="40" rx="4" fill="url(#vl_${uid})"/>
+      <rect x="10" y="20" width="50" height="5" rx="2" fill="#38bdf8"/>
+      <rect x="15" y="30" width="16" height="14" rx="2" fill="#fde047" stroke="#0f172a"/>
+      <rect x="35" y="30" width="16" height="14" rx="2" fill="#38bdf8" stroke="#0f172a"/>
+      <ellipse cx="72" cy="56" rx="18" ry="9" fill="url(#pl_${uid})" stroke="#cffafe" stroke-width="1.5"/>
     </svg>`;
   }
   if (arch === "dome") {
-    return `<svg width="86" height="72" viewBox="0 0 86 72">
-      <path d="M18,34 A25,22 0 0,1 68,34 Z" fill="${color}" opacity="0.9" stroke="#fde047" stroke-width="1.2"/>
-      <rect x="14" y="34" width="58" height="28" rx="4" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
-      <rect x="22" y="42" width="42" height="12" rx="2" fill="#38bdf8" opacity="0.75"/>
+    return `<svg width="96" height="78" viewBox="0 0 96 78">
+      <path d="M18,36 A30,26 0 0,1 78,36 Z" fill="${color}" stroke="#fde047" stroke-width="1.2"/>
+      <rect x="12" y="36" width="72" height="30" rx="5" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
+      <rect x="20" y="44" width="56" height="14" rx="3" fill="#38bdf8" opacity="0.82"/>
     </svg>`;
   }
   if (arch === "hotel" || arch === "campus") {
-    return `<svg width="86" height="72" viewBox="0 0 86 72">
-      <rect x="16" y="16" width="54" height="48" rx="5" fill="#0f172a" stroke="${color}" stroke-width="1.5"/>
-      <rect x="24" y="10" width="38" height="6" rx="2" fill="${color}"/>
-      <rect x="23" y="23" width="40" height="5" fill="#fde047"/><rect x="23" y="33" width="40" height="5" fill="#38bdf8"/>
-      <rect x="23" y="43" width="40" height="5" fill="#fde047"/><rect x="36" y="53" width="14" height="11" fill="${color}"/>
+    return `<svg width="96" height="78" viewBox="0 0 96 78">
+      <rect x="16" y="14" width="64" height="54" rx="6" fill="#0f172a" stroke="${color}" stroke-width="1.5"/>
+      <rect x="26" y="8" width="44" height="6" rx="2" fill="${color}"/>
+      <rect x="23" y="21" width="50" height="6" rx="1" fill="#fde047"/><rect x="23" y="32" width="50" height="6" rx="1" fill="#38bdf8"/>
+      <rect x="23" y="43" width="50" height="6" rx="1" fill="#fde047"/><rect x="39" y="54" width="18" height="14" rx="2" fill="${color}"/>
     </svg>`;
   }
-  // spire / tower (Burj Khalifa, Jeddah, Shanghai, Nest One)
-  return `<svg width="86" height="72" viewBox="0 0 86 72">
-    <line x1="43" y1="2" x2="43" y2="14" stroke="#fde047" stroke-width="2.2"/>
-    <polygon points="43,12 35,28 51,28" fill="${color}"/>
-    <polygon points="33,28 53,28 57,46 29,46" fill="#1d4ed8" stroke="${color}" stroke-width="1.2"/>
-    <polygon points="27,46 59,46 64,66 22,66" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
-    <line x1="36" y1="35" x2="50" y2="35" stroke="#fde047" stroke-width="2"/>
-    <line x1="31" y1="54" x2="55" y2="54" stroke="#38bdf8" stroke-width="2.5"/>
+  return `<svg width="96" height="78" viewBox="0 0 96 78">
+    <line x1="48" y1="2" x2="48" y2="14" stroke="#fde047" stroke-width="2.5"/>
+    <circle cx="48" cy="2" r="2.5" fill="#fde047"/>
+    <polygon points="48,12 38,30 58,30" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1"/>
+    <polygon points="35,30 61,30 66,50 30,50" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.1"/>
+    <polygon points="27,50 69,50 75,72 21,72" fill="#090d16" stroke="#fde047" stroke-width="1.2"/>
+    <line x1="39" y1="38" x2="57" y2="38" stroke="#fde047" stroke-width="2.2"/>
+    <line x1="33" y1="59" x2="63" y2="59" stroke="#67e8f9" stroke-width="2.6"/>
   </svg>`;
 }
 
-// ==================== 7D MULTI-SHAPE ISOMETRIC ENGINE ====================
+// ==================== NANO PHOTOREALISTIC HUD OVERLAY (NO LEGO CUBES!) ====================
 let sceneAngle = 0.62, isDragging = false, lastX = 0, spinBoost = 0, tick = 0;
 
-function proj(x, y, z, cx, cy, sc, ang) {
-  const c = Math.cos(ang), s = Math.sin(ang);
-  const rx = x * c - z * s, rz = x * s + z * c;
-  return { x: cx + (rx - rz) * 0.866 * sc, y: cy + (rx + rz) * 0.46 * sc - y * sc, d: rx + rz };
-}
-
-function drawBox7D(ctx, x, y, z, w, h, d, cTop, cLeft, cRight, cx, cy, sc, ang, glow = true) {
-  const hw = w / 2, hd = d / 2;
-  const p000 = proj(x - hw, y, z - hd, cx, cy, sc, ang), p100 = proj(x + hw, y, z - hd, cx, cy, sc, ang);
-  const p101 = proj(x + hw, y, z + hd, cx, cy, sc, ang), p001 = proj(x - hw, y, z + hd, cx, cy, sc, ang);
-  const p010 = proj(x - hw, y + h, z - hd, cx, cy, sc, ang), p110 = proj(x + hw, y + h, z - hd, cx, cy, sc, ang);
-  const p111 = proj(x + hw, y + h, z + hd, cx, cy, sc, ang), p011 = proj(x - hw, y + h, z + hd, cx, cy, sc, ang);
-
-  ctx.fillStyle = cLeft;
-  ctx.beginPath(); ctx.moveTo(p001.x, p001.y); ctx.lineTo(p101.x, p101.y); ctx.lineTo(p111.x, p111.y); ctx.lineTo(p011.x, p011.y); ctx.closePath(); ctx.fill();
-
-  ctx.fillStyle = cRight;
-  ctx.beginPath(); ctx.moveTo(p101.x, p101.y); ctx.lineTo(p100.x, p100.y); ctx.lineTo(p110.x, p110.y); ctx.lineTo(p111.x, p111.y); ctx.closePath(); ctx.fill();
-
-  ctx.fillStyle = cTop;
-  ctx.beginPath(); ctx.moveTo(p010.x, p010.y); ctx.lineTo(p110.x, p110.y); ctx.lineTo(p111.x, p111.y); ctx.lineTo(p011.x, p011.y); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.32)"; ctx.lineWidth = 1; ctx.stroke();
-
-  if (glow && h > 0.45) {
-    const fl = Math.max(2, Math.floor(h / 0.42));
-    for (let f = 1; f < fl; f++) {
-      const wy = y + (h * f) / fl;
-      const a1 = proj(x - hw * 0.72, wy, z + hd, cx, cy, sc, ang), a2 = proj(x + hw * 0.72, wy, z + hd, cx, cy, sc, ang);
-      ctx.strokeStyle = f % 2 === 0 ? "#fde047" : "#38bdf8"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y); ctx.stroke();
-    }
-  }
-}
-
-function drawPyramidRoof7D(ctx, x, y, z, w, h, d, c1, c2, cx, cy, sc, ang) {
-  const hw = w / 2, hd = d / 2;
-  const p0 = proj(x - hw, y, z + hd, cx, cy, sc, ang), p1 = proj(x + hw, y, z + hd, cx, cy, sc, ang);
-  const p2 = proj(x + hw, y, z - hd, cx, cy, sc, ang), p3 = proj(x - hw, y, z - hd, cx, cy, sc, ang);
-  const apex = proj(x, y + h, z, cx, cy, sc, ang);
-
-  ctx.fillStyle = c1;
-  ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(apex.x, apex.y); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = c2;
-  ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(apex.x, apex.y); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.stroke();
-}
-
-function drawBuilding7D(ctx, o, cx, cy, sc, ang) {
-  const cTop = o.built ? o.color : "#64748b";
-  const cLeft = o.built ? "#1d4ed8" : "#334155";
-  const cRight = o.built ? "#0f172a" : "#1e293b";
-
-  if (o.arch === "cottage") {
-    drawBox7D(ctx, o.x, 0.04, o.z, 1.45, o.h * 0.65, 1.35, cTop, cLeft, cRight, cx, cy, sc, ang, true);
-    drawPyramidRoof7D(ctx, o.x, 0.04 + o.h * 0.65, o.z, 1.65, o.h * 0.45, 1.55, o.built ? "#f59e0b" : "#475569", o.built ? "#b45309" : "#334155", cx, cy, sc, ang);
-  } else if (o.arch === "poolvilla") {
-    drawBox7D(ctx, o.x - 0.25, 0.04, o.z, 1.25, o.h * 0.85, 1.35, cTop, cLeft, cRight, cx, cy, sc, ang, true);
-    drawPyramidRoof7D(ctx, o.x - 0.25, 0.04 + o.h * 0.85, o.z, 1.4, 0.4, 1.5, "#38bdf8", "#0284c7", cx, cy, sc, ang);
-    drawBox7D(ctx, o.x + 0.65, 0.04, o.z + 0.1, 0.65, 0.08, 1.1, "#22d3ee", "#0891b2", "#0e7490", cx, cy, sc, ang, false);
-  } else if (o.arch === "dome") {
-    drawBox7D(ctx, o.x, 0.04, o.z, 1.75, o.h * 0.72, 1.65, cTop, "#312e81", "#1e1b4b", cx, cy, sc, ang, true);
-    drawPyramidRoof7D(ctx, o.x, 0.04 + o.h * 0.72, o.z, 1.4, o.h * 0.42, 1.4, "#fde047", "#a855f7", cx, cy, sc, ang);
-  } else if (o.arch === "spire" || o.arch === "tower") {
-    // 3-Tier Stepped Skyscraper + Glowing Spire (Burj Khalifa / Jeddah / Shanghai)
-    drawBox7D(ctx, o.x, 0.04, o.z, 1.45, o.h * 0.45, 1.45, cTop, cLeft, cRight, cx, cy, sc, ang, true);
-    drawBox7D(ctx, o.x, 0.04 + o.h * 0.45, o.z, 1.0, o.h * 0.35, 1.0, cTop, "#2563eb", "#1e3a8a", cx, cy, sc, ang, true);
-    drawBox7D(ctx, o.x, 0.04 + o.h * 0.8, o.z, 0.58, o.h * 0.25, 0.58, "#fde047", "#38bdf8", "#0284c7", cx, cy, sc, ang, true);
-    const sb = proj(o.x, 0.04 + o.h * 1.05, o.z, cx, cy, sc, ang);
-    const st = proj(o.x, 0.04 + o.h * 1.32, o.z, cx, cy, sc, ang);
-    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2.6;
-    ctx.beginPath(); ctx.moveTo(sb.x, sb.y); ctx.lineTo(st.x, st.y); ctx.stroke();
-    ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(st.x, st.y, 3, 0, Math.PI * 2); ctx.fill();
-  } else {
-    drawBox7D(ctx, o.x, 0.04, o.z, 1.65, o.h, 1.4, cTop, cLeft, cRight, cx, cy, sc, ang, true);
-  }
-
-  const topY = o.arch === "spire" || o.arch === "tower" ? o.h * 1.38 : o.h * 1.15;
-  const tp = proj(o.x, topY + 0.2, o.z, cx, cy, sc, ang);
-  ctx.font = "bold 9px sans-serif";
-  const tw = ctx.measureText(o.label).width + 10;
-  ctx.fillStyle = "rgba(5, 9, 20, 0.88)";
-  ctx.fillRect(tp.x - tw / 2, tp.y - 11, tw, 14);
-  ctx.strokeStyle = "rgba(253, 224, 71, 0.7)"; ctx.strokeRect(tp.x - tw / 2, tp.y - 11, tw, 14);
-  ctx.fillStyle = "#fde047"; ctx.textAlign = "center"; ctx.fillText(o.label, tp.x, tp.y - 1);
-}
-
-function renderScene7D(canvasId, isTown) {
+function renderNanoOverlay(canvasId, isTown) {
   const c = document.getElementById(canvasId);
   if (!c) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -505,58 +431,102 @@ function renderScene7D(canvasId, isTown) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, r.width, r.height);
 
-  const cx = r.width / 2, cy = isTown ? r.height * 0.67 : r.height * 0.64;
-  const sc = isTown ? 23 : 26;
-  const ang = isTown ? sceneAngle * 0.65 + 0.4 : sceneAngle;
-
-  drawBox7D(ctx, 0, -0.35, 0, 8.0, 0.35, 8.0, "#142c52", "#0a162b", "#071020", cx, cy, sc, ang, false);
-  drawBox7D(ctx, -2.1, 0.01, -2.1, 2.5, 0.04, 2.5, "#065f46", "#064e3b", "#022c22", cx, cy, sc, ang, false);
-  drawBox7D(ctx, 2.1, 0.01, 2.1, 2.5, 0.04, 2.5, "#065f46", "#064e3b", "#022c22", cx, cy, sc, ang, false);
-  drawBox7D(ctx, 0, 0.015, 0, 7.8, 0.03, 0.85, "#1e293b", "#0f172a", "#0f172a", cx, cy, sc, ang, false);
-  drawBox7D(ctx, 0, 0.015, 0, 0.85, 0.03, 7.8, "#1e293b", "#0f172a", "#0f172a", cx, cy, sc, ang, false);
-
-  const car = ((tick * 0.05) % 6.8) - 3.4;
-  drawBox7D(ctx, car, 0.05, 0.18, 0.44, 0.18, 0.24, "#ef4444", "#b91c1c", "#7f1d1d", cx, cy, sc, ang, false);
-  drawBox7D(ctx, -0.18, 0.05, -car, 0.24, 0.18, 0.44, "#38bdf8", "#0284c7", "#0369a1", cx, cy, sc, ang, false);
-
-  const slots = [
-    { x: -2.15, z: -2.05 }, { x: 2.15, z: -2.05 }, { x: -2.15, z: 2.05 }, { x: 2.15, z: 2.05 }, { x: 0, z: 0 }
-  ];
-  const dist = DISTRICTS[state.activeDistrict] || DISTRICTS[0];
-  let objs = [];
-
-  dist.buildings.forEach((b, idx) => {
-    const sp = slots[idx % slots.length];
-    const lvl = state.buildingLevels[b.id] || 0;
-    const h = lvl > 0 ? b.h + Math.min(lvl - 1, 5) * 0.26 : b.h * 0.65;
-    objs.push({
-      x: sp.x, z: sp.z, h, arch: b.arch, color: b.color, built: lvl > 0,
-      label: `${b.name.split(" (")[0]}${lvl > 0 ? " L" + lvl : ""}`
-    });
-  });
-
-  objs.sort((a, b) => proj(a.x, 0, a.z, cx, cy, sc, ang).d - proj(b.x, 0, b.z, cx, cy, sc, ang).d);
-  objs.forEach(o => drawBuilding7D(ctx, o, cx, cy, sc, ang));
-
-  if (!isTown) {
-    const cb = proj(1.1, 0.04, 0.95, cx, cy, sc, ang), ct = proj(1.1, 3.8, 0.95, cx, cy, sc, ang);
-    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(cb.x, cb.y); ctx.lineTo(ct.x, ct.y); ctx.stroke();
-    const sw = Math.sin(tick * 0.04) * 0.5;
-    const je = proj(1.1 - Math.cos(sw) * 2.1, 3.75, 0.95 - Math.sin(sw) * 2.1, cx, cy, sc, ang);
-    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(ct.x, ct.y); ctx.lineTo(je.x, je.y); ctx.stroke();
+  // Subtle Holographic AR Scanning Grid at Bottom Horizon
+  const horizonY = r.height * 0.68;
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+  ctx.lineWidth = 1;
+  for (let i = -4; i <= 4; i++) {
+    ctx.beginPath();
+    ctx.moveTo(r.width / 2 + i * 28, horizonY);
+    ctx.lineTo(r.width / 2 + i * 75, r.height);
+    ctx.stroke();
   }
 
-  const dx = Math.sin(tick * 0.045) * 2.15, dz = Math.cos(tick * 0.035) * 1.65;
-  const dp = proj(dx, 4.3 + Math.sin(tick * 0.1) * 0.15, dz, cx, cy, sc, ang);
-  ctx.fillStyle = "#10b981"; ctx.fillRect(dp.x - 6, dp.y + 4, 12, 8);
-  ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.ellipse(dp.x, dp.y, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
-  const rw = 8 + Math.sin(tick * 0.9) * 5;
-  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
-  [[-14, -4], [14, -4], [-10, 3], [10, 3]].forEach(([ox, oy]) => {
-    ctx.beginPath(); ctx.moveTo(dp.x + ox - rw, dp.y + oy); ctx.lineTo(dp.x + ox + rw, dp.y + oy); ctx.stroke();
+  // Floating Glass AR Callout Pins for Active Buildings
+  const dist = DISTRICTS[state.activeDistrict] || DISTRICTS[0];
+  const pinCoords = [
+    { x: 0.24, y: 0.56 },
+    { x: 0.76, y: 0.52 },
+    { x: 0.28, y: 0.76 },
+    { x: 0.74, y: 0.74 },
+    { x: 0.50, y: 0.44 }
+  ];
+
+  dist.buildings.forEach((b, idx) => {
+    const pt = pinCoords[idx % pinCoords.length];
+    const swayX = Math.sin(sceneAngle + idx) * 10;
+    const px = r.width * pt.x + swayX;
+    const py = r.height * pt.y + Math.sin(tick * 0.05 + idx) * 3;
+    const lvl = state.buildingLevels[b.id] || 0;
+    const shortName = b.name.split(" (")[0];
+    const label = `${shortName} • L${lvl}`;
+
+    // Vertical AR Anchor Beam
+    const beam = ctx.createLinearGradient(px, py, px, py + 28);
+    beam.addColorStop(0, lvl > 0 ? "rgba(253, 224, 71, 0.9)" : "rgba(56, 189, 248, 0.6)");
+    beam.addColorStop(1, "transparent");
+    ctx.strokeStyle = beam;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + 28); ctx.stroke();
+
+    // Glowing Anchor Dot
+    ctx.fillStyle = lvl > 0 ? "#fde047" : "#38bdf8";
+    ctx.beginPath(); ctx.arc(px, py + 28, 3.5, 0, Math.PI * 2); ctx.fill();
+
+    // Sleek Glass Pill Tag
+    ctx.font = "bold 10px -apple-system, sans-serif";
+    const tw = ctx.measureText(label).width + 16;
+    ctx.fillStyle = "rgba(6, 11, 25, 0.84)";
+    ctx.beginPath();
+    ctx.roundRect(px - tw / 2, py - 18, tw, 18, 9);
+    ctx.fill();
+    ctx.strokeStyle = lvl > 0 ? "rgba(253, 224, 71, 0.75)" : "rgba(56, 189, 248, 0.5)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = lvl > 0 ? "#fde047" : "#e2e8f0";
+    ctx.textAlign = "center";
+    ctx.fillText(label, px, py - 6);
   });
+
+  // Sleek 7D Golden-Black Investor Drone Flying Across the Skyline
+  const dx = r.width * 0.5 + Math.sin(tick * 0.035) * (r.width * 0.28);
+  const dy = r.height * 0.26 + Math.cos(tick * 0.07) * 8;
+
+  // Volumetric Cyan Scanner Cone
+  const cone = ctx.createLinearGradient(dx, dy + 6, dx, dy + 72);
+  cone.addColorStop(0, "rgba(56, 189, 248, 0.32)");
+  cone.addColorStop(1, "transparent");
+  ctx.fillStyle = cone;
+  ctx.beginPath();
+  ctx.moveTo(dx - 5, dy + 6); ctx.lineTo(dx + 5, dy + 6);
+  ctx.lineTo(dx + 26, dy + 72); ctx.lineTo(dx - 26, dy + 72);
+  ctx.closePath(); ctx.fill();
+
+  // Gold Cargo Pod + Sleek Carbon Body
+  ctx.fillStyle = "#10b981";
+  ctx.fillRect(dx - 7, dy + 5, 14, 8);
+  ctx.fillStyle = "#f59e0b";
+  ctx.beginPath(); ctx.ellipse(dx, dy, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 1; ctx.stroke();
+
+  // Spinning Holographic Rotors
+  const rw = 10 + Math.sin(tick * 0.9) * 6;
+  ctx.strokeStyle = "#67e8f9"; ctx.lineWidth = 2.2;
+  [[-18, -4], [18, -4], [-13, 3], [13, 3]].forEach(([ox, oy]) => {
+    ctx.beginPath(); ctx.moveTo(dx + ox - rw, dy + oy); ctx.lineTo(dx + ox + rw, dy + oy); ctx.stroke();
+  });
+
+  // Live Construction Sparks on Active Crane Area (Dunyo only)
+  if (!isTown) {
+    const sx = r.width * 0.52 + Math.sin(tick * 0.13) * 14;
+    const sy = r.height * 0.48 + Math.cos(tick * 0.17) * 10;
+    ctx.fillStyle = "#fde047";
+    for (let i = 0; i < 4; i++) {
+      const a = tick * 0.3 + i * 1.5;
+      ctx.fillRect(sx + Math.cos(a) * 8, sy + Math.sin(a) * 8, 2.2, 2.2);
+    }
+  }
 }
 
 function init7DLoop() {
@@ -568,10 +538,10 @@ function init7DLoop() {
   function loop() {
     requestAnimationFrame(loop);
     tick += 1;
-    if (!isDragging) sceneAngle += 0.004 + spinBoost * 0.03;
+    if (!isDragging) sceneAngle += 0.008 + spinBoost * 0.04;
     spinBoost *= 0.9;
-    if (document.getElementById("page-dunyo").classList.contains("active")) renderScene7D("dunyo7DCanvas", false);
-    if (document.getElementById("page-shahrim").classList.contains("active")) renderScene7D("town7DCanvas", true);
+    if (document.getElementById("page-dunyo").classList.contains("active")) renderNanoOverlay("dunyo7DCanvas", false);
+    if (document.getElementById("page-shahrim").classList.contains("active")) renderNanoOverlay("town7DCanvas", true);
   }
   loop();
 }
@@ -692,7 +662,7 @@ function activateBoost() {
   playRewardedAd(() => { state.boostUntil = Date.now() + 5 * 60 * 1000; showToast(T().boostActive); });
 }
 
-// ==================== RENDER TOWN WITH UNIQUE 7D ARCHITECTURAL SVG CARDS ====================
+// ==================== RENDER TOWN WITH ARCHITECTURAL SVG CARDS ====================
 function renderTown() {
   const t = T();
   document.getElementById("districtTabs").innerHTML = DISTRICTS.map((d, i) => {
