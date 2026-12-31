@@ -5,432 +5,425 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Stroy Magnate PRO 7D — 2027 Royal VIP Edition</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #060913;
-      --bg-card: rgba(14, 21, 38, 0.78);
-      --border-glow: rgba(245, 196, 81, 0.35);
+      --bg-card: rgba(16, 23, 42, 0.72);
+      --border-card: rgba(245, 196, 81, 0.28);
       --accent-1: #f5c451;
       --accent-2: #d97706;
+      --accent-glow: rgba(245, 196, 81, 0.35);
       --text-main: #f8fafc;
-      --text-dim: #94a3b8;
-      --dock-bg: rgba(10, 15, 29, 0.9);
-      --card-grad: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #1e1b18 100%);
+      --text-muted: #94a3b8;
+      --dock-bg: rgba(10, 15, 29, 0.88);
     }
 
-    /* 6 TA VIP KARTA BO'YICHA PROGRESSIV DIZAYN MAVZULARI (1 -> 6) */
+    /* 6 TA VIP KARTA BO'YICHA PROGRESSIV INTERFEYS MAVZULARI (1 -> 6) */
     body.tier-1 {
-      --bg-main: #090d16; --bg-card: rgba(18, 25, 42, 0.82);
-      --border-glow: rgba(148, 163, 184, 0.32); --accent-1: #cbd5e1; --accent-2: #64748b;
-      --card-grad: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --bg-main: #070b14;
+      --bg-card: rgba(18, 26, 46, 0.78);
+      --border-card: rgba(148, 163, 184, 0.32);
+      --accent-1: #cbd5e1;
+      --accent-2: #64748b;
+      --accent-glow: rgba(148, 163, 184, 0.25);
     }
     body.tier-2 {
-      --bg-main: #0e0b09; --bg-card: rgba(30, 22, 16, 0.84);
-      --border-glow: rgba(217, 119, 6, 0.45); --accent-1: #f59e0b; --accent-2: #b45309;
-      --card-grad: linear-gradient(135deg, #451a03 0%, #1c1917 65%, #78350f 100%);
+      --bg-main: #0b0907;
+      --bg-card: rgba(34, 22, 14, 0.80);
+      --border-card: rgba(217, 119, 6, 0.42);
+      --accent-1: #fb923c;
+      --accent-2: #b45309;
+      --accent-glow: rgba(251, 146, 60, 0.32);
     }
     body.tier-3 {
-      --bg-main: #040d1a; --bg-card: rgba(10, 26, 52, 0.84);
-      --border-glow: rgba(56, 189, 248, 0.48); --accent-1: #38bdf8; --accent-2: #0284c7;
-      --card-grad: linear-gradient(135deg, #0c4a6e 0%, #082f49 60%, #0284c7 100%);
+      --bg-main: #050d1a;
+      --bg-card: rgba(12, 32, 64, 0.80);
+      --border-card: rgba(56, 189, 248, 0.45);
+      --accent-1: #38bdf8;
+      --accent-2: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.35);
     }
     body.tier-4 {
-      --bg-main: #04130f; --bg-card: rgba(8, 34, 28, 0.84);
-      --border-glow: rgba(16, 185, 129, 0.5); --accent-1: #34d399; --accent-2: #059669;
-      --card-grad: linear-gradient(135deg, #064e3b 0%, #022c22 60%, #047857 100%);
+      --bg-main: #041210;
+      --bg-card: rgba(10, 42, 36, 0.82);
+      --border-card: rgba(52, 211, 153, 0.48);
+      --accent-1: #34d399;
+      --accent-2: #059669;
+      --accent-glow: rgba(52, 211, 153, 0.38);
     }
     body.tier-5 {
-      --bg-main: #10071c; --bg-card: rgba(28, 14, 48, 0.85);
-      --border-glow: rgba(192, 132, 252, 0.52); --accent-1: #e879f9; --accent-2: #9333ea;
-      --card-grad: linear-gradient(135deg, #4c1d95 0%, #1e1b4b 55%, #86198f 100%);
+      --bg-main: #10061c;
+      --bg-card: rgba(36, 14, 62, 0.84);
+      --border-card: rgba(192, 132, 252, 0.52);
+      --accent-1: #c084fc;
+      --accent-2: #7e22ce;
+      --accent-glow: rgba(192, 132, 252, 0.42);
     }
     body.tier-6 {
-      --bg-main: #050507; --bg-card: rgba(16, 14, 12, 0.9);
-      --border-glow: rgba(250, 204, 21, 0.72); --accent-1: #fde047; --accent-2: #ca8a04;
-      --card-grad: linear-gradient(135deg, #09090b 0%, #1c1917 45%, #713f12 85%, #eab308 100%);
+      --bg-main: #090806;
+      --bg-card: rgba(24, 19, 10, 0.88);
+      --border-card: rgba(250, 204, 21, 0.68);
+      --accent-1: #fde047;
+      --accent-2: #ca8a04;
+      --accent-glow: rgba(250, 204, 21, 0.52);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131c36 0%, var(--bg-main) 75%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 145px;
+      padding-bottom: 138px;
       transition: background 0.6s ease;
     }
 
-    /* 3.5 SONIYALIK SPLASH / ZAGRUZKA EKRANI */
+    /* 3.5 SONIYALIK SPLASH / ZAGRUZKA & RASMIY LOGOTIP */
     #splashScreen {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 35%, #1b1508 0%, #05070e 75%);
+      background: radial-gradient(circle at 50% 35%, #1b2544 0%, #050811 85%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; text-align: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .royal-emblem {
-      width: 148px; height: 148px; position: relative;
+    .logo-ring {
+      width: 126px; height: 126px; border-radius: 32px;
+      background: linear-gradient(145deg, rgba(245,196,81,0.22), rgba(15,23,42,0.9));
+      border: 2px solid #f5c451;
+      box-shadow: 0 0 40px rgba(245,196,81,0.45), inset 0 0 20px rgba(56,189,248,0.3);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 0 28px rgba(245, 196, 81, 0.55));
-      animation: pulseEmblem 2s infinite ease-in-out;
+      margin-bottom: 18px; animation: pulseLogo 2s infinite ease-in-out;
     }
-    @keyframes pulseEmblem {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    .brand-title {
-      font-family: 'Cinzel', serif; font-size: 28px; font-weight: 900;
-      letter-spacing: 3px;
-      background: linear-gradient(90deg, #fef08a, #f59e0b, #fde047);
+    @keyframes pulseLogo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .splash-title {
+      font-size: 26px; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fff3b0, #f5c451, #38bdf8);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .brand-sub { font-size: 11px; letter-spacing: 2.5px; color: #cbd5e1; margin-top: 4px; text-transform: uppercase; }
-    .loader-wrap {
-      width: 82%; max-width: 310px; height: 8px; border-radius: 99px;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(245,196,81,0.35);
-      overflow: hidden; margin: 22px 0 10px;
+    .splash-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; letter-spacing: 2px; }
+    .loader-box { width: 82%; max-width: 310px; margin-top: 26px; }
+    .loader-bar {
+      width: 100%; height: 10px; border-radius: 99px;
+      background: rgba(255,255,255,0.08); overflow: hidden;
+      border: 1px solid rgba(245,196,81,0.35);
     }
     .loader-fill {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, #d97706, #fde047);
-      box-shadow: 0 0 14px #f59e0b;
-      transition: width 0.12s linear;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8);
+      transition: width 0.15s linear;
     }
     .loader-task {
-      font-size: 12px; color: #fde047; font-weight: 600;
-      background: rgba(245, 196, 81, 0.1); border: 1px solid rgba(245,196,81,0.28);
-      padding: 8px 14px; border-radius: 12px; margin-top: 10px; max-width: 320px;
+      margin-top: 12px; font-size: 12px; color: #fde047;
+      background: rgba(245,196,81,0.1); border: 1px solid rgba(245,196,81,0.25);
+      padding: 8px 12px; border-radius: 12px;
     }
 
-    /* YANGI O'YINCHI RO'YXATDAN O'TISH (ONBOARDING) */
-    #onboardingModal {
-      position: fixed; inset: 0; z-index: 9500;
-      background: rgba(4, 7, 15, 0.94); backdrop-filter: blur(18px);
-      display: none; align-items: center; justify-content: center; padding: 18px;
+    /* ONBOARDING MODAL (DAVLAT & QURILISH FIRMASI) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 8888;
+      background: rgba(3, 6, 14, 0.88); backdrop-filter: blur(14px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    #onboardingModal.show { display: flex; }
-    .onboard-box {
-      width: 100%; max-width: 400px; border-radius: 26px;
-      background: linear-gradient(160deg, rgba(24,32,54,0.95), rgba(10,14,26,0.98));
-      border: 1.5px solid rgba(245, 196, 81, 0.55);
-      padding: 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 390px; border-radius: 24px;
+      background: linear-gradient(165deg, rgba(22,31,56,0.96), rgba(9,13,24,0.98));
+      border: 1.5px solid var(--accent-1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75); padding: 20px;
     }
     .country-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;
     }
     .country-btn {
-      padding: 9px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04); color: #fff; font-size: 12px; font-weight: 700;
-      cursor: pointer; text-align: center; transition: 0.2s;
+      padding: 8px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: #fff; font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
     }
-    .country-btn.active {
-      border-color: #f5c451; background: rgba(245, 196, 81, 0.2);
-      box-shadow: 0 0 14px rgba(245, 196, 81, 0.35);
-    }
+    .country-btn.active { border-color: #fde047; background: rgba(245,196,81,0.22); font-weight: 700; }
     .vip-input {
       width: 100%; padding: 12px 14px; border-radius: 14px;
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      background: rgba(0,0,0,0.45); color: #fff; font-size: 14px; font-weight: 700;
-      outline: none; margin: 8px 0 14px;
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(245,196,81,0.45);
+      color: #fff; font-size: 14px; font-weight: 600; outline: none; margin: 8px 0 14px;
     }
 
-    /* TOP HEADER & VIP BANK CARD */
+    /* TOP HEADER */
     .top-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px 6px; gap: 6px;
+      padding: 10px 14px; gap: 6px;
+      background: rgba(8, 12, 24, 0.78); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-card); position: sticky; top: 0; z-index: 100;
     }
     .company-pill {
-      display: flex; align-items: center; gap: 7px;
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; gap: 6px;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      padding: 6px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      max-width: 165px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
     }
-    .top-controls { display: flex; align-items: center; gap: 5px; }
-    .icon-pill {
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      color: var(--text-main); border-radius: 10px; padding: 5px 8px;
-      font-size: 11px; font-weight: 800; cursor: pointer;
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-chip {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      color: #fff; border-radius: 12px; padding: 6px 9px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 4px;
     }
-    .ai-pill {
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      border: 1px solid rgba(196, 181, 253, 0.6); color: #fff;
-      box-shadow: 0 0 12px rgba(124, 58, 237, 0.5);
+    .ai-chip {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border: 1px solid #c4b5fd; box-shadow: 0 0 14px rgba(124,58,237,0.45);
+    }
+    select.lang-sel {
+      background: var(--bg-card); color: #fde047; border: 1px solid var(--border-card);
+      border-radius: 12px; padding: 6px 6px; font-size: 11px; font-weight: 800; outline: none;
     }
 
+    /* VIP BANK CARD */
     .vip-card {
-      margin: 6px 14px 12px; border-radius: 22px; padding: 16px 18px;
-      background: var(--card-grad);
-      border: 1.5px solid var(--border-glow);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+      margin: 12px 14px; border-radius: 22px; padding: 16px 18px;
+      background: linear-gradient(135deg, rgba(26,34,58,0.92), rgba(10,14,26,0.96));
+      border: 1.5px solid var(--border-card);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 0 24px var(--accent-glow);
       position: relative; overflow: hidden;
     }
     .vip-card::after {
-      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.12) 50%, transparent 58%);
-      animation: cardShine 5s infinite linear; pointer-events: none;
+      content: ""; position: absolute; top: -40%; right: -20%; width: 180px; height: 180px;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%); pointer-events: none;
     }
-    @keyframes cardShine { 0% { transform: translateX(-35%); } 100% { transform: translateX(35%); } }
-
-    .card-row-top { display: flex; justify-content: space-between; align-items: center; }
-    .chip-group { display: flex; align-items: center; gap: 8px; }
-    .emv-chip {
+    .card-top-row { display: flex; justify-content: space-between; align-items: center; }
+    .chip-emv {
       width: 34px; height: 24px; border-radius: 6px;
       background: linear-gradient(135deg, #fde047, #b45309);
       border: 1px solid rgba(255,255,255,0.4);
     }
-    .mc-circles { display: flex; }
-    .mc-circles span { width: 18px; height: 18px; border-radius: 50%; opacity: 0.9; }
-    .mc-circles span:first-child { background: #ef4444; }
-    .mc-circles span:last-child { background: #f59e0b; margin-left: -7px; }
     .tier-badge {
-      font-size: 10px; font-weight: 800; letter-spacing: 1px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
       padding: 4px 10px; border-radius: 99px;
-      background: rgba(0,0,0,0.45); border: 1px solid var(--border-glow);
-      color: var(--accent-1); text-transform: uppercase;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--accent-1); color: var(--accent-1);
     }
-    .balance-main {
-      font-size: 29px; font-weight: 800; letter-spacing: -0.5px;
-      margin: 10px 0 6px; color: #fff;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+    .balance-val {
+      font-size: 31px; font-weight: 900; margin: 10px 0 4px;
+      letter-spacing: -0.5px; color: #ffffff;
+      text-shadow: 0 2px 14px var(--accent-glow);
     }
-    .rates-row {
-      display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; font-weight: 700;
-    }
-    .rate-green { color: #4ade80; }
-    .card-prog-wrap {
-      margin-top: 10px; background: rgba(0,0,0,0.42); height: 6px; border-radius: 99px; overflow: hidden;
-    }
-    .card-prog-fill {
-      height: 100%; width: 10%; background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
-      transition: width 0.25s ease;
-    }
+    .rates-row { display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; }
+    .rate-green { color: #4ade80; font-weight: 700; line-height: 1.45; }
+    .card-prog-wrap { margin-top: 10px; }
+    .card-prog-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .card-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-2), var(--accent-1)); transition: width 0.3s; }
 
     /* VIEWS */
     .view { display: none; padding: 0 14px; animation: fadeIn 0.25s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* DUNYO & SHAHRIM 7D CANVAS */
-    .stage-card {
-      border-radius: 22px; overflow: hidden;
-      border: 1.5px solid var(--border-glow);
-      background: #070d1b; position: relative;
-      box-shadow: 0 16px 38px rgba(0,0,0,0.65);
+    /* 7D STAGE CANVAS CONTAINER */
+    .stage-box {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1.5px solid var(--border-card);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.6);
+      background: #070d1c; margin-bottom: 12px;
     }
-    canvas.scene7d { width: 100%; height: 295px; display: block; cursor: pointer; }
+    .stage-canvas { width: 100%; height: 295px; display: block; cursor: pointer; }
     .stage-hud-top {
       position: absolute; top: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+      display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
     }
     .hud-btn {
-      pointer-events: auto; background: rgba(9, 14, 28, 0.84); backdrop-filter: blur(10px);
-      border: 1px solid var(--border-glow); color: #fff;
-      padding: 6px 11px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+      pointer-events: auto; border: 1px solid rgba(250,204,21,0.55);
+      background: rgba(9, 14, 28, 0.84); backdrop-filter: blur(10px);
+      color: #fde047; font-size: 11px; font-weight: 800;
+      padding: 7px 11px; border-radius: 99px; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
     }
-    .hud-btn.gold {
-      background: linear-gradient(135deg, rgba(217,119,6,0.92), rgba(245,196,81,0.95));
-      color: #090d16; border: none; box-shadow: 0 0 16px rgba(245,196,81,0.5);
-    }
-    .stage-footer {
+    .hud-btn.gold { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
+    .stage-hud-bottom {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 12px; background: rgba(9, 14, 28, 0.92);
+      padding: 8px 12px; background: rgba(9, 14, 28, 0.92);
       border-top: 1px solid rgba(255,255,255,0.08); font-size: 11px; font-weight: 700;
     }
 
+    /* MAIN ACTION BUTTON */
     .action-main-btn {
-      width: 100%; margin-top: 10px; padding: 14px; border-radius: 16px; border: none;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
-      color: #070a12; font-size: 14px; font-weight: 800; letter-spacing: 0.4px;
-      cursor: pointer; box-shadow: 0 10px 26px rgba(245, 196, 81, 0.35);
-      transition: transform 0.1s ease;
+      width: 100%; padding: 15px; border-radius: 18px; border: none;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #090d16; font-size: 15px; font-weight: 900; letter-spacing: 0.5px;
+      box-shadow: 0 8px 24px var(--accent-glow); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.1s;
     }
-    .action-main-btn:active { transform: scale(0.98); }
+    .action-main-btn:active { transform: scale(0.97); }
 
-    /* QUICK BONUSES ROW */
-    .quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    /* QUICK ROW */
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .q-btn {
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: 14px; padding: 9px 6px; text-align: center;
-      color: #fff; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 14px; padding: 10px 6px; color: #fff;
+      font-size: 11px; font-weight: 700; text-align: center; cursor: pointer;
     }
 
-    /* ZONALAR & SUB-TABS */
-    .h-scroll { display: flex; gap: 7px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
-    .h-scroll::-webkit-scrollbar { display: none; }
+    /* TABS & CARDS GRID */
+    .scroll-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+    .scroll-tabs::-webkit-scrollbar { display: none; }
     .pill-tab {
       white-space: nowrap; padding: 7px 12px; border-radius: 99px;
       background: var(--bg-card); border: 1px solid rgba(255,255,255,0.12);
-      color: var(--text-dim); font-size: 11px; font-weight: 800; cursor: pointer;
+      color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .pill-tab.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
-      color: #070a12; border-color: transparent;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #090d16; border-color: transparent; font-weight: 800;
     }
 
-    /* 2-COLUMN CARDS GRID */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .item-card {
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: 18px; padding: 11px; display: flex; flex-direction: column;
-      justify-content: space-between; text-align: center;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 18px; padding: 12px; text-align: center;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .lvl-tag {
-      align-self: center; font-size: 10px; font-weight: 800; color: var(--accent-1);
-      background: rgba(255,255,255,0.06); padding: 3px 9px; border-radius: 99px; margin-bottom: 6px;
+      font-size: 10px; font-weight: 800; color: #38bdf8;
+      background: rgba(56,189,248,0.12); padding: 3px 8px; border-radius: 99px;
+      display: inline-block; margin: 0 auto 6px;
     }
-    .arch-box {
-      width: 100%; height: 92px; border-radius: 12px; overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #1e293b, #060913);
-      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .item-title { font-size: 12px; font-weight: 800; color: #fff; }
-    .item-sub { font-size: 11px; font-weight: 700; color: #4ade80; margin: 3px 0 8px; }
+    .arch-box { height: 86px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+    .item-title { font-size: 13px; font-weight: 800; margin-top: 4px; }
+    .item-sub { font-size: 11px; color: #4ade80; font-weight: 700; margin: 3px 0 8px; }
     .buy-btn {
-      width: 100%; padding: 8px 6px; border-radius: 11px; border: none;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
-      color: #070a12; font-size: 11px; font-weight: 800; cursor: pointer;
+      width: 100%; padding: 9px 6px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #090d16; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* PROFIL CHUQUR BO'LIMLAR */
+    /* PROFIL DEEP MENU */
     .menu-tile {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
     .menu-tile.gold-tile {
-      background: linear-gradient(135deg, rgba(217,119,6,0.35), rgba(245,196,81,0.18));
-      border-color: var(--accent-1);
+      background: linear-gradient(135deg, rgba(245,196,81,0.28), rgba(180,83,9,0.22));
+      border-color: #fde047;
     }
-    .subpage-head {
-      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    .tile-left { display: flex; align-items: center; gap: 12px; }
+    .tile-ico {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 18px;
     }
+    .subpage-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .back-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-glow);
-      background: var(--bg-card); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-card);
+      background: var(--bg-card); color: #fff; font-size: 16px; cursor: pointer;
     }
 
     /* BIRJA */
     .stock-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: 16px; padding: 11px 12px; margin-bottom: 8px;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 16px; padding: 12px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     /* BOTTOM DOCK & AD BANNER */
-    .bottom-dock {
-      position: fixed; bottom: 38px; left: 10px; right: 10px; z-index: 800;
-      background: var(--dock-bg); backdrop-filter: blur(18px);
-      border: 1.5px solid var(--border-glow); border-radius: 22px;
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.8);
+    .bottom-wrap {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+      background: linear-gradient(to top, #050811 75%, transparent);
+      padding: 6px 10px 4px;
+    }
+    .dock-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--dock-bg); backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card); border-radius: 22px; padding: 5px;
     }
     .nav-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; background: none; border: none; color: var(--text-dim);
-      font-size: 10px; font-weight: 800; padding: 5px 2px; border-radius: 14px; cursor: pointer;
+      background: transparent; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 2px; border-radius: 16px; font-size: 10px; font-weight: 700; cursor: pointer;
     }
     .nav-btn.active {
-      color: var(--accent-1); background: rgba(255,255,255,0.07);
-      box-shadow: inset 0 0 0 1px var(--border-glow);
+      background: rgba(255,255,255,0.08); color: var(--accent-1);
+      box-shadow: inset 0 0 12px var(--accent-glow);
     }
-    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
-
     .ad-strip {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 34px; z-index: 800;
-      background: #04060c; border-top: 1px solid rgba(255,255,255,0.1);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; font-size: 11px; color: #cbd5e1;
+      margin-top: 5px; background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(245,196,81,0.3); border-radius: 10px;
+      padding: 5px 10px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; color: #cbd5e1;
     }
-    .ad-badge { background: #f59e0b; color: #000; font-weight: 900; padding: 1px 5px; border-radius: 4px; font-size: 9px; }
+    .ad-badge { background: #f59e0b; color: #000; font-weight: 900; padding: 1px 5px; border-radius: 4px; margin-right: 6px; }
 
-    /* MODALS & TOAST */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,0.82);
-      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-bg.show { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 390px; background: #0d1426; border: 1.5px solid var(--border-glow);
-      border-radius: 22px; padding: 18px; max-height: 82vh; overflow-y: auto;
-    }
-    #toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px);
-      z-index: 99999; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent-1);
-      color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 800;
-      transition: transform 0.3s ease; pointer-events: none; white-space: nowrap;
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
+    /* FLOATING TEXT & TOAST */
     .float-txt {
-      position: fixed; pointer-events: none; z-index: 8500;
-      font-weight: 900; font-size: 16px; color: #fde047;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      position: fixed; pointer-events: none; z-index: 9000;
+      color: #fde047; font-weight: 900; font-size: 17px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
       animation: floatUp 0.9s ease-out forwards;
     }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-65px) scale(1.2); }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-55px) scale(1.2); } }
+    #toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 9500;
+      background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent-1);
+      color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; white-space: nowrap;
     }
+    #toast.show { opacity: 1; }
   </style>
 </head>
 <body class="tier-1">
 
-  <!-- 1. 3.5 SONIYALIK ZAGRUZKA + RASMIY 3D/7D LOGOTIP -->
+  <!-- 3.5 SONIYALIK SPLASH SCREEN + RASMIY LOGOTIP -->
   <div id="splashScreen">
-    <div class="royal-emblem">
-      <svg viewBox="0 0 160 160" width="148" height="148">
+    <div class="logo-ring">
+      <svg width="78" height="78" viewBox="0 0 100 100">
         <defs>
           <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="50%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#92400e"/>
+            <stop offset="0%" stop-color="#fff3b0"/>
+            <stop offset="50%" stop-color="#f5c451"/>
+            <stop offset="100%" stop-color="#b45309"/>
           </linearGradient>
         </defs>
-        <polygon points="80,8 144,44 144,116 80,152 16,116 16,44" fill="rgba(245,158,11,0.12)" stroke="url(#goldGrad)" stroke-width="4"/>
-        <polygon points="80,22 96,55 96,132 64,132 64,55" fill="url(#goldGrad)"/>
-        <polygon points="48,68 62,68 62,132 48,132" fill="#d97706"/>
-        <polygon points="98,68 112,68 112,132 98,132" fill="#fbbf24"/>
-        <line x1="80" y1="10" x2="80" y2="24" stroke="#fef08a" stroke-width="3"/>
-        <circle cx="80" cy="10" r="3.5" fill="#38bdf8"/>
+        <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+        <polygon points="50,14 62,40 66,82 34,82 38,40" fill="url(#goldGrad)"/>
+        <line x1="50" y1="6" x2="50" y2="84" stroke="#0f172a" stroke-width="2"/>
+        <path d="M22,36 L34,36 M66,36 L78,36" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
-    <div class="brand-title">STROY MAGNATE</div>
-    <div class="brand-sub">7D Royal Architecture • 2027 Edition</div>
-    <div class="loader-wrap"><div class="loader-fill" id="loaderFill"></div></div>
-    <div style="font-size:12px;color:#94a3b8;font-weight:700" id="loaderPct">0%</div>
-    <div class="loader-task" id="loaderTask">🎯 Vazifa: 3 ta qavat quring va +$50.00M VIP bonus oling!</div>
-  </div>
-
-  <!-- 2. YANGI O'YINCHI RO'YXATDAN O'TISH (MAMLAKAT + FIRMA NOMI) -->
-  <div id="onboardingModal">
-    <div class="onboard-box">
-      <div style="font-size:18px;font-weight:800;color:#fde047;text-align:center" id="obTitle">🏢 Qurilish Firmangizni Ochish</div>
-      <div style="font-size:12px;color:#94a3b8;text-align:center;margin:4px 0 12px" id="obSub">Mamlakatingizni tanlang va kompaniyangizga nom bering</div>
-      <div style="font-size:11px;font-weight:800;color:#cbd5e1">1. Mamlakatni tanlang:</div>
-      <div class="country-grid" id="countryGrid"></div>
-      <div style="font-size:11px;font-weight:800;color:#cbd5e1">2. Qurilish firmangiz nomi:</div>
-      <input type="text" id="companyInput" class="vip-input" placeholder="Masalan: Tashkent Stroy Holding" maxlength="26" />
-      <button class="action-main-btn" onclick="completeOnboarding()">🏗️ Firmani Ro‘yxatdan O‘tkazish</button>
+    <div class="splash-title">STROY MAGNATE</div>
+    <div class="splash-sub">ROYAL 7D EMPIRE • 2027</div>
+    <div class="loader-box">
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:6px" id="loaderPct">0%</div>
+      <div class="loader-task" id="loaderTask">🎯 Vazifa: 3 ta qavat quring va +$50.00M VIP bonus oling!</div>
     </div>
   </div>
 
+  <!-- ONBOARDING MODAL (DAVLAT & QURILISH FIRMASI) -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal-card">
+      <div style="font-size:18px;font-weight:900;color:#fde047;text-align:center">🏢 Qurilish Firmasini Ochish</div>
+      <div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:4px">Davlatingizni tanlang va xolding nomini kiriting</div>
+      <div class="country-grid" id="countryGrid"></div>
+      <input type="text" id="companyInput" class="vip-input" placeholder="Masalan: Tashkent Stroy Holding" maxlength="24" />
+      <button class="action-main-btn" onclick="completeOnboarding()">🚀 Imperiyani Boshlash</button>
+    </div>
+  </div>
+
+  <!-- AI & BONUS MODAL -->
+  <div class="modal-backdrop" id="genericModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card" id="modalBody"></div>
+  </div>
+
+  <div id="toast"></div>
+
   <!-- TOP BAR -->
-  <div class="top-bar">
+  <header class="top-bar">
     <div class="company-pill" onclick="openOnboardingEdit()">
       <span id="hdrFlag">🇺🇿</span>
       <span id="hdrCompany">STROY MAGNATE</span>
     </div>
-    <div class="top-controls">
-      <button class="icon-pill ai-pill" onclick="openAIModal()">🤖 AI</button>
-      <button class="icon-pill" id="dayNightBtn" onclick="toggleDayNight()">🌙</button>
-      <button class="icon-pill" id="soundBtn" onclick="toggleSound()">🔊</button>
-      <select class="icon-pill" id="langSelect" onchange="changeLang(this.value)">
+    <div class="top-actions">
+      <button class="icon-chip ai-chip" onclick="openAIModal()">🤖 AI</button>
+      <button class="icon-chip" id="dayNightBtn" onclick="toggleDayNight()">🌙</button>
+      <button class="icon-chip" id="soundBtn" onclick="toggleSound()">🔊</button>
+      <select class="lang-sel" id="langSelect" onchange="changeLang(this.value)">
         <option value="uz">UZ</option>
         <option value="kz">KZ</option>
         <option value="ru">RU</option>
@@ -441,147 +434,143 @@
         <option value="es">ES</option>
       </select>
     </div>
-  </div>
+  </header>
 
   <!-- VIP BANK CARD -->
-  <div class="vip-card">
-    <div class="card-row-top">
-      <div class="chip-group">
-        <div class="emv-chip"></div>
-        <div class="mc-circles"><span></span><span></span></div>
+  <section class="vip-card">
+    <div class="card-top-row">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="chip-emv"></div>
+        <div style="display:flex"><span style="width:16px;height:16px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:16px;height:16px;border-radius:50%;background:#f59e0b;display:inline-block;margin-left:-6px;opacity:0.9"></span></div>
       </div>
       <div class="tier-badge" id="vipCardTitle">1. ODDIY USTA</div>
     </div>
-    <div class="balance-main" id="balanceTxt">$1,500,000.00</div>
+    <div class="balance-val" id="balanceTxt">$1,500,000.00</div>
     <div class="rates-row">
-      <div>
-        <div class="rate-green" id="clickRateTxt">+$250.00K / klik</div>
-        <div class="rate-green" id="hourRateTxt">+$180.00M / soat</div>
+      <div class="rate-green">
+        <div id="clickRateTxt">+$250,000 / klik</div>
+        <div id="hourRateTxt">+$180.00M / soat</div>
       </div>
-      <div style="text-align:right;font-size:10px;color:var(--text-dim)" id="nextCardTxt">Keyingi karta: 0%</div>
+      <div style="text-align:right;font-size:11px;color:var(--text-muted)" id="nextCardTxt">Keyingi karta: 0%</div>
     </div>
-    <div class="card-prog-wrap"><div class="card-prog-fill" id="cardProgFill"></div></div>
-  </div>
-
-  <!-- VIEW 1: PROFIL (CHUQUR 5 BO'LIMLI) -->
-  <div id="view-profil" class="view">
-    <div id="profil-home">
-      <div style="margin-bottom:10px">
-        <div style="font-size:18px;font-weight:800" id="lblProfilHead">👤 Profil</div>
-        <div style="font-size:12px;color:var(--text-dim)" id="lblProfilSub">Sening imperiyang va merosing</div>
-      </div>
-      <div class="menu-tile gold-tile" onclick="openProfilSub('shop')">
-        <div><div style="font-weight:800;font-size:14px">🏪 Magazin</div><div style="font-size:11px;color:#cbd5e1">Reklamasiz VIP va eksklyuziv to‘plamlar</div></div>
-        <span style="font-weight:800">›</span>
-      </div>
-      <div class="menu-tile" onclick="openProfilSub('prestige')">
-        <div><div style="font-weight:800;font-size:14px">🎖 Prestij & Ko‘nikmalar</div><div style="font-size:11px;color:var(--text-dim)">Imperiya ochkolari va daraxt</div></div>
-        <span style="font-weight:800">›</span>
-      </div>
-      <div class="menu-tile" onclick="openProfilSub('forbes')">
-        <div><div style="font-weight:800;font-size:14px">🏆 Forbes 100</div><div style="font-size:11px;color:var(--text-dim)">Jahon milliarderlari reytingi</div></div>
-        <span style="font-weight:800">›</span>
-      </div>
-      <div class="menu-tile" onclick="openProfilSub('rating')">
-        <div><div style="font-weight:800;font-size:14px">📊 Reyting (Liga / Davlat / Dunyo)</div><div style="font-size:11px;color:var(--text-dim)">Haftalik mukofotlar va raqiblar</div></div>
-        <span style="font-weight:800">›</span>
-      </div>
-      <div class="menu-tile" onclick="openProfilSub('achieve')">
-        <div><div style="font-weight:800;font-size:14px">🏅 Yutuqlar (46 ta)</div><div style="font-size:11px;color:var(--text-dim)">Mukofotlarni yig‘ib oling</div></div>
-        <span style="font-weight:800">›</span>
-      </div>
-      <div class="item-card" style="text-align:left;margin-top:8px" id="statsBox"></div>
+    <div class="card-prog-wrap">
+      <div class="card-prog-bar"><div class="card-prog-fill" id="cardProgFill"></div></div>
     </div>
-    <div id="profil-sub" style="display:none"></div>
-  </div>
+  </section>
 
-  <!-- VIEW 2: PREDMETLAR / GARAJ -->
-  <div id="view-predmet" class="view">
-    <div class="h-scroll" id="garageCats"></div>
-    <div class="grid-2" id="garageGrid"></div>
-  </div>
-
-  <!-- VIEW 3: DUNYO (MIR — JONLI QAVAT KO'TARILISHI + 7D DRON) -->
-  <div id="view-dunyo" class="view active">
-    <div class="stage-card">
-      <canvas id="canvasDunyo" class="scene7d"></canvas>
+  <!-- 1. DUNYO (MIR — JONLI QAVAT QURILISHI + 7D DRON) -->
+  <main class="view active" id="view-dunyo">
+    <div class="stage-box">
       <div class="stage-hud-top">
-        <button class="hud-btn gold" onclick="triggerDroneAd()">🛸 7D DRON ▶ +<span id="droneRewardTxt">$125M</span></button>
-        <button class="hud-btn" id="x2Btn" onclick="triggerX2Ad()">⚡ ×2 (5 MIN)</button>
+        <button class="hud-btn gold" onclick="triggerDroneAd()">🛸 7D DRON ▶ +<span id="droneRewardTxt">$117.00M</span></button>
+        <button class="hud-btn" onclick="triggerX2Ad()">⚡ ×2 (5 MIN)</button>
       </div>
-      <div class="stage-footer">
-        <span id="activeProjLabel">🏗️ Faol: Zamonaviy Kottej (0/4)</span>
+      <canvas id="canvasDunyo" class="stage-canvas"></canvas>
+      <div class="stage-hud-bottom">
+        <span id="activeProjLabel">🏗️ Faol: Zamonaviy Kottej (1/4)</span>
         <span style="color:var(--accent-1)" id="envStageLabel">Muhit: 1-Bosqich</span>
       </div>
     </div>
-    <button class="action-main-btn" id="mainBuildBtn" onclick="buildActiveFloor(event)">🏗️ QAVAT QURISH — $6.80M</button>
-    <div class="quick-row">
-      <div class="q-btn" onclick="openDailyModal()">🎁 Kunlik Bonus</div>
-      <div class="q-btn" onclick="openWheelModal()">🎡 Omad Charxi</div>
-      <div class="q-btn" onclick="toggleAutoAI()" id="autoAiBtn">🤖 AI Quruvchi: OFF</div>
+    <button class="action-main-btn" id="mainBuildBtn" onclick="buildActiveFloor(event)">
+      🏗️ QAVAT QURISH — $6.80M
+    </button>
+    <div class="quick-grid">
+      <button class="q-btn" onclick="openDailyModal()">🎁 Kunlik Bonus</button>
+      <button class="q-btn" onclick="openWheelModal()">🎡 Omad Charxi</button>
+      <button class="q-btn" id="autoAiBtn" onclick="toggleAutoAI()">🤖 AI Quruvchi: OFF</button>
     </div>
-  </div>
+  </main>
 
-  <!-- VIEW 4: MENING SHAHARCHAM (6 ZONA + BITGAN & QURILAYOTGAN BINOLAR) -->
-  <div id="view-shahrim" class="view">
-    <div class="stage-card">
-      <canvas id="canvasShahrim" class="scene7d"></canvas>
-      <div class="stage-footer">
+  <!-- 2. SHAHRIM (MENING SHAHARCHAM + 6 ZONA + BINOLAR + PUDRAT + DIREKTORLAR) -->
+  <main class="view" id="view-shahrim">
+    <div class="stage-box">
+      <canvas id="canvasShahrim" class="stage-canvas"></canvas>
+      <div class="stage-hud-bottom">
         <span id="townCountTxt">🏙️ Bitgan: 1 | Qurilmoqda: 1</span>
-        <span style="color:#4ade80" id="townRentTxt">Ijara: +$22.50M/soat</span>
+        <span style="color:#4ade80" id="townRentTxt">Ijara: +$180.00M/soat</span>
       </div>
     </div>
-    <div class="h-scroll" id="zoneTabs"></div>
-    <div class="h-scroll" style="padding-top:0">
+
+    <div class="scroll-tabs" id="zoneTabs"></div>
+
+    <div class="scroll-tabs">
       <button class="pill-tab active" id="subTabBinolar" onclick="setTownSub('binolar')">🏢 Binolar (∞)</button>
       <button class="pill-tab" id="subTabPudrat" onclick="setTownSub('pudrat')">🤝 Sub/Genpudrat (∞)</button>
       <button class="pill-tab" id="subTabDirektor" onclick="setTownSub('direktor')">👔 Direktorlar</button>
     </div>
-    <div class="grid-2" id="townGrid"></div>
-  </div>
 
-  <!-- VIEW 5: BIRJA -->
-  <div id="view-birja" class="view">
-    <div style="font-size:15px;font-weight:800;margin-bottom:8px">📈 Qurilish & Kripto Birjasi</div>
+    <div class="cards-grid" id="townGrid"></div>
+  </main>
+
+  <!-- 3. PREDMETLAR / GARAJ -->
+  <main class="view" id="view-predmet">
+    <div class="scroll-tabs" id="garageCats"></div>
+    <div class="cards-grid" id="garageGrid"></div>
+  </main>
+
+  <!-- 4. BIRJA -->
+  <main class="view" id="view-birja">
     <div id="stockList"></div>
+  </main>
+
+  <!-- 5. PROFIL (ICHIGA KIRILADIGAN 5 CHUQUR BO'LIM) -->
+  <main class="view" id="view-profil">
+    <div id="profil-home">
+      <div class="menu-tile gold-tile" onclick="openProfilSub('shop')">
+        <div class="tile-left"><div class="tile-ico">🏪</div><div><div style="font-weight:800">Magazin</div><div style="font-size:11px;opacity:0.85">Reklamasiz VIP va eksklyuzivlar</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="menu-tile" onclick="openProfilSub('prestige')">
+        <div class="tile-left"><div class="tile-ico">🎖</div><div><div style="font-weight:800">Prestij & Ko‘nikmalar</div><div style="font-size:11px;color:var(--text-muted)">Imperiya ochkolari uchun yangilash</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="menu-tile" onclick="openProfilSub('forbes')">
+        <div class="tile-left"><div class="tile-ico">🏆</div><div><div style="font-weight:800">Forbes 100</div><div style="font-size:11px;color:var(--text-muted)">Jahon milliarderlari reytingi</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="menu-tile" onclick="openProfilSub('rating')">
+        <div class="tile-left"><div class="tile-ico">📊</div><div><div style="font-weight:800">Reyting (Liga / Davlat / Dunyo)</div><div style="font-size:11px;color:var(--text-muted)">Haftalik mukofotlar uchun kurash</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="menu-tile" onclick="openProfilSub('achieve')">
+        <div class="tile-left"><div class="tile-ico">🏅</div><div><div style="font-weight:800">Yutuqlar (46)</div><div style="font-size:11px;color:var(--text-muted)">$Qa va $Qi mukofotlarni yig‘ing</div></div></div>
+        <span>›</span>
+      </div>
+      <div class="item-card" style="text-align:left;margin-top:8px" id="statsBox"></div>
+    </div>
+    <div id="profil-sub" style="display:none"></div>
+  </main>
+
+  <!-- BOTTOM DOCK NAVIGATION -->
+  <div class="bottom-wrap">
+    <nav class="dock-nav">
+      <button class="nav-btn" id="nav-profil" onclick="switchTab('profil')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c2-4 14-4 16 0"/></svg>
+        <span id="tNavProfil">Profil</span>
+      </button>
+      <button class="nav-btn" id="nav-predmet" onclick="switchTab('predmet')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span id="tNavPredmet">Predmetlar</span>
+      </button>
+      <button class="nav-btn active" id="nav-dunyo" onclick="switchTab('dunyo')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span id="tNavDunyo">Dunyo</span>
+      </button>
+      <button class="nav-btn" id="nav-shahrim" onclick="switchTab('shahrim')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        <span id="tNavShahrim">Shahrim</span>
+      </button>
+      <button class="nav-btn" id="nav-birja" onclick="switchTab('birja')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <span id="tNavBirja">Birja</span>
+      </button>
+    </nav>
+    <div class="ad-strip" onclick="triggerBannerAd()">
+      <div><span class="ad-badge">AD</span>StroyDoc AI PRO • 2027 Royal Cloud</div>
+      <div style="color:#fde047;font-weight:800">VIP ›</div>
+    </div>
   </div>
 
-  <!-- BOTTOM 5-TUGMALI DOCK -->
-  <div class="bottom-dock">
-    <button class="nav-btn" id="nav-profil" onclick="switchTab('profil')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
-      <span id="tNavProfil">Profil</span>
-    </button>
-    <button class="nav-btn" id="nav-predmet" onclick="switchTab('predmet')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span id="tNavPredmet">Predmetlar</span>
-    </button>
-    <button class="nav-btn active" id="nav-dunyo" onclick="switchTab('dunyo')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-      <span id="tNavDunyo">Dunyo</span>
-    </button>
-    <button class="nav-btn" id="nav-shahrim" onclick="switchTab('shahrim')">
-      <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
-      <span id="tNavShahrim">Shahrim</span>
-    </button>
-    <button class="nav-btn" id="nav-birja" onclick="switchTab('birja')">
-      <svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8M16 8h4v4"/></svg>
-      <span id="tNavBirja">Birja</span>
-    </button>
-  </div>
-
-  <!-- REKLAMA BANNER -->
-  <div class="ad-strip" onclick="triggerBannerAd()">
-    <div><span class="ad-badge">AD</span> <strong>StroyDoc AI PRO</strong> • 2027 Royal Cloud</div>
-    <span style="color:#f5c451;font-weight:800">VIP ›</span>
-  </div>
-
-  <!-- UMUMIY MODAL (AI, KUNLIK BONUS, CHARXPALAK) -->
-  <div class="modal-bg" id="genericModal" onclick="if(event.target===this)closeModal()">
-    <div class="modal-card" id="modalBody"></div>
-  </div>
-
-  <div id="toast"></div>
-  <script src="engine7d.js?v=7d"></script>
+  <script src="engine7d.js?v=2027"></script>
 </body>
 </html>
