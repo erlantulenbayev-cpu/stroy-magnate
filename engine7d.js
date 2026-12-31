@@ -1,19 +1,210 @@
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.expand(); tg.ready(); }
 
-// ==================== WEB AUDIO + HAPTIC ENGINE ====================
-let soundOn = true;
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
+// 1. 8 TA GLOBAL TIL LUG'ATI
+const I18N = {
+  uz: {
+    profil: "Profil", predmet: "Predmetlar", dunyo: "Dunyo", shahrim: "Shahrim", birja: "Birja",
+    sub: "Sening imperiyang va merosing", buildFloor: "QAVAT QURISH", nextCard: "Keyingi karta",
+    click: "klik", hour: "soat", active: "Faol", stage: "Muhit",
+    tiers: ["1. ODDIY USTA", "2. TAJRIBALI PRORAB", "3. BOSH MUHANDIS", "4. QURILISH DIREKTORI", "5. SHAHAR MAGNATI", "6. IMPERATOR • QORA KARTA"]
+  },
+  kz: {
+    profil: "Профиль", predmet: "Заттар", dunyo: "Әлем", shahrim: "Қалашығым", birja: "Биржа",
+    sub: "Сенің империяң мен мұраң", buildFloor: "ҚАБАТ САЛУ", nextCard: "Келесі карта",
+    click: "клик", hour: "сағат", active: "Белсенді", stage: "Орта",
+    tiers: ["1. ҚАРАПАЙЫМ ШЕБЕР", "2. ТӘЖІРИБЕЛІ ПРОРАБ", "3. БАС ИНЖЕНЕР", "4. ҚҰРЫЛЫС ДИРЕКТОРЫ", "5. ҚАЛА МАГНАТЫ", "6. ИМПЕРАТОР • ҚАРА КАРТА"]
+  },
+  ru: {
+    profil: "Профиль", predmet: "Предметы", dunyo: "Мир", shahrim: "Городок", birja: "Биржа",
+    sub: "Твоя империя, твоё наследие", buildFloor: "ПОСТРОИТЬ ЭТАЖ", nextCard: "След. карта",
+    click: "клик", hour: "час", active: "Проект", stage: "Среда",
+    tiers: ["1. ОБЫЧНЫЙ МАСТЕР", "2. ОПЫТНЫЙ ПРОРАБ", "3. ГЛАВНЫЙ ИНЖЕНЕР", "4. ДИРЕКТОР СТРОЙКИ", "5. МАГНАТ ГОРОДА", "6. ИМПЕРАТОР • ЧЁРНАЯ КАРТА"]
+  },
+  en: {
+    profil: "Profile", predmet: "Items", dunyo: "World", shahrim: "My City", birja: "Exchange",
+    sub: "Your empire & legacy", buildFloor: "BUILD FLOOR", nextCard: "Next card",
+    click: "click", hour: "hr", active: "Active", stage: "Stage",
+    tiers: ["1. ROOKIE BUILDER", "2. SENIOR FOREMAN", "3. CHIEF ENGINEER", "4. CONSTRUCTION DIRECTOR", "5. CITY TYCOON", "6. EMPEROR • BLACK CARD"]
+  },
+  tr: {
+    profil: "Profil", predmet: "Eşyalar", dunyo: "Dünya", shahrim: "Şehrim", birja: "Borsa",
+    sub: "İmparatorluğun ve mirasın", buildFloor: "KAT İNŞA ET", nextCard: "Sonraki kart",
+    click: "tık", hour: "saat", active: "Aktif", stage: "Ortam",
+    tiers: ["1. ACEMİ USTA", "2. KIDEMLİ ŞEF", "3. BAŞ MÜHENDİS", "4. İNŞAAT DİREKTÖRÜ", "5. ŞEHİR MAGNATI", "6. İMPARATOR • SİYAH KART"]
+  },
+  ar: {
+    profil: "الملف", predmet: "المقتنيات", dunyo: "العالم", shahrim: "مدينتي", birja: "البورصة",
+    sub: "إمبراطوريتك وإرثك", buildFloor: "بناء طابق", nextCard: "البطاقة التالية",
+    click: "نقرة", hour: "ساعة", active: "المشروع", stage: "البيئة",
+    tiers: ["1. عامل مبتدئ", "2. مشرف خبير", "3. كبير المهندسين", "4. مدير البناء", "5. قطب المدينة", "6. الإمبراطور • البطاقة السوداء"]
+  },
+  zh: {
+    profil: "个人", predmet: "藏品", dunyo: "世界", shahrim: "我的城市", birja: "交易所",
+    sub: "你的帝国与荣耀", buildFloor: "建造楼层", nextCard: "下一张卡",
+    click: "点击", hour: "小时", active: "项目", stage: "环境",
+    tiers: ["1. 初级工匠", "2. 资深工头", "3. 总工程师", "4. 建设总监", "5. 城市大亨", "6. 帝国黑卡至尊"]
+  },
+  es: {
+    profil: "Perfil", predmet: "Objetos", dunyo: "Mundo", shahrim: "Mi Ciudad", birja: "Bolsa",
+    sub: "Tu imperio y legado", buildFloor: "CONSTRUIR PISO", nextCard: "Sig. tarjeta",
+    click: "clic", hour: "hora", active: "Activo", stage: "Entorno",
+    tiers: ["1. MAESTRO NOVATO", "2. CAPATAZ EXPERTO", "3. INGENIERO JEFE", "4. DIRECTOR DE OBRA", "5. MAGNATE URBANO", "6. EMPERADOR • TARJETA NEGRA"]
+  }
+};
+
+const COUNTRIES = [
+  { flag: "🇺🇿", name: "O‘zbekiston" }, { flag: "🇰🇿", name: "Qozog‘iston" }, { flag: "🇹🇷", name: "Turkiya" },
+  { flag: "🇷🇺", name: "Rossiya" }, { flag: "🇦🇪", name: "BAA / Dubay" }, { flag: "🇺🇸", name: "AQSH" },
+  { flag: "🇸🇦", name: "Saudiya" }, { flag: "🇨🇳", name: "Xitoy" }, { flag: "🇪🇸", name: "Ispaniya" }
+];
+
+const CARD_THRESHOLDS = [0, 5e9, 2e12, 8e14, 5e17, 2e20];
+const CARD_MULTS = [1, 4, 18, 90, 500, 3000];
+
+// 6 TA QURILISH ZONASI (DISTRICTS) & ASL ARXITEKTURA BINOLARI
+const ZONES = [
+  { id: 0, name: "1. Xususiy Sektor", unlock: 0, mult: 1 },
+  { id: 1, name: "2. Turar-Joy & Ta’lim", unlock: 1e9, mult: 12 },
+  { id: 2, name: "3. Kurort & Mehmonxona", unlock: 5e11, mult: 150 },
+  { id: 3, name: "4. Savdo & Expo Siti", unlock: 2e14, mult: 2200 },
+  { id: 4, name: "5. Osmono‘par Siti", unlock: 1e17, mult: 35000 },
+  { id: 5, name: "6. Kelajak & Kosmos ∞", unlock: 5e19, mult: 600000 }
+];
+
+const BUILDINGS = [
+  { id: "cottage", zone: 0, arch: "cottage", name: "Zamonaviy Kottej", baseCost: 6.8e6, baseRent: 22.5e6, floors: 4 },
+  { id: "villa", zone: 0, arch: "villa", name: "Smart Villa & Hovuz", baseCost: 24e6, baseRent: 95e6, floors: 4 },
+  { id: "school", zone: 1, arch: "school", name: "Xalqaro Maktab", baseCost: 450e6, baseRent: 1.8e9, floors: 5 },
+  { id: "residence", zone: 1, arch: "tower", name: "Smart Residence 7D", baseCost: 2.2e9, baseRent: 9.5e9, floors: 6 },
+  { id: "hotel", zone: 2, arch: "hotel", name: "5★ Garden Hotel", baseCost: 48e9, baseRent: 210e9, floors: 8 },
+  { id: "burjalarab", zone: 2, arch: "sail", name: "Burj Al Arab (Parus)", baseCost: 290e9, baseRent: 1.35e12, floors: 8 },
+  { id: "mall", zone: 3, arch: "dome", name: "Tashkent City Mall", baseCost: 6.5e12, baseRent: 32e12, floors: 6 },
+  { id: "future", zone: 3, arch: "torus", name: "Museum of the Future", baseCost: 45e12, baseRent: 240e12, floors: 6 },
+  { id: "nestone", zone: 4, arch: "spire", name: "Nest One • 266.5m", baseCost: 950e12, baseRent: 5.2e15, floors: 10 },
+  { id: "abudhabi", zone: 4, arch: "spire", name: "Abu Dhabi Plaza • 311m", baseCost: 8.5e15, baseRent: 48e15, floors: 10 },
+  { id: "shanghai", zone: 4, arch: "twist", name: "Shanghai Tower • 632m", baseCost: 75e15, baseRent: 420e15, floors: 12 },
+  { id: "burj", zone: 4, arch: "burj", name: "Burj Khalifa • 828m", baseCost: 680e15, baseRent: 3.9e18, floors: 14 },
+  { id: "jeddah", zone: 5, arch: "burj", name: "Jeddah Tower • 1,008m", baseCost: 15e18, baseRent: 92e18, floors: 16 },
+  { id: "megainf", zone: 5, arch: "spire", name: "Mega-Tower #∞ (Cheksiz)", baseCost: 250e18, baseRent: 1.6e21, floors: 20 }
+];
+
+const CONTRACTS = [
+  { id: "c1", name: "Poydevor & Beton (Subpodryad)", cost: 4e6, rent: 14e6 },
+  { id: "c2", name: "Fasad & Shisha Montaj", cost: 18e6, rent: 65e6 },
+  { id: "c3", name: "Minora Kran Parki (Genpodryad)", cost: 120e6, rent: 480e6 },
+  { id: "c4", name: "Sement & Armatura Zavodi", cost: 1.5e9, rent: 6.4e9 },
+  { id: "c5", name: "Davlat Mega-Tenderi", cost: 35e9, rent: 160e9 },
+  { id: "c6", name: "Xalqaro Xolding Konsorsiumi", cost: 900e9, rent: 4.5e12 }
+];
+
+const DIRECTORS = [
+  { id: "d1", zone: 0, name: "Bosh Prorab Azizbek", role: "1-Zona: -20% narx, ×1.5 ijara", cost: 15e6 },
+  { id: "d2", zone: 1, name: "Arxitektor Madina", role: "2-Zona: -20% narx, ×1.5 ijara", cost: 850e6 },
+  { id: "d3", zone: 2, name: "Kurort Direktori Timur", role: "3-Zona: -20% narx, ×1.5 ijara", cost: 95e9 },
+  { id: "d4", zone: 3, name: "Expo Menejeri Elena", role: "4-Zona: -20% narx, ×1.5 ijara", cost: 14e12 },
+  { id: "d5", zone: 4, name: "Skyline CEO Al-Maktoum", role: "5-Zona: -20% narx, ×1.5 ijara", cost: 2.5e15 },
+  { id: "d6", zone: 5, name: "Kosmos Injeneri Elon-X", role: "6-Zona: -20% narx, ×1.5 ijara", cost: 40e18 }
+];
+
+const GARAGE_DATA = {
+  auto: [
+    { id: "a1", name: "Elektro Velosiped", cost: 5e5, bonus: 2e6 },
+    { id: "a2", name: "Chevrolet Malibu Turbo", cost: 8e6, bonus: 35e6 },
+    { id: "a3", name: "Mercedes G63 AMG", cost: 65e6, bonus: 290e6 },
+    { id: "a4", name: "Rolls-Royce Cullinan", cost: 450e6, bonus: 2.1e9 },
+    { id: "a5", name: "Bugatti Chiron Pur Sport", cost: 4.5e9, bonus: 22e9 },
+    { id: "a6", name: "Rolls-Royce Boat Tail VIP", cost: 38e9, bonus: 195e9 }
+  ],
+  yacht: [
+    { id: "y1", name: "Sport Kater 40ft", cost: 35e6, bonus: 150e6 },
+    { id: "y2", name: "Sunseeker Predator", cost: 420e6, bonus: 1.9e9 },
+    { id: "y3", name: "Benetti 70m Superyacht", cost: 6.8e9, bonus: 34e9 },
+    { id: "y4", name: "Azzam 180m Qirollik Yaxtasi", cost: 120e9, bonus: 620e9 }
+  ],
+  jet: [
+    { id: "j1", name: "Cessna Citation X", cost: 280e6, bonus: 1.3e9 },
+    { id: "j2", name: "Gulfstream G650ER", cost: 5.2e9, bonus: 26e9 },
+    { id: "j3", name: "Boeing 747-8 VIP Palace", cost: 85e9, bonus: 440e9 }
+  ],
+  watch: [
+    { id: "w1", name: "Rolex Daytona Gold", cost: 12e6, bonus: 55e6 },
+    { id: "w2", name: "Patek Philippe Nautilus", cost: 160e6, bonus: 780e6 },
+    { id: "w3", name: "Richard Mille RM 56-02", cost: 2.4e9, bonus: 12e9 },
+    { id: "w4", name: "Graff Diamonds Hallucination", cost: 55e9, bonus: 290e9 }
+  ]
+};
+
+const STOCKS = [
+  { id: "s1", sym: "STROY", name: "StroyCement Holding", price: 120, base: 120, hist: [110, 115, 118, 120] },
+  { id: "s2", sym: "NVZ", name: "Nvizia AI Chips", price: 480, base: 480, hist: [450, 470, 465, 480] },
+  { id: "s3", sym: "VOLT", name: "Volt Motors EV", price: 290, base: 290, hist: [310, 300, 295, 290] },
+  { id: "s4", sym: "LION", name: "Lion Royal Bank", price: 850, base: 850, hist: [820, 835, 845, 850] },
+  { id: "s5", sym: "BYTE", name: "ByteCoin Global", price: 3200, base: 3200, hist: [2950, 3100, 3050, 3200] }
+];
+
+// DEFAULT STATE
+let state = {
+  onboarded: false,
+  country: "🇺🇿",
+  company: "STROY MAGNATE",
+  lang: "uz",
+  sound: true,
+  isDay: false,
+  tier: 1,
+  balance: 1500000,
+  turnover: 1500000,
+  prestige: 0,
+  empirePts: 0,
+  activeZone: 0,
+  townSub: "binolar",
+  garageCat: "auto",
+  activeProjId: "cottage",
+  projFloorsDone: 1,
+  bldLevels: { cottage: 1 },
+  contractLevels: {},
+  directors: {},
+  ownedGarage: {},
+  shares: {},
+  claimedAch: {},
+  dailyStreak: 0,
+  lastDaily: 0,
+  x2Until: 0,
+  autoAiUntil: 0,
+  totalClicks: 0
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem("sm_royal_2027_v1"));
+  if (saved) state = { ...state, ...saved };
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem("sm_royal_2027_v1", JSON.stringify(state)); } catch (e) {}
+}
+
+// BIG NUMBER FORMATTER ($M -> $B -> $T -> $Qa -> $Qi -> $Sx -> $Sp -> $Oc -> $No -> $Dc -> ∞)
+const SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td"];
+function fmtMoney(n, showCents = false) {
+  if (!isFinite(n) || n < 0) n = 0;
+  if (n < 1e7) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: showCents ? 2 : 0, maximumFractionDigits: showCents ? 2 : 0 });
+  }
+  const tier = Math.min(SUFFIXES.length - 1, Math.floor(Math.log10(n) / 3));
+  const scaled = n / Math.pow(10, tier * 3);
+  return "$" + scaled.toFixed(2) + SUFFIXES[tier];
+}
+
+// WEB AUDIO SYNTHESIZER + HAPTIC
 let audioCtx = null;
-
-function playTone(freq, dur = 0.08, type = "sine") {
-  if (!soundOn) return;
+function playTone(freq = 520, dur = 0.07, type = "sine") {
+  if (tg?.HapticFeedback) { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} }
+  if (!state.sound) return;
   try {
-    if (!audioCtx) audioCtx = new AudioCtx();
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    osc.type = type; osc.frequency.value = freq;
     gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     osc.connect(gain); gain.connect(audioCtx.destination);
@@ -21,1040 +212,758 @@ function playTone(freq, dur = 0.08, type = "sine") {
   } catch (e) {}
 }
 
-function haptic(style = "light") {
-  try {
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style);
-    else if (navigator.vibrate) navigator.vibrate(15);
-  } catch (e) {}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.classList.remove("show"), 2300);
 }
 
-function toggleSound() {
-  soundOn = !soundOn;
-  document.getElementById("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+function floatText(x, y, txt) {
+  const d = document.createElement("div");
+  d.className = "float-txt"; d.textContent = txt;
+  d.style.left = (x - 25) + "px"; d.style.top = (y - 20) + "px";
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 900);
 }
 
-function toggleTheme() {
-  document.body.classList.toggle("day-theme");
-  document.getElementById("themeBtn").textContent = document.body.classList.contains("day-theme") ? "☀️" : "🌙";
-}
-
-// ==================== 8-LANGUAGE DICTIONARY ====================
-const I18N = {
-  uz: {
-    profil: "Profil", garaj: "Predmetlar", dunyo: "Dunyo", shahrim: "Shahrim", birja: "Birja",
-    hint: "QURILISH MARKAZIGA BOSING • AYLANTIRING", boost: "×2 DAROMAD (5 MIN)", boostActive: "🔥 ×2 FAOL",
-    drone: "7D INVESTOR DRONI", buildFloor: "QAVAT QURISH", floorUnit: "qavat",
-    townTitle: "🏙 Mening Shaharcham (7D)", rent: "Ijara", buildings: "Binolar",
-    subHouses: "🏠 Binolar (∞)", subPudrat: "🤝 Pudrat (∞)", subInfra: "🏛 Infratuzilma",
-    lvl: "Daraja", upgrade: "Qurish / Oshirish", hour: "soat", click: "klik",
-    garageTitle: "🎛 Predmetlar & VIP Kartalar", subCards: "💳 VIP Kartalar", subVeh: "🏎 Transport", subLux: "⌚ Meros",
-    activeCard: "AKTIV ✔", openedCard: "O‘tilgan ✔", lockedCard: "Keyingi", inGarage: "Meros ✔",
-    resetReady: "⚡ YANGI KARTA TAYYOR! NOLDAN BOSHLASH (×{m})",
-    stockTitle: "📈 Global Qurilish Birjasi", portfolio: "Portfel", buy10: "+10 Olish", sell10: "-10 Sotish",
-    profTitle: "👤 Profil — Imperiya", inviteTitle: "Do‘stlarni Taklif Qilish (+5%)", inviteBtn: "Taklif",
-    statHeader: "📊 Statistika", statTurn: "Oborot:", statCard: "VIP Karta:", statTap: "Bosishlar:",
-    dailyTitle: "🎁 7 Kunlik Bonus", claim: "OLISH", close: "Yopish", wheelTitle: "🎡 Omad Charxpalagi", spin: "▶ AYLANTIRISH",
-    noMoney: "❌ Mablag‘ yetarli emas!", unlockZone: "Zonani Ochish",
-    roles: ["SUBPODRYADCHIK", "KATTA SUBPODRYADCHI", "GENPODRYADCHIK", "XOLDING RAHBARI", "XALQARO DEVELOPER", "DUNYO MAGNATI"],
-    cards: ["1. ODDIY USTA", "2. TAJRIBALI PRORAB", "3. BOSH MUHANDIS", "4. QURILISH DIREKTORI", "5. SHAHAR MAGNATI", "6. IMPERATOR • QORA KARTA"],
-    zones: ["🏡 1. Xususiy Sektor", "🏢 2. Turar-Joy & Ta’lim", "🏨 3. Kurort & Mehmonxona", "🛍️ 4. Savdo & Ekspo", "🏙️ 5. Osmono‘par Siti", "🚀 6. Kelajak & Kosmos ∞"]
-  },
-  kz: {
-    profil: "Профиль", garaj: "Заттар", dunyo: "Әлем", shahrim: "Қалашығым", birja: "Биржа",
-    hint: "ҚҰРЫЛЫС ОРТАЛЫҒЫНА БАСЫҢЫЗ • БҰРАҢЫЗ", boost: "×2 ТАБЫС (5 МИН)", boostActive: "🔥 ×2 БЕЛСЕНДІ",
-    drone: "7D ИНВЕСТОР ДРОНЫ", buildFloor: "ҚАБАТ САЛУ", floorUnit: "қабат",
-    townTitle: "🏙 Менің Қалашығым (7D)", rent: "Жалдау", buildings: "Ғимараттар",
-    subHouses: "🏠 Ғимараттар (∞)", subPudrat: "🤝 Мердігерлік (∞)", subInfra: "🏛 Инфрақұрылым",
-    lvl: "Деңгей", upgrade: "Салу / Көтеру", hour: "сағ", click: "клик",
-    garageTitle: "🎛 Заттар & VIP Карталар", subCards: "💳 VIP Карталар", subVeh: "🏎 Көліктер", subLux: "⌚ Мұра",
-    activeCard: "БЕЛСЕНДІ ✔", openedCard: "Өтілген ✔", lockedCard: "Келесі", inGarage: "Мұра ✔",
-    resetReady: "⚡ ЖАҢА КАРТА ДАЙЫН! НӨЛДЕН БАСТАУ (×{m})",
-    stockTitle: "📈 Жаһандық Құрылыс Биржасы", portfolio: "Портфель", buy10: "+10 Алу", sell10: "-10 Сату",
-    profTitle: "👤 Профиль — Империя", inviteTitle: "Достарды Шақыру (+5%)", inviteBtn: "Шақыру",
-    statHeader: "📊 Статистика", statTurn: "Айналым:", statCard: "VIP Карта:", statTap: "Басу саны:",
-    dailyTitle: "🎁 7 Күндік Бонус", claim: "АЛУ", close: "Жабу", wheelTitle: "🎡 Сәттілік Дөңгелегі", spin: "▶ АЙНАЛДЫРУ",
-    noMoney: "❌ Қаражат жеткіліксіз!", unlockZone: "Аймақты Ашу",
-    roles: ["СУБМЕРДІГЕР", "АҒА СУБМЕРДІГЕР", "БАС МЕРДІГЕР", "ХОЛДИНГ БАСШЫСЫ", "ХАЛЫҚАРАЛЫҚ ДЕВЕЛОПЕР", "ӘЛЕМ МАГНАТЫ"],
-    cards: ["1. ҚАРАПАЙЫМ ШЕБЕР", "2. ТӘЖІРИБЕЛІ ПРОРАБ", "3. БАС ИНЖЕНЕР", "4. ҚҰРЫЛЫС ДИРЕКТОРЫ", "5. ҚАЛА МАГНАТЫ", "6. ИМПЕРАТОР • ҚАРА КАРТА"],
-    zones: ["🏡 1. Жеке Сектор", "🏢 2. Тұрғын Үй & Білім", "🏨 3. Курорт & Қонақүй", "🛍️ 4. Сауда & Экспо", "🏙️ 5. Зәулім Мұнаралар", "🚀 6. Болашақ & Ғарыш ∞"]
-  },
-  ru: {
-    profil: "Профиль", garaj: "Предметы", dunyo: "Мир", shahrim: "Городок", birja: "Биржа",
-    hint: "НАЖИМАЙТЕ НА СТРОЙКУ • ВРАЩАЙТЕ", boost: "×2 ДОХОД (5 МИН)", boostActive: "🔥 ×2 АКТИВНО",
-    drone: "7D ДРОН ИНВЕСТОРА", buildFloor: "ПОСТРОИТЬ ЭТАЖ", floorUnit: "этаж",
-    townTitle: "🏙 Мой Городок (7D)", rent: "Аренда", buildings: "Здания",
-    subHouses: "🏠 Здания (∞)", subPudrat: "🤝 Подряд (∞)", subInfra: "🏛 Инфраструктура",
-    lvl: "Уровень", upgrade: "Построить / Улучшить", hour: "час", click: "клик",
-    garageTitle: "🎛 Предметы & VIP Карты", subCards: "💳 VIP Карты", subVeh: "🏎 Транспорт", subLux: "⌚ Наследие",
-    activeCard: "АКТИВНА ✔", openedCard: "Пройдена ✔", lockedCard: "Далее", inGarage: "Наследие ✔",
-    resetReady: "⚡ НОВАЯ КАРТА ГОТОВА! СТАРТ С НУЛЯ (×{m})",
-    stockTitle: "📈 Глобальная Строй-Биржа", portfolio: "Портфель", buy10: "+10 Купить", sell10: "-10 Продать",
-    profTitle: "👤 Профиль — Империя", inviteTitle: "Пригласить Друзей (+5%)", inviteBtn: "Пригласить",
-    statHeader: "📊 Статистика", statTurn: "Оборот:", statCard: "VIP Карта:", statTap: "Нажатий:",
-    dailyTitle: "🎁 7-Дневный Бонус", claim: "ЗАБРАТЬ", close: "Закрыть", wheelTitle: "🎡 Колесо Фортуны", spin: "▶ КРУТИТЬ",
-    noMoney: "❌ Недостаточно средств!", unlockZone: "Открыть Зону",
-    roles: ["СУБПОДРЯДЧИК", "СТАРШИЙ СУБПОДРЯДЧИК", "ГЕНПОДРЯДЧИК", "ГЛАВА ХОЛДИНГА", "МЕЖДУНАРОДНЫЙ ДЕВЕЛОПЕР", "МИРОВОЙ МАГНАТ"],
-    cards: ["1. ОБЫЧНЫЙ МАСТЕР", "2. ОПЫТНЫЙ ПРОРАБ", "3. ГЛАВНЫЙ ИНЖЕНЕР", "4. ДИРЕКТОР СТРОЙКИ", "5. МАГНАТ ГОРОДА", "6. ИМПЕРАТОР • ЧЁРНАЯ КАРТА"],
-    zones: ["🏡 1. Частный Сектор", "🏢 2. Жильё & Образование", "🏨 3. Курорт & Отели", "🛍️ 4. Торговля & Экспо", "🏙️ 5. Небоскрёбы Мира", "🚀 6. Будущее & Космос ∞"]
-  },
-  en: {
-    profil: "Profile", garaj: "Items", dunyo: "World", shahrim: "My Town", birja: "Exchange",
-    hint: "TAP TO BUILD & EARN • DRAG TO ROTATE", boost: "×2 INCOME (5 MIN)", boostActive: "🔥 ×2 ACTIVE",
-    drone: "7D INVESTOR DRONE", buildFloor: "BUILD FLOOR", floorUnit: "floor",
-    townTitle: "🏙 My 7D Town", rent: "Rent", buildings: "Buildings",
-    subHouses: "🏠 Buildings (∞)", subPudrat: "🤝 Contracts (∞)", subInfra: "🏛 Infrastructure",
-    lvl: "Level", upgrade: "Build / Upgrade", hour: "hr", click: "tap",
-    garageTitle: "🎛 Items & VIP Cards", subCards: "💳 VIP Cards", subVeh: "🏎 Vehicles", subLux: "⌚ Legacy",
-    activeCard: "ACTIVE ✔", openedCard: "Cleared ✔", lockedCard: "Next", inGarage: "Legacy ✔",
-    resetReady: "⚡ NEW CARD READY! START FROM ZERO (×{m})",
-    stockTitle: "📈 Global Construction Exchange", portfolio: "Portfolio", buy10: "+10 Buy", sell10: "-10 Sell",
-    profTitle: "👤 Profile — Empire", inviteTitle: "Invite Friends (+5%)", inviteBtn: "Invite",
-    statHeader: "📊 Statistics", statTurn: "Turnover:", statCard: "VIP Card:", statTap: "Taps:",
-    dailyTitle: "🎁 7-Day Bonus", claim: "CLAIM", close: "Close", wheelTitle: "🎡 Lucky Wheel", spin: "▶ SPIN NOW",
-    noMoney: "❌ Insufficient funds!", unlockZone: "Unlock Zone",
-    roles: ["SUBCONTRACTOR", "SENIOR SUBCONTRACTOR", "GENERAL CONTRACTOR", "HOLDING CEO", "GLOBAL DEVELOPER", "WORLD TYCOON"],
-    cards: ["1. MASTER BUILDER", "2. SITE FOREMAN", "3. CHIEF ENGINEER", "4. CONSTRUCTION DIRECTOR", "5. CITY TYCOON", "6. EMPEROR • BLACK CARD"],
-    zones: ["🏡 1. Private Sector", "🏢 2. Residence & Edu", "🏨 3. Resort & Hotels", "🛍️ 4. Mall & Expo", "🏙️ 5. World Skyscrapers", "🚀 6. Future & Space ∞"]
-  },
-  tr: {
-    profil: "Profil", garaj: "Eşyalar", dunyo: "Dünya", shahrim: "Şehrim", birja: "Borsa",
-    hint: "İNŞA ETMEK İÇİN DOKUN • DÖNDÜR", boost: "×2 GELİR (5 DK)", boostActive: "🔥 ×2 AKTİF",
-    drone: "7D YATIRIMCI DRONU", buildFloor: "KAT İNŞA ET", floorUnit: "kat",
-    townTitle: "🏙 Benim 7D Şehrim", rent: "Kira", buildings: "Binalar",
-    subHouses: "🏠 Binalar (∞)", subPudrat: "🤝 Taşeronluk (∞)", subInfra: "🏛 Altyapı",
-    lvl: "Seviye", upgrade: "İnşa Et / Yükselt", hour: "saat", click: "tık",
-    garageTitle: "🎛 Eşyalar & VIP Kartlar", subCards: "💳 VIP Kartlar", subVeh: "🏎 Araçlar", subLux: "⌚ Miras",
-    activeCard: "AKTİF ✔", openedCard: "Geçildi ✔", lockedCard: "Sonraki", inGarage: "Miras ✔",
-    resetReady: "⚡ YENİ KART HAZIR! SIFIRDAN BAŞLA (×{m})",
-    stockTitle: "📈 Küresel İnşaat Borsası", portfolio: "Portföy", buy10: "+10 Al", sell10: "-10 Sat",
-    profTitle: "👤 Profil — İmparatorluk", inviteTitle: "Arkadaş Davet Et (+%5)", inviteBtn: "Davet",
-    statHeader: "📊 İstatistikler", statTurn: "Ciro:", statCard: "VIP Kart:", statTap: "Tıklama:",
-    dailyTitle: "🎁 7 Günlük Bonus", claim: "AL", close: "Kapat", wheelTitle: "🎡 Şans Çarkı", spin: "▶ ÇEVİR",
-    noMoney: "❌ Yetersiz bakiye!", unlockZone: "Bölgeyi Aç",
-    roles: ["TAŞERON", "KIDEMLİ TAŞERON", "ANA MÜTEAHHİT", "HOLDİNG BAŞKANI", "KÜRESEL GELİŞTİRİCİ", "DÜNYA MAGNATI"],
-    cards: ["1. USTA İNŞAATÇI", "2. ŞANTİYE ŞEFİ", "3. BAŞ MÜHENDİS", "4. İNŞAAT DİREKTÖRÜ", "5. ŞEHİR MAGNATI", "6. İMPARATOR • SİYAH KART"],
-    zones: ["🏡 1. Özel Sektör", "🏢 2. Konut & Eğitim", "🏨 3. Tatil & Oteller", "🛍️ 4. AVM & Fuar", "🏙️ 5. Dünya Gökdelenleri", "🚀 6. Gelecek & Uzay ∞"]
-  },
-  ar: {
-    profil: "الملف", garaj: "المقتنيات", dunyo: "العالم", shahrim: "مدينتي", birja: "البورصة",
-    hint: "اضغط للبناء والربح • اسحب للتدوير", boost: "×2 دخل (5 دقائق)", boostActive: "🔥 ×2 نشط",
-    drone: "درون المستثمر 7D", buildFloor: "بناء طابق", floorUnit: "طابق",
-    townTitle: "🏙 مدينتي 7D", rent: "إيجار", buildings: "مباني",
-    subHouses: "🏠 المباني (∞)", subPudrat: "🤝 المقاولات (∞)", subInfra: "🏛 البنية التحتية",
-    lvl: "مستوى", upgrade: "بناء / ترقية", hour: "ساعة", click: "نقرة",
-    garageTitle: "🎛 المقتنيات وبطاقات VIP", subCards: "💳 بطاقات VIP", subVeh: "🏎 المركبات", subLux: "⌚ الإرث",
-    activeCard: "نشط ✔", openedCard: "مكتمل ✔", lockedCard: "التالي", inGarage: "إرث ✔",
-    resetReady: "⚡ بطاقة جديدة جاهزة! ابدأ من الصفر (×{m})",
-    stockTitle: "📈 بورصة البناء العالمية", portfolio: "المحفظة", buy10: "+10 شراء", sell10: "-10 بيع",
-    profTitle: "👤 الملف — الإمبراطورية", inviteTitle: "دعوة الأصدقاء (+5%)", inviteBtn: "دعوة",
-    statHeader: "📊 الإحصائيات", statTurn: "الدوران:", statCard: "بطاقة VIP:", statTap: "النقرات:",
-    dailyTitle: "🎁 مكافأة 7 أيام", claim: "استلام", close: "إغلاق", wheelTitle: "🎡 عجلة الحظ", spin: "▶ تدوير",
-    noMoney: "❌ رصيد غير كافٍ!", unlockZone: "فتح المنطقة",
-    roles: ["مقاول باطن", "كبير مقاولي الباطن", "مقاول عام", "رئيس القابضة", "مطور عالمي", "قطب العالم"],
-    cards: ["1. بناء محترف", "2. مشرف موقع", "3. كبير المهندسين", "4. مدير البناء", "5. قطب المدينة", "6. الإمبراطور • البطاقة السوداء"],
-    zones: ["🏡 1. القطاع الخاص", "🏢 2. السكن والتعليم", "🏨 3. المنتجعات والفنادق", "🛍️ 4. المولات والمعارض", "🏙️ 5. ناطحات السحاب", "🚀 6. المستقبل والفضاء ∞"]
-  },
-  zh: {
-    profil: "个人", garaj: "藏品", dunyo: "世界", shahrim: "我的城市", birja: "交易所",
-    hint: "点击建造赚钱 • 拖动旋转", boost: "×2 收益 (5分钟)", boostActive: "🔥 ×2 激活中",
-    drone: "7D 投资无人机", buildFloor: "建造楼层", floorUnit: "层",
-    townTitle: "🏙 我的7D城市", rent: "租金", buildings: "建筑",
-    subHouses: "🏠 建筑 (∞)", subPudrat: "🤝 工程承包 (∞)", subInfra: "🏛 基础设施",
-    lvl: "等级", upgrade: "建造 / 升级", hour: "小时", click: "点击",
-    garageTitle: "🎛 藏品与VIP卡", subCards: "💳 VIP卡", subVeh: "🏎 载具", subLux: "⌚ 遗产",
-    activeCard: "当前 ✔", openedCard: "已通过 ✔", lockedCard: "下一级", inGarage: "遗产 ✔",
-    resetReady: "⚡ 新卡已就绪！从零重新开始 (×{m})",
-    stockTitle: "📈 全球建筑交易所", portfolio: "持仓", buy10: "+10 买入", sell10: "-10 卖出",
-    profTitle: "👤 个人 — 帝国", inviteTitle: "邀请好友 (+5%)", inviteBtn: "邀请",
-    statHeader: "📊 统计数据", statTurn: "营业额:", statCard: "VIP卡:", statTap: "点击次数:",
-    dailyTitle: "🎁 7日签到奖励", claim: "领取", close: "关闭", wheelTitle: "🎡 幸运转盘", spin: "▶ 立即旋转",
-    noMoney: "❌ 资金不足！", unlockZone: "解锁区域",
-    roles: ["分包商", "高级分包商", "总承包商", "集团总裁", "国际开发商", "世界大亨"],
-    cards: ["1. 建筑工匠", "2. 现场工长", "3. 总工程师", "4. 建设总监", "5. 城市大亨", "6. 帝国黑卡"],
-    zones: ["🏡 1. 私人别墅区", "🏢 2. 住宅与教育", "🏨 3. 度假与酒店", "🛍️ 4. 商业与会展", "🏙️ 5. 世界摩天楼", "🚀 6. 未来与太空 ∞"]
-  },
-  es: {
-    profil: "Perfil", garaj: "Objetos", dunyo: "Mundo", shahrim: "Ciudad", birja: "Bolsa",
-    hint: "TOCA PARA CONSTRUIR • ARRASTRA PARA GIRAR", boost: "×2 INGRESOS (5 MIN)", boostActive: "🔥 ×2 ACTIVO",
-    drone: "DRON INVERSOR 7D", buildFloor: "CONSTRUIR PISO", floorUnit: "piso",
-    townTitle: "🏙 Mi Ciudad 7D", rent: "Renta", buildings: "Edificios",
-    subHouses: "🏠 Edificios (∞)", subPudrat: "🤝 Contratos (∞)", subInfra: "🏛 Infraestructura",
-    lvl: "Nivel", upgrade: "Construir / Mejorar", hour: "h", click: "clic",
-    garageTitle: "🎛 Objetos y Tarjetas VIP", subCards: "💳 Tarjetas VIP", subVeh: "🏎 Vehículos", subLux: "⌚ Legado",
-    activeCard: "ACTIVA ✔", openedCard: "Superada ✔", lockedCard: "Siguiente", inGarage: "Legado ✔",
-    resetReady: "⚡ ¡NUEVA TARJETA LISTA! REINICIAR DE CERO (×{m})",
-    stockTitle: "📈 Bolsa Global de Construcción", portfolio: "Cartera", buy10: "+10 Comprar", sell10: "-10 Vender",
-    profTitle: "👤 Perfil — Imperio", inviteTitle: "Invitar Amigos (+5%)", inviteBtn: "Invitar",
-    statHeader: "📊 Estadísticas", statTurn: "Volumen:", statCard: "Tarjeta VIP:", statTap: "Toques:",
-    dailyTitle: "🎁 Bono de 7 Días", claim: "RECLAMAR", close: "Cerrar", wheelTitle: "🎡 Ruleta de la Suerte", spin: "▶ GIRAR",
-    noMoney: "❌ ¡Fondos insuficientes!", unlockZone: "Desbloquear Zona",
-    roles: ["SUBCONTRATISTA", "SUBCONTRATISTA SR.", "CONTRATISTA GENERAL", "CEO DE HOLDING", "DESARROLLADOR GLOBAL", "MAGNATE MUNDIAL"],
-    cards: ["1. MAESTRO DE OBRA", "2. CAPATAZ", "3. INGENIERO JEFE", "4. DIRECTOR DE OBRA", "5. MAGNATE URBANO", "6. EMPERADOR • TARJETA NEGRA"],
-    zones: ["🏡 1. Sector Privado", "🏢 2. Residencia y Edu", "🏨 3. Resort y Hoteles", "🛍️ 4. Mall y Expo", "🏙️ 5. Rascacielos Mundiales", "🚀 6. Futuro y Espacio ∞"]
-  }
-};
-
-function T() { return I18N[state.lang] || I18N.uz; }
-
-const SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td"];
-
-function formatMoney(num, showCents = false) {
-  if (!isFinite(num)) return "$∞";
-  if (num < 1e6) {
-    if (showCents) {
-      const p = num.toFixed(2).split(".");
-      return "$" + Number(p[0]).toLocaleString("en-US") + `<span class="balance-cents">.${p[1]}</span>`;
+// RATES CALCULATION
+function getRates() {
+  const mult = CARD_MULTS[state.tier - 1] * (1 + state.empirePts * 0.25) * (Date.now() < state.x2Until ? 2 : 1);
+  let hourRent = 157.5e6;
+  BUILDINGS.forEach(b => {
+    const lvl = state.bldLevels[b.id] || 0;
+    if (lvl > 0) {
+      const dirBonus = state.directors["d" + (b.zone + 1)] ? 1.5 : 1;
+      hourRent += b.baseRent * lvl * dirBonus;
     }
-    return num >= 1e3 ? "$" + (num / 1e3).toFixed(2) + "K" : "$" + num.toFixed(2);
-  }
-  const tier = Math.min(SUFFIXES.length - 1, Math.floor(Math.log10(num) / 3));
-  const scaled = num / Math.pow(1000, tier);
-  if (showCents) {
-    const p = scaled.toFixed(3).split(".");
-    return "$" + p[0] + `<span class="balance-cents">.${p[1]}${SUFFIXES[tier]}</span>`;
-  }
-  return "$" + scaled.toFixed(2) + SUFFIXES[tier];
+  });
+  CONTRACTS.forEach(c => {
+    const lvl = state.contractLevels[c.id] || 0;
+    hourRent += c.rent * lvl;
+  });
+  Object.values(GARAGE_DATA).flat().forEach(g => {
+    if (state.ownedGarage[g.id]) hourRent += g.bonus;
+  });
+  hourRent *= mult;
+  const clickVal = (250000 + hourRent * 0.0012) * (Date.now() < state.x2Until ? 2 : 1);
+  return { clickVal, hourRent };
 }
 
-// ==================== 6 VIP CARDS + 10 WORLD TOWERS + INFINITE ====================
-const VIP_CARDS = [
-  { id: 0, req: 0, mult: 1, landmark: "Nest One • 266.5m", bg: "linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.96))" },
-  { id: 1, req: 5e9, mult: 4, landmark: "Abu Dhabi Plaza (311m) & Çamlıca (369m)", bg: "linear-gradient(135deg, rgba(30,58,138,0.9), rgba(15,23,42,0.96))" },
-  { id: 2, req: 2e13, mult: 20, landmark: "Lakhta Center (462m) & One WTC (541m)", bg: "linear-gradient(135deg, rgba(49,46,129,0.9), rgba(15,23,42,0.96))" },
-  { id: 3, req: 8e16, mult: 120, landmark: "Abraj Al-Bait (601m) & Shanghai Tower (632m)", bg: "linear-gradient(135deg, rgba(88,28,135,0.9), rgba(15,23,42,0.96))" },
-  { id: 4, req: 5e20, mult: 850, landmark: "Merdeka 118 (678.9m) & Burj Khalifa (828m)", bg: "linear-gradient(135deg, rgba(146,64,14,0.9), rgba(15,23,42,0.96))" },
-  { id: 5, req: 3e24, mult: 6500, landmark: "Jeddah Tower (1,008m) & Mega-Tower #∞", bg: "linear-gradient(135deg, rgba(24,24,27,0.95), rgba(0,0,0,0.98))" }
-];
-
-const DISTRICTS = [
-  {
-    id: 0, unlockCost: 0,
-    buildings: [
-      { id: "villa", arch: "cottage", name: "Zamonaviy Kottej", baseCost: 2e6, rent: 1.5e7, h: 1.5, color: "#f59e0b" },
-      { id: "townhouse", arch: "poolvilla", name: "Smart Villa & Hovuz", baseCost: 1.8e7, rent: 9.5e7, h: 1.7, color: "#38bdf8" }
-    ]
-  },
-  {
-    id: 1, unlockCost: 5e8,
-    buildings: [
-      { id: "school", arch: "campus", name: "Xalqaro Maktab", baseCost: 1.2e9, rent: 4.8e9, h: 2.0, color: "#3b82f6" },
-      { id: "campus", arch: "campus", name: "Smart Residence & Campus", baseCost: 1.5e10, rent: 4.5e10, h: 2.3, color: "#60a5fa" }
-    ]
-  },
-  {
-    id: 2, unlockCost: 3e11,
-    buildings: [
-      { id: "hotel", arch: "hotel", name: "5★ Garden Hotel", baseCost: 8e11, rent: 2.4e12, h: 2.7, color: "#10b981" },
-      { id: "burjalarab", arch: "spire", name: "Burj Al Arab Resort (321m)", baseCost: 9e12, rent: 2.2e13, h: 3.1, color: "#34d399" }
-    ]
-  },
-  {
-    id: 3, unlockCost: 1.5e14,
-    buildings: [
-      { id: "mall", arch: "dome", name: "Tashkent City Mall", baseCost: 4e14, rent: 1.1e15, h: 2.4, color: "#a855f7" },
-      { id: "futuremuseum", arch: "dome", name: "Museum of the Future & Expo", baseCost: 5e15, rent: 1.2e16, h: 2.8, color: "#c084fc" }
-    ]
-  },
-  {
-    id: 4, unlockCost: 8e16,
-    buildings: [
-      { id: "nestone", arch: "tower", name: "Nest One & Stroy Magnat Tower (266.5m)", baseCost: 2e17, rent: 4.5e17, h: 3.3, color: "#fbbf24" },
-      { id: "abudhabi", arch: "spire", name: "Abu Dhabi Plaza (311m) & Çamlıca (369m)", baseCost: 1.5e18, rent: 3.1e18, h: 3.6, color: "#38bdf8" },
-      { id: "lakhta", arch: "spire", name: "Lakhta Center (462m) & One WTC (541m)", baseCost: 1.2e19, rent: 2.4e19, h: 3.9, color: "#60a5fa" },
-      { id: "shanghai", arch: "tower", name: "Abraj Al-Bait (601m) & Shanghai Tower (632m)", baseCost: 9e19, rent: 1.7e20, h: 4.2, color: "#34d399" },
-      { id: "burjkhalifa", arch: "spire", name: "Merdeka 118 (678.9m) & Burj Khalifa (828m)", baseCost: 7e20, rent: 1.3e21, h: 4.7, color: "#fde047" }
-    ]
-  },
-  {
-    id: 5, unlockCost: 5e21,
-    buildings: [
-      { id: "jeddah", arch: "spire", name: "Jeddah Tower (1,008m • 1 KM)", baseCost: 1.5e22, rent: 2.8e22, h: 5.1, color: "#f59e0b" },
-      { id: "megainf", arch: "spire", name: "Mega-Tower #∞ (Orbital Skyscraper)", baseCost: 2e23, rent: 3.5e23, h: 5.5, color: "#ec4899" }
-    ]
-  }
-];
-
-const PUDRAT_JOBS = [
-  { id: "brick", icon: "🧱", baseCost: 1.2e6, gain: 8.5e6 },
-  { id: "mixer", icon: "🚛", baseCost: 5e8, gain: 2.5e9 },
-  { id: "facade", icon: "🏢", baseCost: 2e11, gain: 8e11 },
-  { id: "crane", icon: "🏗️", baseCost: 1e14, gain: 3.5e14 },
-  { id: "plant", icon: "🏭", baseCost: 5e16, gain: 1.5e17 },
-  { id: "orbital", icon: "🛰️", baseCost: 3e19, gain: 8e19 }
-];
-
-const INFRA_ITEMS = [
-  { id: "park", icon: "🌳", cost: 2.5e7, bonus: 15 },
-  { id: "solar", icon: "☀️", cost: 8e10, bonus: 30 },
-  { id: "metro", icon: "🚇", cost: 4e14, bonus: 55 }
-];
-
-const VEHICLES = [
-  { id: "bike", icon: "🏍️", cost: 4e6, gain: 1e7 },
-  { id: "maybach", icon: "🚗", cost: 6e8, gain: 1.4e9 },
-  { id: "bugatti", icon: "🏎️", cost: 3e11, gain: 6e11 },
-  { id: "yacht", icon: "🛥️", cost: 1.5e14, gain: 2.8e14 },
-  { id: "jet", icon: "🛩️", cost: 8e16, gain: 1.4e17 }
-];
-
-const LUXURY = [
-  { id: "watch", icon: "⌚", cost: 2e7, gain: 4e7 },
-  { id: "phone", icon: "📱", cost: 1.2e9, gain: 2.5e9 },
-  { id: "ring", icon: "💍", cost: 9e11, gain: 1.8e12 },
-  { id: "art", icon: "🗿", cost: 5e14, gain: 9e14 }
-];
-
-const STOCKS = [
-  { id: "nvz", name: "Nvizia Tech", ticker: "NVZ", price: 350000, change: 8.4 },
-  { id: "stc", name: "StroyCement", ticker: "STC", price: 420000, change: 11.2 },
-  { id: "ema", name: "Emaar Global", ticker: "EMA", price: 680000, change: -3.5 },
-  { id: "btc", name: "ByteCoin", ticker: "BTC", price: 950000, change: 15.6 }
-];
-
-const RIVALS = [
-  { name: "Alisher Usmanov (UZ)", net: 8.5e22 },
-  { name: "Emaar Burj Group (UAE)", net: 2.4e21 },
-  { name: "Limak Holding (TR)", net: 4.2e18 },
-  { name: "BI Group Astana (KZ)", net: 6.8e15 }
-];
-
-let state = {
-  balance: 1500000.0,
-  turnover: 1500000.0,
-  taps: 0,
-  cardIndex: 0,
-  activeDistrict: 0,
-  unlockedDistricts: { 0: true },
-  buildingLevels: { villa: 1 },
-  pudratLevels: {},
-  infraOwned: {},
-  ownedVehicles: {},
-  legacyItems: {},
-  stocksOwned: { nvz: 0, stc: 0, ema: 0, btc: 0 },
-  activeProjIdx: 0,
-  currentFloors: 0,
-  boostUntil: 0,
-  dailyDay: 1,
-  dailyClaimed: false,
-  referrals: 0,
-  lang: "uz"
-};
-
-function loadGame() {
-  try {
-    const s = localStorage.getItem("stroy_magnate_2027_v8");
-    if (s) state = { ...state, ...JSON.parse(s) };
-    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      document.getElementById("playerName").textContent = tg.initDataUnsafe.user.first_name;
+// 3.5 SONIYALIK SPLASH & ONBOARDING
+function startSplash() {
+  const tasks = [
+    "🎯 Vazifa: 3 ta qavat quring va +$50.00M VIP bonus oling!",
+    "🛸 Vazifa: 7D Dron orqali investor sarmoyasini yig‘ing!",
+    "💳 Vazifa: Oborotni oshirib keyingi VIP Kartani oching!"
+  ];
+  document.getElementById("loaderTask").textContent = tasks[Math.floor(Math.random() * tasks.length)];
+  let pct = 0;
+  const iv = setInterval(() => {
+    pct += 4;
+    if (pct > 100) pct = 100;
+    document.getElementById("loaderFill").style.width = pct + "%";
+    document.getElementById("loaderPct").textContent = pct + "%";
+    if (pct >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        document.getElementById("splashScreen").classList.add("hide");
+        if (!state.onboarded) openOnboardingEdit();
+      }, 350);
     }
-  } catch (e) {}
+  }, 125);
 }
 
-function saveGame() {
-  try { localStorage.setItem("stroy_magnate_2027_v8", JSON.stringify(state)); } catch (e) {}
+function openOnboardingEdit() {
+  const grid = document.getElementById("countryGrid");
+  grid.innerHTML = COUNTRIES.map(c => `
+    <div class="country-btn ${state.country === c.flag ? 'active' : ''}" onclick="selectCountry('${c.flag}')">
+      ${c.flag} ${c.name}
+    </div>
+  `).join("");
+  document.getElementById("companyInput").value = state.company;
+  document.getElementById("onboardingModal").classList.add("show");
 }
 
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2300);
+function selectCountry(flag) {
+  state.country = flag;
+  openOnboardingEdit();
 }
 
-// ==================== LIFELIKE 3D ARCHITECTURAL SVG MINIATURES ====================
-function getArchSVG(arch, color) {
-  const uid = arch + Math.floor(Math.random() * 10000);
+function completeOnboarding() {
+  const val = document.getElementById("companyInput").value.trim();
+  state.company = val || "STROY MAGNATE";
+  state.onboarded = true;
+  document.getElementById("onboardingModal").classList.remove("show");
+  saveState(); updateUI();
+  toast("🏢 " + state.country + " " + state.company + " ro‘yxatdan o‘tdi!");
+  playTone(780, 0.18, "triangle");
+}
+
+// VIP CARD AUTO-UPGRADE (KARTA ALMASHGANDA O'YIN NOLDAN BOSHLANADI + DOIMIY MULTIPLIER)
+function checkCardUpgrade() {
+  if (state.tier >= 6) return;
+  const nextReq = CARD_THRESHOLDS[state.tier];
+  if (state.turnover >= nextReq) {
+    state.tier += 1;
+    state.balance = 1500000 * CARD_MULTS[state.tier - 1];
+    state.bldLevels = { cottage: 1 };
+    state.contractLevels = {};
+    state.activeProjId = "cottage";
+    state.projFloorsDone = 1;
+    document.body.className = "tier-" + state.tier;
+    playTone(880, 0.35, "triangle");
+    toast("💳 YANGI VIP KARTA OCHILDI! ×" + CARD_MULTS[state.tier - 1] + " KUCH!");
+    saveState();
+  }
+}
+
+// ASL ARXITEKTURA SVG KARTOCHKALARI
+function getArchSVG(arch) {
   if (arch === "cottage") {
-    return `<svg width="96" height="78" viewBox="0 0 96 78">
-      <defs>
-        <linearGradient id="rf_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
-        <linearGradient id="wl_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
-      </defs>
-      <ellipse cx="48" cy="68" rx="36" ry="7" fill="rgba(16,185,129,0.35)"/>
-      <polygon points="48,10 14,34 82,34" fill="url(#rf_${uid})" stroke="#fef08a" stroke-width="1"/>
-      <rect x="20" y="34" width="56" height="32" rx="3" fill="url(#wl_${uid})"/>
-      <rect x="26" y="40" width="14" height="12" rx="1.5" fill="#fde047" stroke="#1e293b"/>
-      <rect x="55" y="40" width="14" height="12" rx="1.5" fill="#fde047" stroke="#1e293b"/>
-      <rect x="42" y="48" width="11" height="18" rx="1" fill="#78350f"/>
-      <circle cx="15" cy="58" r="7" fill="#10b981"/><circle cx="81" cy="58" r="7" fill="#059669"/>
+    return `<svg viewBox="0 0 140 85" width="125" height="78">
+      <polygon points="70,12 22,42 118,42" fill="#b45309" stroke="#fde047" stroke-width="1.5"/>
+      <rect x="30" y="42" width="80" height="36" fill="#1e293b" stroke="#64748b"/>
+      <rect x="42" y="50" width="16" height="14" fill="#fde047"/><rect x="82" y="50" width="16" height="14" fill="#fde047"/>
+      <rect x="63" y="54" width="14" height="24" fill="#92400e"/>
     </svg>`;
   }
-  if (arch === "poolvilla") {
-    return `<svg width="96" height="78" viewBox="0 0 96 78">
-      <defs>
-        <linearGradient id="pl_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
-        <linearGradient id="vl_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
-      </defs>
-      <rect x="10" y="24" width="46" height="40" rx="4" fill="url(#vl_${uid})"/>
-      <rect x="10" y="20" width="50" height="5" rx="2" fill="#38bdf8"/>
-      <rect x="15" y="30" width="16" height="14" rx="2" fill="#fde047" stroke="#0f172a"/>
-      <rect x="35" y="30" width="16" height="14" rx="2" fill="#38bdf8" stroke="#0f172a"/>
-      <ellipse cx="72" cy="56" rx="18" ry="9" fill="url(#pl_${uid})" stroke="#cffafe" stroke-width="1.5"/>
+  if (arch === "villa") {
+    return `<svg viewBox="0 0 140 85" width="125" height="78">
+      <rect x="18" y="26" width="66" height="44" rx="4" fill="#334155" stroke="#94a3b8"/>
+      <rect x="25" y="34" width="22" height="14" fill="#38bdf8"/><rect x="54" y="34" width="22" height="14" fill="#fde047"/>
+      <ellipse cx="106" cy="60" rx="26" ry="12" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
     </svg>`;
   }
-  if (arch === "dome") {
-    return `<svg width="96" height="78" viewBox="0 0 96 78">
-      <path d="M18,36 A30,26 0 0,1 78,36 Z" fill="${color}" stroke="#fde047" stroke-width="1.2"/>
-      <rect x="12" y="36" width="72" height="30" rx="5" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.2"/>
-      <rect x="20" y="44" width="56" height="14" rx="3" fill="#38bdf8" opacity="0.82"/>
+  if (arch === "dome" || arch === "torus") {
+    return `<svg viewBox="0 0 140 85" width="125" height="78">
+      <path d="M25,65 Q70,8 115,65 Z" fill="url(#goldGrad)" opacity="0.85" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="20" y="62" width="100" height="16" rx="4" fill="#0f172a" stroke="#f5c451"/>
     </svg>`;
   }
-  if (arch === "hotel" || arch === "campus") {
-    return `<svg width="96" height="78" viewBox="0 0 96 78">
-      <rect x="16" y="14" width="64" height="54" rx="6" fill="#0f172a" stroke="${color}" stroke-width="1.5"/>
-      <rect x="26" y="8" width="44" height="6" rx="2" fill="${color}"/>
-      <rect x="23" y="21" width="50" height="6" rx="1" fill="#fde047"/><rect x="23" y="32" width="50" height="6" rx="1" fill="#38bdf8"/>
-      <rect x="23" y="43" width="50" height="6" rx="1" fill="#fde047"/><rect x="39" y="54" width="18" height="14" rx="2" fill="${color}"/>
+  if (arch === "sail") {
+    return `<svg viewBox="0 0 140 85" width="125" height="78">
+      <line x1="55" y1="8" x2="55" y2="80" stroke="#e2e8f0" stroke-width="3"/>
+      <path d="M55,12 Q108,42 55,76 Z" fill="#0284c7" stroke="#fde047" stroke-width="1.5"/>
     </svg>`;
   }
-  return `<svg width="96" height="78" viewBox="0 0 96 78">
-    <line x1="48" y1="2" x2="48" y2="14" stroke="#fde047" stroke-width="2.5"/>
-    <circle cx="48" cy="2" r="2.5" fill="#fde047"/>
-    <polygon points="48,12 38,30 58,30" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1"/>
-    <polygon points="35,30 61,30 66,50 30,50" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.1"/>
-    <polygon points="27,50 69,50 75,72 21,72" fill="#090d16" stroke="#fde047" stroke-width="1.2"/>
-    <line x1="39" y1="38" x2="57" y2="38" stroke="#fde047" stroke-width="2.2"/>
-    <line x1="33" y1="59" x2="63" y2="59" stroke="#67e8f9" stroke-width="2.6"/>
+  if (arch === "burj" || arch === "spire" || arch === "twist") {
+    return `<svg viewBox="0 0 140 85" width="125" height="78">
+      <line x1="70" y1="3" x2="70" y2="18" stroke="#fde047" stroke-width="2"/>
+      <circle cx="70" cy="3" r="2.5" fill="#ef4444"/>
+      <polygon points="70,15 80,45 88,80 52,80 60,45" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2"/>
+      <line x1="70" y1="15" x2="70" y2="80" stroke="#fde047" stroke-width="1"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 140 85" width="125" height="78">
+    <rect x="32" y="22" width="76" height="56" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="44" y="32" width="14" height="12" fill="#fde047"/><rect x="64" y="32" width="14" height="12" fill="#fde047"/><rect x="84" y="32" width="14" height="12" fill="#fde047"/>
+    <rect x="44" y="52" width="14" height="12" fill="#38bdf8"/><rect x="64" y="52" width="14" height="12" fill="#fde047"/><rect x="84" y="52" width="14" height="12" fill="#38bdf8"/>
   </svg>`;
 }
 
-// ==================== NANO PHOTOREALISTIC HUD OVERLAY (NO LEGO CUBES!) ====================
-let sceneAngle = 0.62, isDragging = false, lastX = 0, spinBoost = 0, tick = 0;
+// 7D JONLI SAHNA RENDER (DUNYO: FAOL QAVAT KO'TARILISHI + 6 BOSQICHLI ATROF-MUHIT + 7D DRON)
+let animTick = 0;
+function render7DScenes() {
+  animTick += 0.04;
+  drawDunyoCanvas();
+  drawShahrimCanvas();
+  requestAnimationFrame(render7DScenes);
+}
 
-function renderNanoOverlay(canvasId, isTown) {
-  const c = document.getElementById(canvasId);
-  if (!c) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const r = c.getBoundingClientRect();
-  if (!r.width) return;
-  if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
-  const ctx = c.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, r.width, r.height);
-
-  // Subtle Holographic AR Scanning Grid at Bottom Horizon
-  const horizonY = r.height * 0.68;
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
-  ctx.lineWidth = 1;
-  for (let i = -4; i <= 4; i++) {
-    ctx.beginPath();
-    ctx.moveTo(r.width / 2 + i * 28, horizonY);
-    ctx.lineTo(r.width / 2 + i * 75, r.height);
-    ctx.stroke();
+function drawEnvBackground(ctx, w, h) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  if (state.isDay) {
+    sky.addColorStop(0, "#0284c7"); sky.addColorStop(0.6, "#7dd3fc"); sky.addColorStop(1, "#1e293b");
+  } else {
+    const envColors = ["#060b19", "#130d08", "#041226", "#041c18", "#160826", "#1a1305"];
+    sky.addColorStop(0, envColors[state.tier - 1] || "#060b19");
+    sky.addColorStop(0.65, "#0f172a");
+    sky.addColorStop(1, "#020617");
   }
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
 
-  // Floating Glass AR Callout Pins for Active Buildings
-  const dist = DISTRICTS[state.activeDistrict] || DISTRICTS[0];
-  const pinCoords = [
-    { x: 0.24, y: 0.56 },
-    { x: 0.76, y: 0.52 },
-    { x: 0.28, y: 0.76 },
-    { x: 0.74, y: 0.74 },
-    { x: 0.50, y: 0.44 }
-  ];
-
-  dist.buildings.forEach((b, idx) => {
-    const pt = pinCoords[idx % pinCoords.length];
-    const swayX = Math.sin(sceneAngle + idx) * 10;
-    const px = r.width * pt.x + swayX;
-    const py = r.height * pt.y + Math.sin(tick * 0.05 + idx) * 3;
-    const lvl = state.buildingLevels[b.id] || 0;
-    const shortName = b.name.split(" (")[0];
-    const label = `${shortName} • L${lvl}`;
-
-    // Vertical AR Anchor Beam
-    const beam = ctx.createLinearGradient(px, py, px, py + 28);
-    beam.addColorStop(0, lvl > 0 ? "rgba(253, 224, 71, 0.9)" : "rgba(56, 189, 248, 0.6)");
-    beam.addColorStop(1, "transparent");
-    ctx.strokeStyle = beam;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + 28); ctx.stroke();
-
-    // Glowing Anchor Dot
-    ctx.fillStyle = lvl > 0 ? "#fde047" : "#38bdf8";
-    ctx.beginPath(); ctx.arc(px, py + 28, 3.5, 0, Math.PI * 2); ctx.fill();
-
-    // Sleek Glass Pill Tag
-    ctx.font = "bold 10px -apple-system, sans-serif";
-    const tw = ctx.measureText(label).width + 16;
-    ctx.fillStyle = "rgba(6, 11, 25, 0.84)";
-    ctx.beginPath();
-    ctx.roundRect(px - tw / 2, py - 18, tw, 18, 9);
-    ctx.fill();
-    ctx.strokeStyle = lvl > 0 ? "rgba(253, 224, 71, 0.75)" : "rgba(56, 189, 248, 0.5)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.fillStyle = lvl > 0 ? "#fde047" : "#e2e8f0";
-    ctx.textAlign = "center";
-    ctx.fillText(label, px, py - 6);
-  });
-
-  // Sleek 7D Golden-Black Investor Drone Flying Across the Skyline
-  const dx = r.width * 0.5 + Math.sin(tick * 0.035) * (r.width * 0.28);
-  const dy = r.height * 0.26 + Math.cos(tick * 0.07) * 8;
-
-  // Volumetric Cyan Scanner Cone
-  const cone = ctx.createLinearGradient(dx, dy + 6, dx, dy + 72);
-  cone.addColorStop(0, "rgba(56, 189, 248, 0.32)");
-  cone.addColorStop(1, "transparent");
-  ctx.fillStyle = cone;
-  ctx.beginPath();
-  ctx.moveTo(dx - 5, dy + 6); ctx.lineTo(dx + 5, dy + 6);
-  ctx.lineTo(dx + 26, dy + 72); ctx.lineTo(dx - 26, dy + 72);
-  ctx.closePath(); ctx.fill();
-
-  // Gold Cargo Pod + Sleek Carbon Body
-  ctx.fillStyle = "#10b981";
-  ctx.fillRect(dx - 7, dy + 5, 14, 8);
-  ctx.fillStyle = "#f59e0b";
-  ctx.beginPath(); ctx.ellipse(dx, dy, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 1; ctx.stroke();
-
-  // Spinning Holographic Rotors
-  const rw = 10 + Math.sin(tick * 0.9) * 6;
-  ctx.strokeStyle = "#67e8f9"; ctx.lineWidth = 2.2;
-  [[-18, -4], [18, -4], [-13, 3], [13, 3]].forEach(([ox, oy]) => {
-    ctx.beginPath(); ctx.moveTo(dx + ox - rw, dy + oy); ctx.lineTo(dx + ox + rw, dy + oy); ctx.stroke();
-  });
-
-  // Live Construction Sparks on Active Crane Area (Dunyo only)
-  if (!isTown) {
-    const sx = r.width * 0.52 + Math.sin(tick * 0.13) * 14;
-    const sy = r.height * 0.48 + Math.cos(tick * 0.17) * 10;
-    ctx.fillStyle = "#fde047";
-    for (let i = 0; i < 4; i++) {
-      const a = tick * 0.3 + i * 1.5;
-      ctx.fillRect(sx + Math.cos(a) * 8, sy + Math.sin(a) * 8, 2.2, 2.2);
+  // Ufqdagi megapolis silueti (Karta darajasi oshgan sari ko'payadi)
+  const skylineCount = 6 + state.tier * 3;
+  for (let i = 0; i < skylineCount; i++) {
+    const bx = (i * (w / skylineCount));
+    const bh = 35 + ((i * 29 + state.tier * 17) % (55 + state.tier * 14));
+    ctx.fillStyle = state.isDay ? "rgba(15,23,42,0.28)" : "rgba(30,41,59,0.55)";
+    ctx.fillRect(bx, h * 0.56 - bh, (w / skylineCount) - 3, bh);
+    if (!state.isDay && i % 2 === 0) {
+      ctx.fillStyle = state.tier === 6 ? "#fde047" : "#38bdf8";
+      ctx.fillRect(bx + 5, h * 0.56 - bh + 8, 3, 3);
     }
   }
-}
 
-function init7DLoop() {
-  const box = document.getElementById("arenaBox");
-  box.addEventListener("pointerdown", e => { isDragging = true; lastX = e.clientX; });
-  window.addEventListener("pointermove", e => { if (isDragging) { sceneAngle += (e.clientX - lastX) * 0.01; lastX = e.clientX; } });
-  window.addEventListener("pointerup", () => { isDragging = false; });
-
-  function loop() {
-    requestAnimationFrame(loop);
-    tick += 1;
-    if (!isDragging) sceneAngle += 0.008 + spinBoost * 0.04;
-    spinBoost *= 0.9;
-    if (document.getElementById("page-dunyo").classList.contains("active")) renderNanoOverlay("dunyo7DCanvas", false);
-    if (document.getElementById("page-shahrim").classList.contains("active")) renderNanoOverlay("town7DCanvas", true);
+  // 4-6 Kartada Waterfront Ko'rfaz & Oltin Arkalar
+  if (state.tier >= 4) {
+    ctx.fillStyle = "rgba(14, 165, 233, 0.25)";
+    ctx.fillRect(0, h * 0.56, w, 18);
   }
-  loop();
+  if (state.tier === 6) {
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.5)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(w * 0.5, h * 0.62, 115, Math.PI, 0); ctx.stroke();
+  }
+
+  // Qurilish maydoni & Yo'l
+  ctx.fillStyle = state.tier >= 2 ? "#1e293b" : "#1c1917";
+  ctx.fillRect(0, h * 0.62, w, h * 0.38);
+  ctx.strokeStyle = "#f5c451"; ctx.setLineDash([12, 10]); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, h * 0.86); ctx.lineTo(w, h * 0.86); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Harakatlanuvchi mashina
+  const carX = ((animTick * 45) % (w + 60)) - 30;
+  ctx.fillStyle = state.tier >= 5 ? "#fde047" : "#ef4444";
+  ctx.fillRect(carX, h * 0.82, 26, 9);
+  ctx.fillStyle = "#fef08a"; ctx.fillRect(carX + 24, h * 0.84, 8, 4);
 }
 
-// ==================== RATES & CARD RESET FROM ZERO ====================
-function getRates() {
-  const card = VIP_CARDS[state.cardIndex] || VIP_CARDS[0];
-  const boost = Date.now() < state.boostUntil ? 2 : 1;
-  const refMult = 1 + state.referrals * 0.05;
+function drawDrone7D(ctx, w) {
+  const dx = w * 0.5 + Math.sin(animTick * 0.9) * (w * 0.32);
+  const dy = 48 + Math.cos(animTick * 1.4) * 10;
+  ctx.save(); ctx.translate(dx, dy);
+  // Lazer skaner nuri
+  const beam = ctx.createLinearGradient(0, 6, 0, 95);
+  beam.addColorStop(0, "rgba(250, 204, 21, 0.35)"); beam.addColorStop(1, "transparent");
+  ctx.fillStyle = beam;
+  ctx.beginPath(); ctx.moveTo(-6, 6); ctx.lineTo(6, 6); ctx.lineTo(28, 95); ctx.lineTo(-28, 95); ctx.fill();
+  // 4 ta qo'l va aylanuvchi parraklar
+  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(-22, -6); ctx.lineTo(22, 6); ctx.moveTo(-22, 6); ctx.lineTo(22, -6); ctx.stroke();
+  const propW = 12 * Math.abs(Math.cos(animTick * 12));
+  ctx.fillStyle = "#38bdf8";
+  [[-22, -6], [22, -6], [-22, 6], [22, 6]].forEach(([px, py]) => {
+    ctx.fillRect(px - propW / 2, py - 2, propW, 2.5);
+  });
+  // Oltin korpus & yuk qutisi
+  ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#f5c451"; ctx.lineWidth = 1.5;
+  ctx.fillRect(-10, -5, 20, 10); ctx.strokeRect(-10, -5, 20, 10);
+  ctx.fillStyle = "#f5c451"; ctx.fillRect(-6, 6, 12, 8);
+  ctx.restore();
+}
 
-  let clickPower = 250000 * card.mult * boost * refMult;
-  let hourly = 180000000;
+function drawDunyoCanvas() {
+  const c = document.getElementById("canvasDunyo");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  c.width = c.clientWidth || 360; c.height = 295;
+  const w = c.width, h = c.height;
+  drawEnvBackground(ctx, w, h);
 
-  PUDRAT_JOBS.forEach(j => {
-    const lvl = state.pudratLevels[j.id] || 0;
-    if (lvl > 0) hourly += j.gain * Math.pow(1.45, lvl - 1);
+  // Markazda faol qurilayotgan bino (Noldan qavatma-qavat ko'tariladi!)
+  const proj = BUILDINGS.find(b => b.id === state.activeProjId) || BUILDINGS[0];
+  const pct = Math.min(1, state.projFloorsDone / proj.floors);
+  const maxH = 125;
+  const curH = Math.max(22, maxH * pct);
+  const bx = w * 0.5 - 42, by = h * 0.76 - curH;
+
+  // Bino korpusi
+  ctx.fillStyle = "#1e3a8a"; ctx.strokeStyle = "#60a5fa"; ctx.lineWidth = 2;
+  ctx.fillRect(bx, by, 84, curH); ctx.strokeRect(bx, by, 84, curH);
+  // Derazalar
+  for (let wy = by + 8; wy < h * 0.76 - 10; wy += 16) {
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(bx + 12, wy, 14, 9); ctx.fillRect(bx + 35, wy, 14, 9); ctx.fillRect(bx + 58, wy, 14, 9);
+  }
+  // Qizil-oq qurilish lesalari (scaffolding)
+  ctx.strokeStyle = "rgba(248, 113, 113, 0.85)"; ctx.lineWidth = 1.5;
+  ctx.strokeRect(bx - 5, by - 6, 94, curH + 6);
+
+  // Sariq minora kran
+  const kx = bx + 98;
+  ctx.fillStyle = "#f59e0b";
+  ctx.fillRect(kx, h * 0.76 - 155, 7, 155);
+  ctx.fillRect(kx - 75, h * 0.76 - 150, 95, 5);
+  const hookY = h * 0.76 - 145 + Math.sin(animTick * 2) * 14;
+  ctx.strokeStyle = "#e2e8f0"; ctx.beginPath(); ctx.moveTo(kx - 50, h * 0.76 - 145); ctx.lineTo(kx - 50, hookY); ctx.stroke();
+  ctx.fillStyle = "#94a3b8"; ctx.fillRect(kx - 60, hookY, 20, 10);
+
+  // Uchqunlar (Payvandlash)
+  if (Math.sin(animTick * 8) > 0.3) {
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(bx + 42, by, 5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Foiz shkalasi
+  ctx.fillStyle = "rgba(9,14,28,0.85)"; ctx.fillRect(bx - 8, by - 28, 100, 18);
+  ctx.fillStyle = "#fde047"; ctx.font = "bold 10px sans-serif";
+  ctx.fillText(`🏗️ ${Math.round(pct * 100)}% (${state.projFloorsDone}/${proj.floors})`, bx - 2, by - 16);
+
+  drawDrone7D(ctx, w);
+}
+
+function drawShahrimCanvas() {
+  const c = document.getElementById("canvasShahrim");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  c.width = c.clientWidth || 360; c.height = 295;
+  const w = c.width, h = c.height;
+  drawEnvBackground(ctx, w, h);
+
+  // Chap tomonda: 100% Bitgan binolar
+  const doneList = BUILDINGS.filter(b => (state.bldLevels[b.id] || 0) >= 1);
+  doneList.slice(0, 4).forEach((b, idx) => {
+    const x = 18 + idx * 46;
+    const bh = 48 + idx * 16;
+    const y = h * 0.76 - bh;
+    ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 1.5;
+    ctx.fillRect(x, y, 36, bh); ctx.strokeRect(x, y, 36, bh);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(x + 6, y + 8, 8, 8); ctx.fillRect(x + 20, y + 8, 8, 8);
+    ctx.fillStyle = "#4ade80"; ctx.font = "bold 8px sans-serif";
+    ctx.fillText("L" + state.bldLevels[b.id], x + 10, y - 4);
   });
 
-  let infraBonus = 0;
-  INFRA_ITEMS.forEach(inf => { if (state.infraOwned[inf.id]) infraBonus += inf.bonus; });
+  // O'ng tomonda: Kranli-lesali qurilayotgan loyiha
+  const rx = w - 95, ry = h * 0.76 - 78;
+  ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#f59e0b"; ctx.setLineDash([4, 3]);
+  ctx.fillRect(rx, ry, 58, 78); ctx.strokeRect(rx, ry, 58, 78); ctx.setLineDash([]);
+  ctx.fillStyle = "#f59e0b"; ctx.fillRect(rx + 64, h * 0.76 - 105, 5, 105);
+  ctx.fillRect(rx + 25, h * 0.76 - 102, 48, 4);
+  ctx.fillStyle = "#fde047"; ctx.font = "bold 9px sans-serif";
+  ctx.fillText("QURILMOQDA", rx + 2, ry - 6);
 
-  let townRent = 0;
-  DISTRICTS.forEach(d => {
-    d.buildings.forEach(b => {
-      const lvl = state.buildingLevels[b.id] || 0;
-      if (lvl > 0) townRent += b.rent * Math.pow(1.5, lvl - 1);
-    });
-  });
-  townRent *= (1 + infraBonus / 100);
-  hourly += townRent;
-
-  VEHICLES.forEach(v => { if (state.ownedVehicles[v.id]) hourly += v.gain; });
-  LUXURY.forEach(l => { if (state.legacyItems[l.id]) hourly += l.gain; });
-
-  hourly = hourly * card.mult * boost * refMult;
-  return { clickPower, hourly, townRent };
+  drawDrone7D(ctx, w);
 }
 
-function upgradeToNextCardReset() {
-  const nextIdx = state.cardIndex + 1;
-  if (nextIdx >= VIP_CARDS.length) return;
-  const nextCard = VIP_CARDS[nextIdx];
-  if (state.turnover < nextCard.req) return;
-
-  playTone(880, 0.25, "triangle");
-  haptic("heavy");
-
-  state.cardIndex = nextIdx;
-  state.balance = 1500000.0;
-  state.turnover = 1500000.0;
-  state.activeDistrict = 0;
-  state.unlockedDistricts = { 0: true };
-  state.buildingLevels = { villa: 1 };
-  state.pudratLevels = {};
-  state.infraOwned = {};
-  state.ownedVehicles = {};
-  state.activeProjIdx = 0;
-  state.currentFloors = 0;
-
-  showToast(`💳 ${T().cards[nextIdx]} (×${nextCard.mult})!`);
-  renderTown(); renderGarage(); updateUI(); saveGame();
+// QAVAT QURISH (KLIK & ASOSIY TUGMA)
+function getFloorCost(b) {
+  const lvl = state.bldLevels[b.id] || 0;
+  const dirDisc = state.directors["d" + (b.zone + 1)] ? 0.8 : 1;
+  return b.baseCost * Math.pow(1.45, lvl) * dirDisc;
 }
 
-function handleArenaClick(e) {
-  const { clickPower } = getRates();
-  state.balance += clickPower; state.turnover += clickPower; state.taps += 1;
-  spinBoost = 1.0;
-  playTone(540 + (state.taps % 5) * 40, 0.06, "sine");
-  haptic("light");
+function buildActiveFloor(ev) {
+  const proj = BUILDINGS.find(b => b.id === state.activeProjId) || BUILDINGS[0];
+  const cost = getFloorCost(proj);
+  const { clickVal } = getRates();
 
-  const box = document.getElementById("arenaBox");
-  const rect = box.getBoundingClientRect();
-  const el = document.createElement("div");
-  el.className = "pop-money";
-  el.style.left = ((e.clientX ? e.clientX - rect.left : rect.width / 2) - 25) + "px";
-  el.style.top = ((e.clientY ? e.clientY - rect.top : rect.height / 2) - 10) + "px";
-  el.textContent = "+" + formatMoney(clickPower);
-  box.appendChild(el);
-  setTimeout(() => el.remove(), 850);
+  if (state.balance >= cost) {
+    state.balance -= cost;
+    state.projFloorsDone += 1;
+    playTone(620 + state.projFloorsDone * 45, 0.1, "triangle");
+    if (ev) floatText(ev.clientX || 180, ev.clientY || 320, "🏗️ +1 QAVAT!");
+    if (state.projFloorsDone >= proj.floors) {
+      state.bldLevels[proj.id] = (state.bldLevels[proj.id] || 0) + 1;
+      state.projFloorsDone = 0;
+      toast("🎉 " + proj.name + " L" + state.bldLevels[proj.id] + " BITDI!");
+      playTone(920, 0.25, "sine");
+    }
+  } else {
+    // Oddiy klik daromadi
+    state.balance += clickVal;
+    state.turnover += clickVal;
+    state.totalClicks += 1;
+    playTone(440, 0.05, "sine");
+    if (ev) floatText(ev.clientX || 180, ev.clientY || 320, "+" + fmtMoney(clickVal));
+  }
+  checkCardUpgrade();
   updateUI();
 }
 
-function buildNextFloor() {
-  const dist = DISTRICTS[state.activeDistrict] || DISTRICTS[0];
-  const b = dist.buildings[state.activeProjIdx % dist.buildings.length];
-  const lvl = state.buildingLevels[b.id] || 0;
-  const cost = b.baseCost * Math.pow(3.2, lvl) * (1 + state.currentFloors * 0.4);
-  if (state.balance < cost) return showToast(T().noMoney);
+document.getElementById("canvasDunyo").addEventListener("click", (ev) => {
+  const { clickVal } = getRates();
+  state.balance += clickVal;
+  state.turnover += clickVal;
+  state.totalClicks += 1;
+  playTone(480, 0.05, "sine");
+  floatText(ev.clientX, ev.clientY, "+" + fmtMoney(clickVal));
+  checkCardUpgrade();
+  updateUI();
+});
 
-  state.balance -= cost;
-  state.currentFloors += 1;
-  playTone(660, 0.09, "triangle"); haptic("medium");
-
-  if (state.currentFloors >= 4) {
-    state.buildingLevels[b.id] = lvl + 1;
-    state.currentFloors = 0;
-    state.activeProjIdx += 1;
-    showToast(`🏙 ${b.name} L${lvl + 1} ✔`);
-    renderTown();
-  }
-  updateUI(); saveGame();
+// UI & NAVIGATION
+function switchTab(tab) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("view-" + tab).classList.add("active");
+  document.getElementById("nav-" + tab).classList.add("active");
+  if (tab === "profil") closeProfilSub();
+  if (tab === "shahrim") renderTown();
+  if (tab === "predmet") renderGarage();
+  if (tab === "birja") renderStocks();
+  playTone(500, 0.04);
 }
 
-function playRewardedAd(cb) { setTimeout(() => { cb(); saveGame(); updateUI(); }, 650); }
+function changeLang(l) { state.lang = l; saveState(); updateUI(); }
+function toggleDayNight() { state.isDay = !state.isDay; document.getElementById("dayNightBtn").textContent = state.isDay ? "☀️" : "🌙"; saveState(); }
+function toggleSound() { state.sound = !state.sound; document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇"; saveState(); }
 
-function triggerDroneReward() {
-  const { hourly } = getRates();
-  const rw = Math.max(1e8, hourly * 0.65);
-  playRewardedAd(() => {
-    state.balance += rw; state.turnover += rw;
-    playTone(780, 0.18, "triangle");
-    showToast(`🛸 +${formatMoney(rw)}`);
-  });
-}
+function updateUI() {
+  const t = I18N[state.lang] || I18N.uz;
+  document.body.className = "tier-" + state.tier;
+  document.getElementById("langSelect").value = state.lang;
+  document.getElementById("hdrFlag").textContent = state.country;
+  document.getElementById("hdrCompany").textContent = state.company;
+  document.getElementById("vipCardTitle").textContent = t.tiers[state.tier - 1];
 
-function activateBoost() {
-  if (Date.now() < state.boostUntil) return;
-  playRewardedAd(() => { state.boostUntil = Date.now() + 5 * 60 * 1000; showToast(T().boostActive); });
-}
+  document.getElementById("tNavProfil").textContent = t.profil;
+  document.getElementById("tNavPredmet").textContent = t.predmet;
+  document.getElementById("tNavDunyo").textContent = t.dunyo;
+  document.getElementById("tNavShahrim").textContent = t.shahrim;
+  document.getElementById("tNavBirja").textContent = t.birja;
 
-// ==================== RENDER TOWN WITH ARCHITECTURAL SVG CARDS ====================
-function renderTown() {
-  const t = T();
-  document.getElementById("districtTabs").innerHTML = DISTRICTS.map((d, i) => {
-    const unl = !!state.unlockedDistricts[i];
-    return `<button class="pill-tab ${state.activeDistrict === i ? 'active' : ''}" onclick="selectDistrict(${i})">${unl ? t.zones[i] : '🔒 ' + t.zones[i]}</button>`;
-  }).join("");
+  const { clickVal, hourRent } = getRates();
+  document.getElementById("balanceTxt").textContent = fmtMoney(state.balance, true);
+  document.getElementById("clickRateTxt").textContent = "+" + fmtMoney(clickVal) + " / " + t.click;
+  document.getElementById("hourRateTxt").textContent = "+" + fmtMoney(hourRent) + " / " + t.hour;
+  document.getElementById("droneRewardTxt").textContent = fmtMoney(hourRent * 0.65);
 
-  const dist = DISTRICTS[state.activeDistrict];
-  const { townRent } = getRates();
-  let totalB = 0; Object.values(state.buildingLevels).forEach(v => totalB += v);
+  const nextReq = CARD_THRESHOLDS[state.tier] || state.turnover;
+  const pct = state.tier >= 6 ? 100 : Math.min(100, Math.floor((state.turnover / nextReq) * 100));
+  document.getElementById("nextCardTxt").textContent = state.tier >= 6 ? "MAX VIP • ∞" : `${t.nextCard}: ${pct}%`;
+  document.getElementById("cardProgFill").style.width = pct + "%";
 
-  document.getElementById("townCountText").textContent = `${t.buildings}: ${totalB}`;
-  document.getElementById("townZoneNameText").textContent = t.zones[state.activeDistrict];
-  document.getElementById("townRentHeader").textContent = `${t.rent}: +${formatMoney(townRent)}/${t.hour}`;
+  const proj = BUILDINGS.find(b => b.id === state.activeProjId) || BUILDINGS[0];
+  const fCost = getFloorCost(proj);
+  document.getElementById("activeProjLabel").textContent = `🏗️ ${t.active}: ${proj.name} (${state.projFloorsDone}/${proj.floors})`;
+  document.getElementById("envStageLabel").textContent = `${t.stage}: ${state.tier}-Bosqich`;
+  document.getElementById("mainBuildBtn").textContent = `🏗️ ${t.buildFloor} — ${fmtMoney(fCost)}`;
 
-  if (!state.unlockedDistricts[state.activeDistrict]) {
-    document.getElementById("city-sub-houses").innerHTML = `
-      <div class="glass-panel" style="text-align:center; padding:22px;">
-        <div style="font-size:32px; margin-bottom:8px;">🔒</div>
-        <div style="font-size:15px; font-weight:900; margin-bottom:6px;">${t.zones[state.activeDistrict]}</div>
-        <button class="cta-gold" style="padding:11px 18px; font-size:13px;" onclick="unlockDistrict(${state.activeDistrict})">
-          ${t.unlockZone} — ${formatMoney(dist.unlockCost)}
-        </button>
-      </div>
-    `;
-  } else {
-    document.getElementById("city-sub-houses").innerHTML = `<div class="cards-2col">` + dist.buildings.map(b => {
-      const lvl = state.buildingLevels[b.id] || 0;
-      const cost = b.baseCost * Math.pow(3.4, lvl);
-      return `
-        <div class="arch-card">
-          <div class="lvl-pill">${t.lvl} ${lvl} / ∞</div>
-          <div class="arch-preview">${getArchSVG(b.arch, b.color)}</div>
-          <div class="t-main">${b.name}</div>
-          <div class="t-gain">+${formatMoney(b.rent * Math.pow(1.5, lvl))}/${t.hour}</div>
-          <button class="cta-gold" style="width:100%; margin-top:8px;" onclick="upgradeBuilding('${b.id}', ${cost})">
-            ${t.upgrade}<br>${formatMoney(cost)}
-          </button>
-        </div>
-      `;
-    }).join("") + `</div>`;
-  }
+  const doneCnt = Object.values(state.bldLevels).filter(v => v > 0).length;
+  document.getElementById("townCountTxt").textContent = `🏙️ Bitgan: ${doneCnt} | Qurilmoqda: 1`;
+  document.getElementById("townRentTxt").textContent = `Ijara: +${fmtMoney(hourRent)}/${t.hour}`;
 
-  document.getElementById("city-sub-pudrat").innerHTML = PUDRAT_JOBS.map(j => {
-    const lvl = state.pudratLevels[j.id] || 0;
-    const cost = j.baseCost * Math.pow(2.8, lvl);
-    return `
-      <div class="list-item">
-        <div class="item-l">
-          <div class="ico-box">${j.icon}</div>
-          <div>
-            <div class="t-main">${j.id.toUpperCase()} (${t.lvl} ${lvl} / ∞)</div>
-            <div class="t-gain">+${formatMoney(j.gain * Math.pow(1.45, lvl))} / ${t.hour}</div>
-          </div>
-        </div>
-        <button class="cta-gold" onclick="upgradePudrat('${j.id}', ${cost})">${formatMoney(cost)}</button>
-      </div>
-    `;
-  }).join("");
-
-  document.getElementById("city-sub-infra").innerHTML = INFRA_ITEMS.map(inf => {
-    const owned = !!state.infraOwned[inf.id];
-    return `
-      <div class="list-item">
-        <div class="item-l">
-          <div class="ico-box">${inf.icon}</div>
-          <div>
-            <div class="t-main">${inf.id.toUpperCase()}</div>
-            <div class="t-gain">${t.rent} +${inf.bonus}%</div>
-          </div>
-        </div>
-        <button class="cta-gold ${owned ? 'done' : ''}" ${owned ? 'disabled' : ''} onclick="buyInfra('${inf.id}', ${inf.cost})">
-          ${owned ? '✔' : formatMoney(inf.cost)}
-        </button>
-      </div>
-    `;
-  }).join("");
-}
-
-function selectDistrict(i) { state.activeDistrict = i; renderTown(); updateUI(); }
-function unlockDistrict(i) {
-  const cost = DISTRICTS[i].unlockCost;
-  if (state.balance < cost) return showToast(T().noMoney);
-  state.balance -= cost; state.unlockedDistricts[i] = true;
-  playTone(720, 0.15, "triangle"); renderTown(); updateUI(); saveGame();
-}
-function upgradeBuilding(id, cost) {
-  if (state.balance < cost) return showToast(T().noMoney);
-  state.balance -= cost; state.buildingLevels[id] = (state.buildingLevels[id] || 0) + 1;
-  playTone(680, 0.1, "triangle"); renderTown(); updateUI(); saveGame();
-}
-function upgradePudrat(id, cost) {
-  if (state.balance < cost) return showToast(T().noMoney);
-  state.balance -= cost; state.pudratLevels[id] = (state.pudratLevels[id] || 0) + 1;
-  playTone(620, 0.1, "triangle"); renderTown(); updateUI(); saveGame();
-}
-function buyInfra(id, cost) {
-  if (state.balance < cost) return showToast(T().noMoney);
-  state.balance -= cost; state.infraOwned[id] = true;
-  renderTown(); updateUI(); saveGame();
-}
-
-// ==================== GARAGE, STOCKS & PROFILE ====================
-function renderGarage() {
-  const t = T();
-  document.getElementById("garage-sub-cards").innerHTML = VIP_CARDS.map((c, idx) => {
-    const active = state.cardIndex === idx;
-    const passed = state.cardIndex > idx;
-    return `
-      <div class="list-item" style="${active ? 'border-color: var(--gold-bright);' : ''}">
-        <div class="item-l">
-          <div class="ico-box">💳</div>
-          <div>
-            <div class="t-main">${t.cards[idx]} (×${c.mult})</div>
-            <div class="t-sub">${c.landmark} • ${formatMoney(c.req)}</div>
-          </div>
-        </div>
-        <span class="cta-gold ${active || passed ? 'done' : ''}">${active ? t.activeCard : passed ? t.openedCard : t.lockedCard}</span>
-      </div>
-    `;
-  }).join("");
-
-  document.getElementById("garage-sub-vehicles").innerHTML = VEHICLES.map(v => {
-    const owned = !!state.ownedVehicles[v.id];
-    return `
-      <div class="list-item">
-        <div class="item-l">
-          <div class="ico-box">${v.icon}</div>
-          <div>
-            <div class="t-main">${v.id.toUpperCase()}</div>
-            <div class="t-gain">+${formatMoney(v.gain)} / ${t.hour}</div>
-          </div>
-        </div>
-        <button class="cta-gold ${owned ? 'done' : ''}" ${owned ? 'disabled' : ''} onclick="buyVehicle('${v.id}', ${v.cost})">
-          ${owned ? '✔' : formatMoney(v.cost)}
-        </button>
-      </div>
-    `;
-  }).join("");
-
-  document.getElementById("garage-sub-luxury").innerHTML = `<div class="cards-2col">` + LUXURY.map(l => {
-    const owned = !!state.legacyItems[l.id];
-    return `
-      <div class="arch-card">
-        <div style="font-size:30px; margin:4px 0;">${l.icon}</div>
-        <div class="t-main">${l.id.toUpperCase()}</div>
-        <div class="t-gain">+${formatMoney(l.gain)}/${t.hour}</div>
-        <button class="cta-gold ${owned ? 'done' : ''}" style="width:100%; margin-top:8px;" ${owned ? 'disabled' : ''} onclick="buyLegacy('${l.id}', ${l.cost})">
-          ${owned ? t.inGarage : formatMoney(l.cost)}
-        </button>
-      </div>
-    `;
-  }).join("") + `</div>`;
-
-  document.getElementById("trophyCountText").textContent = `${Object.keys(state.ownedVehicles).length + Object.keys(state.legacyItems).length} / ${VEHICLES.length + LUXURY.length}`;
-}
-
-function buyVehicle(id, cost) {
-  if (state.balance < cost) return showToast(T().noMoney);
-  state.balance -= cost; state.ownedVehicles[id] = true; renderGarage(); updateUI(); saveGame();
-}
-function buyLegacy(id, cost) {
-  if (state.balance < cost) return showToast(T().noMoney);
-  state.balance -= cost; state.legacyItems[id] = true; renderGarage(); updateUI(); saveGame();
-}
-
-function renderStocks() {
-  const t = T();
-  document.getElementById("stocksList").innerHTML = STOCKS.map(s => {
-    const qty = state.stocksOwned[s.id] || 0;
-    const up = s.change >= 0;
-    return `
-      <div class="glass-panel" style="margin-bottom:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div class="t-main">${s.name} (${s.ticker})</div>
-            <div class="t-sub">${t.portfolio}: ${qty} (${formatMoney(qty * s.price)})</div>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-weight:900;">${formatMoney(s.price)}</div>
-            <div style="font-size:11px; font-weight:800; color:${up ? '#10b981' : '#ef4444'};">${up ? '+' : ''}${s.change.toFixed(1)}%</div>
-          </div>
-        </div>
-        <div style="display:flex; gap:6px; margin-top:8px;">
-          <button class="cta-gold" style="flex:1; background:#10b981;" onclick="tradeStock('${s.id}', 10)">${t.buy10}</button>
-          <button class="cta-gold" style="flex:1; background:rgba(239,68,68,0.25); color:#fca5a5;" onclick="tradeStock('${s.id}', -10)">${t.sell10}</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function tradeStock(id, d) {
-  const s = STOCKS.find(x => x.id === id);
-  if (d > 0) {
-    if (state.balance < s.price * d) return showToast(T().noMoney);
-    state.balance -= s.price * d; state.stocksOwned[id] = (state.stocksOwned[id] || 0) + d;
-  } else {
-    const h = state.stocksOwned[id] || 0; if (!h) return;
-    const q = Math.min(h, 10); state.stocksOwned[id] -= q; state.balance += q * s.price; state.turnover += q * s.price;
-  }
-  renderStocks(); updateUI(); saveGame();
-}
-
-function renderProfile() {
-  const t = T();
-  document.getElementById("prestigeBadge").textContent = `VIP: #${state.cardIndex + 1}`;
-  document.getElementById("refCountText").textContent = `${state.referrals} • +${formatMoney(state.referrals * 5e7)}`;
-  document.getElementById("statTurnover").textContent = formatMoney(state.turnover);
-  document.getElementById("statCardName").textContent = t.cards[state.cardIndex];
-  document.getElementById("statTapCount").textContent = state.taps.toLocaleString();
-
-  const all = [...RIVALS, { name: document.getElementById("playerName").textContent, net: state.turnover, me: true }].sort((a, b) => b.net - a.net);
-  document.getElementById("leaderboardList").innerHTML = all.map((p, i) => `
-    <div class="list-item" style="${p.me ? 'border-color: var(--gold);' : ''}">
-      <div class="item-l">
-        <div class="ico-box" style="font-size:13px; font-weight:900;">#${i + 1}</div>
-        <div>
-          <div class="t-main">${p.name}</div>
-          <div class="t-gain">${formatMoney(p.net)}</div>
-        </div>
-      </div>
-      <span style="font-size:11px; color:#38bdf8; font-weight:800;">7D</span>
+  document.getElementById("statsBox").innerHTML = `
+    <div style="font-weight:800;color:var(--accent-1);margin-bottom:6px">📈 Imperiya Statistikasi</div>
+    <div style="font-size:12px;line-height:1.7">
+      • Umumiy oborot: <b>${fmtMoney(state.turnover)}</b><br>
+      • Jami kliklar: <b>${state.totalClicks.toLocaleString()}</b><br>
+      • VIP Karta ko‘paytirgichi: <b>×${CARD_MULTS[state.tier - 1]}</b><br>
+      • Prestij ochkolari: <b>${state.empirePts}</b>
     </div>
-  `).join("");
+  `;
 }
 
-function inviteFriend() {
-  state.referrals += 1; state.balance += 5e7; state.turnover += 5e7;
-  if (tg && tg.openTelegramLink) tg.openTelegramLink("https://t.me/share/url?url=https://t.me/StroyMagnateGameBot&text=Stroy%20Magnate%207D");
-  renderProfile(); updateUI(); saveGame();
+// SHAHRIM (6 ZONA + BINOLAR + PUDRAT + DIREKTORLAR)
+function setTownSub(s) {
+  state.townSub = s;
+  ["binolar", "pudrat", "direktor"].forEach(k => {
+    document.getElementById("subTab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === s);
+  });
+  renderTown();
+}
+
+function renderTown() {
+  const zWrap = document.getElementById("zoneTabs");
+  zWrap.innerHTML = ZONES.map(z => {
+    const locked = state.turnover < z.unlock;
+    return `<button class="pill-tab ${state.activeZone === z.id ? 'active' : ''}" onclick="selectZone(${z.id})">
+      ${locked ? '🔒 ' : ''}${z.name}
+    </button>`;
+  }).join("");
+
+  const grid = document.getElementById("townGrid");
+  if (state.townSub === "binolar") {
+    const list = BUILDINGS.filter(b => b.zone === state.activeZone);
+    grid.innerHTML = list.map(b => {
+      const lvl = state.bldLevels[b.id] || 0;
+      const cost = getFloorCost(b);
+      return `<div class="item-card">
+        <div class="lvl-tag">Daraja: L${lvl} • ${b.floors} qavat</div>
+        <div class="arch-box">${getArchSVG(b.arch)}</div>
+        <div class="item-title">${b.name}</div>
+        <div class="item-sub">+${fmtMoney(b.baseRent * CARD_MULTS[state.tier - 1])}/soat</div>
+        <button class="buy-btn" onclick="selectAndBuild('${b.id}')">🏗️ Qurish • ${fmtMoney(cost)}</button>
+      </div>`;
+    }).join("");
+  } else if (state.townSub === "pudrat") {
+    grid.innerHTML = CONTRACTS.map(c => {
+      const lvl = state.contractLevels[c.id] || 0;
+      const cost = c.cost * Math.pow(1.6, lvl);
+      return `<div class="item-card">
+        <div class="lvl-tag">Brigada: L${lvl}</div>
+        <div class="item-title">${c.name}</div>
+        <div class="item-sub">+${fmtMoney(c.rent * CARD_MULTS[state.tier - 1])}/soat</div>
+        <button class="buy-btn" onclick="buyContract('${c.id}')">🤝 Shartnoma • ${fmtMoney(cost)}</button>
+      </div>`;
+    }).join("");
+  } else {
+    grid.innerHTML = DIRECTORS.map(d => {
+      const hired = !!state.directors[d.id];
+      return `<div class="item-card">
+        <div class="lvl-tag">${hired ? '✅ TAYINLANGAN' : '👔 BO‘SH O‘RIN'}</div>
+        <div class="item-title">${d.name}</div>
+        <div class="item-sub">${d.role}</div>
+        <button class="buy-btn" ${hired ? 'disabled' : ''} onclick="hireDirector('${d.id}')">
+          ${hired ? 'Faol Direktor' : 'Yollash • ' + fmtMoney(d.cost)}
+        </button>
+      </div>`;
+    }).join("");
+  }
+}
+
+function selectZone(id) {
+  const z = ZONES[id];
+  if (state.turnover < z.unlock) { toast("🔒 Oborot kerak: " + fmtMoney(z.unlock)); return; }
+  state.activeZone = id; renderTown();
+}
+
+function selectAndBuild(id) {
+  state.activeProjId = id;
+  const b = BUILDINGS.find(x => x.id === id);
+  const cost = getFloorCost(b);
+  if (state.balance >= cost) {
+    state.balance -= cost;
+    state.bldLevels[id] = (state.bldLevels[id] || 0) + 1;
+    playTone(740, 0.14, "triangle");
+    toast("✅ " + b.name + " L" + state.bldLevels[id] + " qurildi!");
+    updateUI(); renderTown();
+  } else {
+    switchTab("dunyo");
+    toast("🏗️ Dunyo maydonida bosib pul yig‘ing!");
+  }
+}
+
+function buyContract(id) {
+  const c = CONTRACTS.find(x => x.id === id);
+  const lvl = state.contractLevels[id] || 0;
+  const cost = c.cost * Math.pow(1.6, lvl);
+  if (state.balance < cost) { toast("❌ Mablag‘ yetarli emas"); return; }
+  state.balance -= cost; state.contractLevels[id] = lvl + 1;
+  playTone(680, 0.1); toast("🤝 Yangi pudrat ochildi!"); updateUI(); renderTown();
+}
+
+function hireDirector(id) {
+  const d = DIRECTORS.find(x => x.id === id);
+  if (state.balance < d.cost) { toast("❌ Mablag‘ yetarli emas"); return; }
+  state.balance -= d.cost; state.directors[id] = true;
+  playTone(820, 0.18, "triangle"); toast("👔 " + d.name + " ishga olindi!"); updateUI(); renderTown();
+}
+
+// PREDMETLAR / GARAJ
+function renderGarage() {
+  const cats = [
+    { id: "auto", label: "🏎️ Avtomobillar" }, { id: "yacht", label: "🛥️ Yaxtalar" },
+    { id: "jet", label: "🛩️ Samolyotlar" }, { id: "watch", label: "⌚ Oltin Soatlar" }
+  ];
+  document.getElementById("garageCats").innerHTML = cats.map(c => `
+    <button class="pill-tab ${state.garageCat === c.id ? 'active' : ''}" onclick="state.garageCat='${c.id}';renderGarage()">${c.label}</button>
+  `).join("");
+
+  const list = GARAGE_DATA[state.garageCat] || [];
+  document.getElementById("garageGrid").innerHTML = list.map(g => {
+    const owned = !!state.ownedGarage[g.id];
+    return `<div class="item-card">
+      <div class="lvl-tag">${owned ? '💎 KOLLEKSIYADA' : 'VIP TROFEY'}</div>
+      <div class="item-title">${g.name}</div>
+      <div class="item-sub">+${fmtMoney(g.bonus * CARD_MULTS[state.tier - 1])}/soat</div>
+      <button class="buy-btn" ${owned ? 'disabled' : ''} onclick="buyGarage('${g.id}')">
+        ${owned ? 'Sotib olingan' : fmtMoney(g.cost)}
+      </button>
+    </div>`;
+  }).join("");
+}
+
+function buyGarage(id) {
+  const g = Object.values(GARAGE_DATA).flat().find(x => x.id === id);
+  if (state.balance < g.cost) { toast("❌ Mablag‘ yetarli emas"); return; }
+  state.balance -= g.cost; state.ownedGarage[id] = true;
+  playTone(840, 0.15, "triangle"); toast("💎 " + g.name + " xarid qilindi!"); updateUI(); renderGarage();
+}
+
+// BIRJA
+function renderStocks() {
+  document.getElementById("stockList").innerHTML = STOCKS.map(s => {
+    const qty = state.shares[s.id] || 0;
+    const diff = ((s.price - s.base) / s.base * 100).toFixed(1);
+    const up = s.price >= s.base;
+    return `<div class="stock-row">
+      <div>
+        <div style="font-weight:800;font-size:13px">${s.sym} • ${s.name}</div>
+        <div style="font-size:11px;color:${up ? '#4ade80' : '#f87171'}">$${s.price.toFixed(2)} (${up ? '+' : ''}${diff}%) • Portfel: ${qty}</div>
+      </div>
+      <div style="display:flex;gap:5px">
+        <button class="buy-btn" style="padding:7px 10px" onclick="tradeStock('${s.id}', 10)">+10</button>
+        <button class="buy-btn" style="padding:7px 10px;background:#334155;color:#fff" onclick="tradeStock('${s.id}', -10)">Sotish</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function tradeStock(id, delta) {
+  const s = STOCKS.find(x => x.id === id);
+  if (delta > 0) {
+    const cost = s.price * delta * 1000;
+    if (state.balance < cost) { toast("❌ Mablag‘ yetarli emas"); return; }
+    state.balance -= cost; state.shares[id] = (state.shares[id] || 0) + delta;
+    toast("📈 +" + delta + " aksiya olindi");
+  } else {
+    const qty = state.shares[id] || 0;
+    if (qty <= 0) return;
+    state.balance += s.price * qty * 1000; state.shares[id] = 0;
+    toast("💰 Barcha aksiyalar sotildi!");
+  }
+  updateUI(); renderStocks();
+}
+
+// PROFIL 5 CHUQUR BO'LIMI
+function closeProfilSub() {
+  document.getElementById("profil-home").style.display = "block";
+  document.getElementById("profil-sub").style.display = "none";
+}
+
+function openProfilSub(type) {
+  document.getElementById("profil-home").style.display = "none";
+  const box = document.getElementById("profil-sub");
+  box.style.display = "block";
+
+  if (type === "shop") {
+    box.innerHTML = `<div class="subpage-head"><button class="back-btn" onclick="closeProfilSub()">←</button><h3>🏪 Magazin</h3></div>
+      <div class="item-card" style="text-align:left;margin-bottom:10px">
+        <div style="font-weight:800;color:#fde047;font-size:15px">👑 VIP Reklamasiz Rejim + ×2 Doimiy</div>
+        <div style="font-size:12px;color:#cbd5e1;margin:6px 0 10px">• Barcha bonuslar videosiz<br>• Oflayn daromad: 3 soat → 12 soat</div>
+        <button class="action-main-btn" onclick="toast('⭐ Telegram Stars to‘lov oynasi tayyor!')">⭐ 250 Telegram Stars</button>
+      </div>`;
+  } else if (type === "prestige") {
+    const canP = state.turnover >= 1e15;
+    box.innerHTML = `<div class="subpage-head"><button class="back-btn" onclick="closeProfilSub()">←</button><h3>🎖 Prestij & Ko‘nikmalar</h3></div>
+      <div class="item-card" style="margin-bottom:10px">
+        <div style="font-size:15px;font-weight:800;color:#fde047">Imperiya Ochkolari: ${state.empirePts} (Prestij ${state.prestige})</div>
+        <div style="font-size:12px;color:#94a3b8;margin:6px 0">Talab: $1.00Qa oborot • Har bir ochko +25% daromad beradi</div>
+        <button class="action-main-btn" ${canP ? '' : 'disabled'} onclick="doPrestige()">🎖 Imperiyani Sotish (+2 Ochko)</button>
+      </div>`;
+  } else if (type === "forbes") {
+    const list = [
+      { n: "Eleon Misk", c: "🇺🇸 Teszla, SpaceZ", v: "$50.00Sx" },
+      { n: "Jaff Bizot", c: "🇺🇸 Mamazone", v: "$27.50Sx" },
+      { n: "Lary Paig", c: "🇺🇸 Gogol", v: "$15.10Sx" },
+      { n: state.company, c: state.country + " Sizning Holding", v: fmtMoney(state.turnover), me: true }
+    ];
+    box.innerHTML = `<div class="subpage-head"><button class="back-btn" onclick="closeProfilSub()">←</button><h3>🏆 Forbes 100</h3></div>` +
+      list.map((r, i) => `<div class="menu-tile ${r.me ? 'gold-tile' : ''}">
+        <div><b>#${r.me ? 94 : i + 1} ${r.n}</b><div style="font-size:11px;color:#94a3b8">${r.c}</div></div>
+        <b style="color:#4ade80">${r.v}</b>
+      </div>`).join("");
+  } else if (type === "rating") {
+    box.innerHTML = `<div class="subpage-head"><button class="back-btn" onclick="closeProfilSub()">←</button><h3>📊 Reyting (Liga / Davlat / Dunyo)</h3></div>
+      <div class="menu-tile gold-tile"><div><b>1. ${state.country} ${state.company}</b><div style="font-size:11px">Bronza Liga • +$61.9B mukofot</div></div><b>${fmtMoney(state.turnover)}</b></div>
+      <div class="menu-tile"><div><b>2. 🇰🇿 Astana Tower Group</b><div style="font-size:11px">Bronza Liga</div></div><b>$380.00T</b></div>
+      <div class="menu-tile"><div><b>3. 🇹🇷 Istanbul Mega Yapı</b><div style="font-size:11px">Bronza Liga</div></div><b>$326.00T</b></div>`;
+  } else if (type === "achieve") {
+    const achs = [
+      { id: "ac1", title: "Boylik: $100M yig‘ish", req: 1e8, rew: 2.5e8 },
+      { id: "ac2", title: "Imperiya: 5 ta bino qurish", req: 5, rew: 5e9, isBld: true },
+      { id: "ac3", title: "Magnat: 3-VIP Kartaga o‘tish", req: 3, rew: 5e12, isTier: true }
+    ];
+    box.innerHTML = `<div class="subpage-head"><button class="back-btn" onclick="closeProfilSub()">←</button><h3>🏅 Yutuqlar</h3></div>` +
+      achs.map(a => {
+        const cur = a.isBld ? Object.values(state.bldLevels).reduce((x, y) => x + y, 0) : (a.isTier ? state.tier : state.turnover);
+        const ok = cur >= a.req && !state.claimedAch[a.id];
+        return `<div class="menu-tile">
+          <div><b>${a.title}</b><div style="font-size:11px;color:#4ade80">Mukofot: +${fmtMoney(a.rew)}</div></div>
+          <button class="buy-btn" style="width:auto;padding:8px 12px" ${ok ? '' : 'disabled'} onclick="claimAch('${a.id}', ${a.rew})">
+            ${state.claimedAch[a.id] ? '✅ Olindi' : 'Olish'}
+          </button>
+        </div>`;
+      }).join("");
+  }
+}
+
+function claimAch(id, rew) {
+  state.claimedAch[id] = true; state.balance += rew; state.turnover += rew;
+  playTone(860, 0.2, "triangle"); toast("🏅 Yutuq mukofoti: +" + fmtMoney(rew));
+  updateUI(); openProfilSub("achieve");
+}
+
+function doPrestige() {
+  state.prestige += 1; state.empirePts += 2;
+  state.balance = 1500000; state.bldLevels = { cottage: 1 };
+  toast("🎖 Prestij +" + state.prestige + "! Daromad doimiy oshdi!");
+  updateUI(); closeProfilSub();
+}
+
+// STROY AI & BONUS MODALS
+function openAIModal() {
+  const best = BUILDINGS.filter(b => state.turnover >= ZONES[b.zone].unlock).sort((a, b) => (b.baseRent / getFloorCost(b)) - (a.baseRent / getFloorCost(a)))[0] || BUILDINGS[0];
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:17px;font-weight:800;color:#c4b5fd;margin-bottom:8px">🤖 Stroy AI — Bosh Arxitektor</div>
+    <div style="font-size:12px;line-height:1.6;background:rgba(124,58,237,0.15);border:1px solid rgba(196,181,253,0.4);padding:12px;border-radius:14px;margin-bottom:12px">
+      <b>AI Tahlili:</b> Hozirgi balansingiz va bozor koeffitsiyentiga ko‘ra eng tez o‘zini qoplaydigan obyekt — <b>${best.name}</b> (Ijara: +${fmtMoney(best.baseRent * CARD_MULTS[state.tier - 1])}/soat).
+    </div>
+    <button class="action-main-btn" onclick="toggleAutoAI();closeModal()">⚡ AI Avto-Quruvchini Yoqish / O‘chirish</button>
+  `;
+  document.getElementById("genericModal").classList.add("show");
+}
+
+function toggleAutoAI() {
+  if (Date.now() < state.autoAiUntil) {
+    state.autoAiUntil = 0; toast("🤖 AI Avto-Quruvchi to‘xtatildi");
+  } else {
+    state.autoAiUntil = Date.now() + 5 * 60 * 1000;
+    toast("🤖 AI Avto-Quruvchi 5 daqiqaga yoqildi!");
+  }
 }
 
 function openDailyModal() {
-  const rws = [1e7, 5e7, 2e8, 1e9, 5e9, 2e10, 1e11];
-  document.getElementById("dailyDaysGrid").innerHTML = rws.map((r, i) => {
-    const d = i + 1;
-    return `<div class="d-cell ${d < state.dailyDay ? 'claimed' : d === state.dailyDay ? 'today' : ''}"><b>#${d}</b><div style="color:var(--gold-bright);">${formatMoney(r)}</div></div>`;
-  }).join("");
-  document.getElementById("dailyModal").classList.add("open");
+  const rew = getRates().hourRent * 1.5;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:17px;font-weight:800;color:#fde047;margin-bottom:8px">🎁 7 Kunlik VIP Bonus</div>
+    <div style="font-size:12px;color:#cbd5e1;margin-bottom:12px">Bugungi mukofotingiz: <b>+${fmtMoney(rew)}</b></div>
+    <button class="action-main-btn" onclick="claimDaily(${rew})">🎁 Bonusni Olish</button>
+  `;
+  document.getElementById("genericModal").classList.add("show");
 }
 
-function claimDailyBonus() {
-  if (state.dailyClaimed) return closeModal("dailyModal");
-  const rws = [1e7, 5e7, 2e8, 1e9, 5e9, 2e10, 1e11];
-  const p = rws[(state.dailyDay - 1) % 7];
-  state.balance += p; state.turnover += p; state.dailyClaimed = true; state.dailyDay = state.dailyDay >= 7 ? 1 : state.dailyDay + 1;
-  document.getElementById("dailyDot").style.display = "none";
-  showToast(`🎁 +${formatMoney(p)}`); closeModal("dailyModal"); updateUI(); saveGame();
+function claimDaily(rew) {
+  if (Date.now() - state.lastDaily < 12 * 3600 * 1000) { toast("⏳ Bugungi bonus olingan!"); closeModal(); return; }
+  state.lastDaily = Date.now(); state.balance += rew; state.turnover += rew;
+  playTone(880, 0.2, "triangle"); toast("🎁 +" + fmtMoney(rew) + " qo‘shildi!"); closeModal(); updateUI();
 }
 
-function openWheelModal() { document.getElementById("wheelModal").classList.add("open"); }
-function spinLuckyWheel() {
-  playRewardedAd(() => {
-    const w = getRates().hourly * 0.9;
-    state.balance += w; state.turnover += w;
-    showToast(`🎡 +${formatMoney(w)}`); closeModal("wheelModal");
-  });
-}
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-function switchTab(tab) {
-  document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("page-" + tab).classList.add("active");
-  document.getElementById("nav-" + tab).classList.add("active");
-  if (tab === "shahrim") renderTown();
-  if (tab === "garaj") renderGarage();
-  if (tab === "birja") renderStocks();
-  if (tab === "profil") renderProfile();
+function openWheelModal() {
+  const rew = getRates().hourRent * 2;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="font-size:17px;font-weight:800;color:#fde047;margin-bottom:8px">🎡 Omad Charxpalagi</div>
+    <div style="font-size:12px;color:#cbd5e1;margin-bottom:12px">Aylantiring va <b>+${fmtMoney(rew)}</b> yutib oling!</div>
+    <button class="action-main-btn" onclick="state.balance+=${rew};state.turnover+=${rew};toast('🎉 Yutuq: +${fmtMoney(rew)}!');closeModal();updateUI()">🎡 Aylantirish (Reklama)</button>
+  `;
+  document.getElementById("genericModal").classList.add("show");
 }
 
-function switchCitySub(sub, btn) {
-  ["houses", "pudrat", "infra"].forEach(s => document.getElementById("city-sub-" + s).style.display = s === sub ? "block" : "none");
-  btn.parentElement.querySelectorAll(".pill-tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
+function triggerDroneAd() {
+  const rew = getRates().hourRent * 0.65;
+  state.balance += rew; state.turnover += rew;
+  playTone(900, 0.2, "triangle"); toast("🛸 7D Dron sarmoyasi: +" + fmtMoney(rew)); updateUI();
 }
 
-function switchGarageSub(sub, btn) {
-  ["cards", "vehicles", "luxury"].forEach(s => document.getElementById("garage-sub-" + s).style.display = s === sub ? "block" : "none");
-  btn.parentElement.querySelectorAll(".pill-tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
+function triggerX2Ad() {
+  state.x2Until = Date.now() + 5 * 60 * 1000;
+  toast("⚡ ×2 Daromad 5 daqiqaga faollashdi!"); updateUI();
 }
 
-function setLang(l) {
-  state.lang = l;
-  document.getElementById("langSelect").value = l;
-  const t = T();
-  document.getElementById("lbl-profil").textContent = t.profil;
-  document.getElementById("lbl-garaj").textContent = t.garaj;
-  document.getElementById("lbl-dunyo").textContent = t.dunyo;
-  document.getElementById("lbl-shahrim").textContent = t.shahrim;
-  document.getElementById("lbl-birja").textContent = t.birja;
-  document.getElementById("tapHintText").textContent = t.hint;
-  document.getElementById("droneHudTitle").textContent = t.drone;
-  document.getElementById("secTownTitle").textContent = t.townTitle;
-  document.getElementById("sub-houses-btn").textContent = t.subHouses;
-  document.getElementById("sub-pudrat-btn").textContent = t.subPudrat;
-  document.getElementById("sub-infra-btn").textContent = t.subInfra;
-  document.getElementById("secGarageTitle").textContent = t.garageTitle;
-  document.getElementById("sub-cards-btn").textContent = t.subCards;
-  document.getElementById("sub-veh-btn").textContent = t.subVeh;
-  document.getElementById("sub-lux-btn").textContent = t.subLux;
-  document.getElementById("secStockTitle").textContent = t.stockTitle;
-  document.getElementById("secProfTitle").textContent = t.profTitle;
-  document.getElementById("refTitle").textContent = t.inviteTitle;
-  document.getElementById("refBtn").textContent = t.inviteBtn;
-  document.getElementById("statHeader").textContent = t.statHeader;
-  document.getElementById("statTurnLbl").textContent = t.statTurn;
-  document.getElementById("statCardLbl").textContent = t.statCard;
-  document.getElementById("statTapLbl").textContent = t.statTap;
-  document.getElementById("dailyModalTitle").textContent = t.dailyTitle;
-  document.getElementById("claimDailyBtn").textContent = t.claim;
-  document.getElementById("closeDailyBtn").textContent = t.close;
-  document.getElementById("wheelModalTitle").textContent = t.wheelTitle;
-  document.getElementById("spinWheelBtn").textContent = t.spin;
-  document.getElementById("closeWheelBtn").textContent = t.close;
-  renderTown(); renderGarage(); renderStocks(); renderProfile(); updateUI(); saveGame();
-}
+function triggerBannerAd() { toast("📢 Adsgram / Monetag Block ID ulashga tayyor!"); }
+function closeModal() { document.getElementById("genericModal").classList.remove("show"); }
 
-function updateUI() {
-  const t = T();
-  const card = VIP_CARDS[state.cardIndex] || VIP_CARDS[0];
-  const nextCard = VIP_CARDS[state.cardIndex + 1];
-  const { clickPower, hourly } = getRates();
-
-  document.getElementById("vipCard").style.background = card.bg;
-  document.getElementById("roleBadge").textContent = t.roles[state.cardIndex];
-  document.getElementById("balanceDisplay").innerHTML = formatMoney(state.balance, true);
-  document.getElementById("clickRateText").textContent = `+${formatMoney(clickPower)} / ${t.click}`;
-  document.getElementById("hourRateText").textContent = `+${formatMoney(hourly)} / ${t.hour}`;
-  document.getElementById("cardTierName").textContent = t.cards[state.cardIndex];
-  document.getElementById("cardLandmarkLbl").textContent = card.landmark;
-
-  const rebirthBtn = document.getElementById("rebirthBtn");
-  if (nextCard) {
-    const pct = Math.min(100, (state.turnover / nextCard.req) * 100);
-    document.getElementById("cardProgressFill").style.width = pct + "%";
-    if (state.turnover >= nextCard.req) {
-      rebirthBtn.style.display = "block";
-      rebirthBtn.textContent = t.resetReady.replace("{m}", nextCard.mult);
-    } else {
-      rebirthBtn.style.display = "none";
-    }
-  } else {
-    document.getElementById("cardProgressFill").style.width = "100%";
-    rebirthBtn.style.display = "none";
-  }
-
-  document.getElementById("droneRewardText").textContent = `▶ +${formatMoney(Math.max(1e8, hourly * 0.65))}`;
-  document.getElementById("arenaZoneBadge").textContent = t.zones[state.activeDistrict];
-
-  const boostBtn = document.getElementById("boostBtn");
-  if (Date.now() < state.boostUntil) {
-    const rem = Math.ceil((state.boostUntil - Date.now()) / 1000);
-    boostBtn.classList.add("active");
-    document.getElementById("boostLabel").textContent = `${t.boostActive} (${rem}s)`;
-  } else {
-    boostBtn.classList.remove("active");
-    document.getElementById("boostLabel").textContent = t.boost;
-  }
-
-  const dist = DISTRICTS[state.activeDistrict] || DISTRICTS[0];
-  const b = dist.buildings[state.activeProjIdx % dist.buildings.length];
-  const lvl = state.buildingLevels[b.id] || 0;
-  const fCost = b.baseCost * Math.pow(3.2, lvl) * (1 + state.currentFloors * 0.4);
-
-  document.getElementById("activeProjName").textContent = `${b.name} (L${lvl})`;
-  document.getElementById("activeProjFloor").textContent = `${state.currentFloors} / 4 ${t.floorUnit}`;
-  document.getElementById("activeProjFill").style.width = (state.currentFloors / 4 * 100) + "%";
-  const bBtn = document.getElementById("buildFloorBtn");
-  bBtn.textContent = `${t.buildFloor} — ${formatMoney(fCost)}`;
-  bBtn.disabled = state.balance < fCost;
-}
-
-loadGame();
-setLang(state.lang);
-init7DLoop();
-
+// MAIN LOOP (20 FPS JONLI SENTLAR + BIRJA TEBRANISHI + AI AUTO-BUILDER)
 setInterval(() => {
-  const { hourly } = getRates();
-  const inc = (hourly / 3600) * 0.05;
-  state.balance += inc; state.turnover += inc;
-  updateUI();
+  const { hourRent } = getRates();
+  const inc = (hourRent / 3600) * 0.05;
+  state.balance += inc;
+  state.turnover += inc;
+  checkCardUpgrade();
+  document.getElementById("balanceTxt").textContent = fmtMoney(state.balance, true);
+
+  const aiActive = Date.now() < state.autoAiUntil;
+  document.getElementById("autoAiBtn").textContent = aiActive ? "🤖 AI Quruvchi: ON" : "🤖 AI Quruvchi: OFF";
+  if (aiActive) {
+    const proj = BUILDINGS.find(b => b.id === state.activeProjId) || BUILDINGS[0];
+    if (state.balance >= getFloorCost(proj)) buildActiveFloor();
+  }
 }, 50);
 
 setInterval(() => {
   STOCKS.forEach(s => {
-    const d = (Math.random() - 0.47) * 45000;
-    s.price = Math.max(50000, s.price + d);
-    s.change = (d / s.price) * 100;
+    const chg = (Math.random() - 0.48) * 0.06;
+    s.price = Math.max(25, s.price * (1 + chg));
   });
-  if (document.getElementById("page-birja").classList.contains("active")) renderStocks();
-  saveGame();
+  if (document.getElementById("view-birja").classList.contains("active")) renderStocks();
+  saveState();
 }, 3000);
+
+// INIT
+startSplash();
+updateUI();
+render7DScenes();
