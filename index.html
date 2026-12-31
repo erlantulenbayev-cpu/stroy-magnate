@@ -3,542 +3,669 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Stroy Magnate PRO 7D — Royal VIP Edition</title>
+  <title>STROY MAGNATE PRO 7D — 2027 Royal AAA (31-Module AI Core)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg-main: #060a14;
-      --bg-card: rgba(15, 23, 42, 0.86);
-      --border-glow: rgba(245, 196, 81, 0.35);
-      --accent: #f5c451;
-      --accent-2: #38bdf8;
-      --text-main: #f8fafc;
-      --text-dim: #94a3b8;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg: #070b14;
+      --bg-grad: radial-gradient(circle at 50% 0%, #16233d 0%, #070b14 75%);
+      --card: rgba(15, 23, 42, 0.80);
+      --border: rgba(245, 158, 11, 0.36);
+      --gold: #f59e0b;
+      --gold-light: #fef08a;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
     }
 
-    /* 6 PROGRESSIVE VIP CARD THEMES */
-    body.theme-card-1 { --bg-main: #070b14; --accent: #f5c451; --accent-2: #38bdf8; --border-glow: rgba(245,196,81,0.35); }
-    body.theme-card-2 { --bg-main: #061318; --accent: #2dd4bf; --accent-2: #38bdf8; --border-glow: rgba(45,212,191,0.45); }
-    body.theme-card-3 { --bg-main: #070d24; --accent: #60a5fa; --accent-2: #818cf8; --border-glow: rgba(96,165,250,0.5); }
-    body.theme-card-4 { --bg-main: #120824; --accent: #c084fc; --accent-2: #f472b6; --border-glow: rgba(192,132,252,0.55); }
-    body.theme-card-5 { --bg-main: #180c05; --accent: #fbbf24; --accent-2: #fb7185; --border-glow: rgba(251,191,36,0.65); }
-    body.theme-card-6 { --bg-main: #030305; --accent: #ffd700; --accent-2: #00f5d4; --border-glow: rgba(255,215,0,0.85); }
+    /* MODUL 2: 6 TA VIP KARTA BO'YICHA AVTOMATIK O'ZGARUVCHI DIZAYN MAVZULARI */
+    body.theme-1 { --gold: #f59e0b; --accent: #38bdf8; --bg-grad: radial-gradient(circle at 50% 0%, #172554 0%, #070b14 78%); }
+    body.theme-2 { --gold: #10b981; --accent: #34d399; --border: rgba(16, 185, 129, 0.42); --bg-grad: radial-gradient(circle at 50% 0%, #064e3b 0%, #060d12 78%); }
+    body.theme-3 { --gold: #38bdf8; --accent: #818cf8; --border: rgba(56, 189, 248, 0.45); --bg-grad: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #050814 78%); }
+    body.theme-4 { --gold: #a855f7; --accent: #f472b6; --border: rgba(168, 85, 247, 0.48); --bg-grad: radial-gradient(circle at 50% 0%, #3b0764 0%, #070510 78%); }
+    body.theme-5 { --gold: #fbbf24; --accent: #fb7185; --border: rgba(251, 191, 36, 0.56); --bg-grad: radial-gradient(circle at 50% 0%, #451a03 0%, #09060c 78%); }
+    body.theme-6 { --gold: #fde047; --accent: #22d3ee; --border: rgba(253, 224, 71, 0.75); --bg-grad: radial-gradient(circle at 50% 0%, #272006 0%, #030305 80%); }
 
-    body.day-mode {
-      --bg-main: #e2e8f0;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --text-main: #0f172a;
-      --text-dim: #475569;
+    body.light-mode {
+      --bg: #f1f5f9;
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+      --card: rgba(255, 255, 255, 0.90);
+      --text: #0f172a;
+      --muted: #475569;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; padding-bottom: 92px; transition: background 0.5s ease; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 86px;
+      user-select: none;
+    }
 
-    /* 3.5s SPLASH SCREEN */
-    #splash-screen {
+    /* 3.5 SONIYALIK ROYAL SPLASH SCREEN */
+    #splashScreen {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #05070e 75%);
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #050811 80%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; text-align: center; transition: opacity 0.45s ease;
+      padding: 24px; text-align: center; transition: opacity 0.5s ease, visibility 0.5s ease;
     }
-    #splash-screen.hidden { opacity: 0; pointer-events: none; }
-    .splash-emblem {
-      width: 120px; height: 120px; border-radius: 30px;
-      background: linear-gradient(145deg, rgba(245,196,81,0.22), rgba(15,23,42,0.9));
-      border: 2px solid #f5c451; box-shadow: 0 0 40px rgba(245,196,81,0.45);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
-      animation: pulseLogo 1.8s infinite ease-in-out;
+    #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .royal-emblem {
+      width: 114px; height: 114px; border-radius: 28px;
+      background: linear-gradient(135deg, #fbbf24 0%, #b45309 50%, #fef08a 100%);
+      padding: 3px; box-shadow: 0 0 48px rgba(245, 158, 11, 0.6);
+      margin-bottom: 18px; animation: pulseGold 2s infinite;
     }
-    @keyframes pulseLogo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-    .splash-title { font-size: 26px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, #fff, #f5c451, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .splash-sub { font-size: 12px; color: #94a3b8; margin-top: 6px; letter-spacing: 1px; }
-    .splash-bar-wrap { width: 82%; max-width: 300px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-top: 22px; border: 1px solid rgba(245,196,81,0.3); }
-    .splash-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #f5c451, #38bdf8); transition: width 0.25s linear; }
-    .splash-task { font-size: 11px; color: #f5c451; margin-top: 10px; font-weight: 600; }
+    .royal-emblem-inner {
+      width: 100%; height: 100%; border-radius: 25px; background: #090d16;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    @keyframes pulseGold { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .splash-title {
+      font-size: 26px; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fde047, #f59e0b, #fef08a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .splash-bar { width: 82%; max-width: 310px; height: 10px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 16px 0 8px; border: 1px solid rgba(245,158,11,0.4); }
+    .splash-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8); transition: width 0.15s linear; }
 
-    /* ONBOARDING MODAL */
-    #onboarding-modal {
-      position: fixed; inset: 0; z-index: 9500;
-      background: rgba(4, 7, 15, 0.96); backdrop-filter: blur(16px);
-      display: none; flex-direction: column; justify-content: center; padding: 20px;
-    }
-    .onb-box {
-      background: linear-gradient(160deg, #0f172a, #090d16);
-      border: 1.5px solid var(--accent); border-radius: 24px; padding: 20px;
-      max-width: 420px; width: 100%; margin: 0 auto; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-    }
-    .country-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .country-btn {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-      color: #fff; padding: 9px 6px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
-    }
-    .country-btn.active { border-color: var(--accent); background: rgba(245,196,81,0.2); box-shadow: 0 0 12px rgba(245,196,81,0.3); }
-    .emblem-row { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 14px; }
-    .emb-btn { flex: 1; font-size: 24px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); cursor: pointer; text-align: center; }
-    .emb-btn.active { border-color: var(--accent); background: rgba(245,196,81,0.25); }
-    .firm-input {
-      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--border-glow);
-      background: rgba(0,0,0,0.45); color: #fff; font-size: 14px; font-weight: 700; margin-top: 6px; outline: none;
-    }
-
-    /* TOP HUD */
-    .top-hud {
+    /* TOP HEADER & LIVE BALANCE */
+    .top-bar {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(180deg, rgba(6,10,20,0.96) 0%, rgba(6,10,20,0.85) 100%);
-      backdrop-filter: blur(14px); padding: 10px 12px; border-bottom: 1px solid var(--border-glow);
+      background: rgba(7, 11, 20, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 10px 12px;
     }
-    .hud-row-1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    body.light-mode .top-bar { background: rgba(255, 255, 255, 0.90); }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .firm-badge { display: flex; align-items: center; gap: 8px; }
-    .firm-logo-mini {
-      width: 34px; height: 34px; border-radius: 10px; background: rgba(245,196,81,0.16);
-      border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    .firm-ico {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold), #b45309);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+      box-shadow: 0 0 14px rgba(245,158,11,0.4);
     }
-    .firm-name-txt { font-size: 13px; font-weight: 800; max-width: 135px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-rank-pill { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 0.4px; }
-    .hud-controls { display: flex; align-items: center; gap: 5px; }
-    .icon-pill {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      color: #fff; border-radius: 10px; padding: 5px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    .icon-btns { display: flex; align-items: center; gap: 5px; }
+    .mini-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .ai-pill { background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(168,85,247,0.25)); border-color: #38bdf8; color: #38bdf8; }
-    .lang-sel { background: rgba(15,23,42,0.95); color: #fff; border: 1px solid var(--border-glow); border-radius: 10px; padding: 5px 6px; font-size: 11px; font-weight: 800; }
-
-    .hud-row-2 { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 8px; }
-    .balance-main { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; color: #fff; text-shadow: 0 2px 14px rgba(245,196,81,0.3); }
-    .rates-box { text-align: right; font-size: 11px; font-weight: 700; line-height: 1.35; }
-    .rate-click { color: var(--green); }
-    .rate-hour { color: var(--accent); }
-
-    .card-progress-wrap { margin-top: 7px; }
-    .card-prog-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-dim); margin-bottom: 3px; font-weight: 700; }
-    .card-prog-bar { height: 5px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
-    .card-prog-fill { height: 100%; width: 5%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
-
-    /* TAB CONTAINERS */
-    .tab-page { display: none; padding: 10px 12px; }
-    .tab-page.active { display: block; }
-
-    /* 3D/7D STAGE (DUNYO & SHAHRIM) */
-    .stage-wrap {
-      position: relative; width: 100%; height: 295px; border-radius: 22px; overflow: hidden;
-      border: 1.5px solid var(--border-glow); background: #050914;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+    .lang-sel {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 5px 6px; font-size: 11px; font-weight: 800; outline: none;
     }
-    .stage-wrap canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+    .balance-box {
+      margin-top: 8px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .bal-main {
+      font-size: 23px; font-weight: 900; letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fde047, #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .vip-prog-wrap { margin-top: 7px; }
+    .vip-prog-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .vip-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--accent)); transition: width 0.3s ease; }
+
+    /* VIEWS */
+    .view { display: none; padding: 10px 12px; }
+    .view.active { display: block; }
+
+    /* 3D/7D STAGE CONTAINER + FLOATING HOLOGRAM VFX (MODUL 11, 17, 19, 29) */
+    .stage-container {
+      position: relative; width: 100%; height: 288px; border-radius: 20px;
+      overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55), inset 0 0 25px rgba(56,189,248,0.15);
+      background: #081021; touch-action: none;
+    }
+    .stage-container canvas { width: 100% !important; height: 100% !important; display: block; }
     .stage-hud-top {
-      position: absolute; top: 10px; left: 10px; right: 10px;
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 12;
       display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
     }
-    .stage-badge {
-      background: rgba(6, 10, 20, 0.78); backdrop-filter: blur(8px);
-      border: 1px solid var(--border-glow); border-radius: 12px; padding: 6px 10px; font-size: 11px; font-weight: 800;
+    .hud-pill {
+      background: rgba(7, 11, 20, 0.80); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px;
+      font-size: 11px; font-weight: 800; color: #f8fafc; pointer-events: auto;
     }
-    .stage-hud-bottom {
-      position: absolute; bottom: 10px; left: 10px; right: 10px;
-      background: rgba(6, 10, 20, 0.85); backdrop-filter: blur(10px);
-      border: 1px solid var(--border-glow); border-radius: 14px; padding: 8px 10px; pointer-events: none;
+    .hardcore-pill {
+      display: none; background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 1px solid #fca5a5; color: #fff; font-size: 10px; font-weight: 900;
+      padding: 4px 8px; border-radius: 8px; margin-top: 4px; animation: pulseGold 1.4s infinite;
     }
-    .step-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 5px; }
-    .step-seg { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.14); transition: background 0.25s; }
-    .step-seg.done { background: linear-gradient(90deg, #f5c451, #10b981); box-shadow: 0 0 8px rgba(16,185,129,0.6); }
+    .hardcore-pill.show { display: inline-block; }
 
-    /* FLYING AD PLANE BUTTON (APPEARS ONLY WHEN AD READY) */
-    #reward-plane-btn {
-      position: fixed; top: 118px; left: -160px; z-index: 65;
-      background: linear-gradient(135deg, #ffd700, #f59e0b); color: #090d16;
-      border: 2px solid #fff; border-radius: 99px; padding: 7px 14px;
-      font-size: 12px; font-weight: 900; box-shadow: 0 6px 25px rgba(255,215,0,0.7);
-      display: none; align-items: center; gap: 6px; cursor: pointer;
-      animation: flyAcross 16s linear infinite;
+    /* MODUL 8: VIP DRON AD PILL (FAQAT REKLAMA TAYYOR BO'LGANDA CHIQADI) */
+    #droneAdPill {
+      display: none; position: absolute; top: 58px; right: 10px; z-index: 25;
+      background: linear-gradient(135deg, #fbbf24, #d97706); color: #090d16;
+      font-weight: 900; font-size: 12px; padding: 8px 12px; border-radius: 99px;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.9); border: 2px solid #fef08a;
+      cursor: pointer; animation: floatDrone 1.6s ease-in-out infinite;
     }
-    @keyframes flyAcross {
-      0% { transform: translateX(0px) translateY(0px); }
-      50% { transform: translateX(calc(100vw + 180px)) translateY(-14px); }
-      100% { transform: translateX(0px) translateY(0px); }
-    }
+    #droneAdPill.show { display: flex; align-items: center; gap: 6px; }
+    @keyframes floatDrone { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    /* 100% CLICKABLE BUILD FLOOR BUTTON */
-    .build-action-bar { position: relative; z-index: 55; margin-top: 10px; }
-    .btn-build-main {
-      width: 100%; padding: 15px 16px; border-radius: 18px; border: none;
-      background: linear-gradient(135deg, #f5c451 0%, #eab308 50%, #d97706 100%);
-      color: #090d16; font-size: 15px; font-weight: 900; letter-spacing: 0.4px;
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 8px 25px rgba(245, 196, 81, 0.45); cursor: pointer;
-      touch-action: manipulation; transition: transform 0.1s ease, opacity 0.2s;
+    /* MODUL 31: AI SELF-UPDATE (OBNOVLENIYE) BADGE */
+    #aiUpdatePill {
+      display: none; position: absolute; bottom: 10px; left: 10px; z-index: 25;
+      background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
+      font-weight: 900; font-size: 11px; padding: 7px 11px; border-radius: 99px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.8); border: 1px solid #bae6fd;
+      cursor: pointer; animation: pulseGold 1.5s infinite;
     }
-    .btn-build-main:active { transform: scale(0.97); }
-    .btn-build-main.disabled { opacity: 0.55; }
+    #aiUpdatePill.show { display: flex; align-items: center; gap: 5px; }
 
-    /* QUICK ACTION CARDS */
-    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
-    .q-btn {
-      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
-      padding: 9px 4px; text-align: center; cursor: pointer; color: var(--text-main);
-    }
-    .q-btn:active { transform: scale(0.96); }
-    .q-ico { font-size: 18px; display: block; margin-bottom: 3px; }
-    .q-lbl { font-size: 10px; font-weight: 800; display: block; }
-    .q-sub { font-size: 9px; color: var(--accent); font-weight: 700; }
-
-    /* SECTION CARDS & GRIDS */
-    .sec-card {
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: 18px; padding: 12px; margin-top: 10px;
-    }
-    .sec-title { font-size: 14px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .zone-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 8px; scrollbar-width: none; }
-    .zone-strip::-webkit-scrollbar { display: none; }
-    .zone-chip {
-      white-space: nowrap; padding: 7px 12px; border-radius: 99px; font-size: 11px; font-weight: 800;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: var(--text-main); cursor: pointer;
-    }
-    .zone-chip.active { background: var(--accent); color: #090d16; border-color: var(--accent); }
-    .zone-chip.locked { opacity: 0.6; }
-
-    .bldg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 8px; }
-    .bldg-card {
-      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
-      padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .bldg-card.selected { border-color: var(--accent); box-shadow: 0 0 18px rgba(245,196,81,0.22); }
-    .bldg-preview { height: 74px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; background: rgba(0,0,0,0.28); border-radius: 12px; }
-    .bldg-name { font-size: 12px; font-weight: 800; }
-    .bldg-stat { font-size: 10px; color: var(--green); font-weight: 700; margin: 3px 0 7px; }
-    .bldg-btn {
-      width: 100%; padding: 8px; border-radius: 10px; border: none; font-size: 11px; font-weight: 900;
-      background: linear-gradient(90deg, var(--accent), #eab308); color: #090d16; cursor: pointer;
-    }
-
-    /* BIRJA (BUSINESS WORLD EXCHANGE) */
-    .stock-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 15px; padding: 10px 12px; margin-bottom: 7px; cursor: pointer;
-    }
-    .stock-ico { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
-    .stock-info { flex: 1; }
-    .stock-name { font-size: 13px; font-weight: 800; }
-    .stock-owned { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
-    .stock-spark { width: 64px; height: 28px; }
-    .stock-price-box { text-align: right; min-width: 64px; }
-    .stock-price { font-size: 13px; font-weight: 900; }
-    .stock-pct { font-size: 10px; font-weight: 800; }
-
-    /* PROFIL DEEP MENU */
-    .prof-menu-item {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer;
-    }
-    .prof-left { display: flex; align-items: center; gap: 11px; }
-    .prof-ico-box { width: 38px; height: 38px; border-radius: 12px; background: rgba(245,196,81,0.15); display: flex; align-items: center; justify-content: center; font-size: 19px; }
-
-    /* MODAL / BOTTOM SHEET */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 8000; background: rgba(3, 6, 14, 0.85);
-      backdrop-filter: blur(10px); display: none; align-items: flex-end; justify-content: center;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-sheet {
-      width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto;
-      background: #0d1426; border-top: 2px solid var(--accent);
-      border-radius: 24px 24px 0 0; padding: 18px 16px 28px;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-close { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
-
-    .trade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
-    .trade-btn-buy { background: rgba(16,185,129,0.18); border: 1px solid #10b981; color: #fff; padding: 9px 4px; border-radius: 12px; text-align: center; cursor: pointer; }
-    .trade-btn-sell { background: rgba(239,68,68,0.18); border: 1px solid #ef4444; color: #fff; padding: 9px 4px; border-radius: 12px; text-align: center; cursor: pointer; }
-
-    /* BOTTOM DOCK */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
-      background: rgba(8, 12, 24, 0.96); backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-glow);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 10px;
-    }
-    .nav-item {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: var(--text-dim); font-size: 10px; font-weight: 800; cursor: pointer; padding: 4px 0; border-radius: 12px;
-    }
-    .nav-item.active { color: var(--accent); background: rgba(245,196,81,0.12); }
-    .nav-ico { font-size: 19px; margin-bottom: 2px; }
-
+    /* MODUL 17: FLOATING 3D HOLOGRAM NUMBERS */
+    #vfxOverlay { position: absolute; inset: 0; pointer-events: none; z-index: 18; overflow: hidden; }
     .float-num {
-      position: fixed; pointer-events: none; z-index: 9000; font-size: 16px; font-weight: 900;
-      color: #ffd700; text-shadow: 0 2px 10px rgba(0,0,0,0.9); animation: floatUp 0.9s ease-out forwards;
+      position: absolute; font-weight: 900; font-size: 15px; color: #fde047;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9), 0 0 12px rgba(245,158,11,0.8);
+      animation: riseFade 1.1s ease-out forwards;
     }
-    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-55px) scale(1.15); } }
+    @keyframes riseFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-58px) scale(1.25); }
+    }
+
+    /* 10-STEP CONSTRUCTION BAR & 100% CLICKABLE BUILD BUTTON (MODUL 3) */
+    .build-panel {
+      position: relative; z-index: 55; margin-top: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px; backdrop-filter: blur(12px);
+    }
+    .step-segments { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 8px 0 12px; }
+    .step-seg { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.12); transition: all 0.25s; }
+    .step-seg.done { background: linear-gradient(90deg, #f59e0b, #fde047); box-shadow: 0 0 8px rgba(245,158,11,0.7); }
+
+    .build-main-btn {
+      position: relative; z-index: 60; width: 100%; border: none; border-radius: 15px;
+      padding: 14px 16px; font-size: 15px; font-weight: 900; letter-spacing: 0.5px;
+      color: #090d16; background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.45); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      touch-action: manipulation; transition: transform 0.08s ease;
+    }
+    .build-main-btn:active { transform: scale(0.97); }
+
+    /* QUICK ACTION CHIPS */
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .q-chip {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 800; color: var(--text); cursor: pointer;
+    }
+    .q-chip span { display: block; font-size: 17px; margin-bottom: 2px; }
+
+    /* AI LIVE NEWS & TENDER TICKER (MODUL 23 & 27) */
+    .news-bar {
+      margin-top: 10px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px; padding: 8px 10px; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    /* 3D TILT & HOLOGRAPHIC FOIL CARDS (MODUL 14 & 20) */
+    .zone-scroll { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+    .zone-pill {
+      white-space: nowrap; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-radius: 99px; padding: 7px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .zone-pill.active { background: linear-gradient(135deg, var(--gold), #d97706); color: #090d16; border-color: #fde047; }
+
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .sub-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 9px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .sub-btn.active { background: rgba(245,158,11,0.2); border-color: var(--gold); color: var(--gold-light); }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .b-card {
+      position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 11px; text-align: center; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .b-card::after {
+      content: ""; position: absolute; inset: -50%;
+      background: linear-gradient(115deg, transparent 40%, rgba(253,224,71,0.20) 50%, transparent 60%);
+      transform: translateX(-100%); transition: transform 0.55s ease; pointer-events: none;
+    }
+    .b-card:hover::after, .b-card:active::after { transform: translateX(100%); }
+    .b-card.active-proj { border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(245,158,11,0.35); }
+    .b-art { height: 56px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .b-name { font-size: 13px; font-weight: 900; margin-bottom: 2px; }
+    .b-rent { font-size: 11px; font-weight: 800; color: var(--success); margin-bottom: 8px; }
+    .b-act {
+      width: 100%; border: none; border-radius: 10px; padding: 8px 6px; font-size: 11px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), #d97706); color: #090d16; cursor: pointer;
+    }
+
+    /* BIRJA (BUSINESS WORLD STYLE) */
+    .stock-row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 11px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+    .stock-left { display: flex; align-items: center; gap: 10px; }
+    .stock-ico {
+      width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; border: 1px solid var(--border);
+    }
+    .tf-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .tf-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text);
+      padding: 6px; border-radius: 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .tf-btn.active { background: var(--gold); color: #090d16; }
+    .trade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .t-buy { background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #34d399; border-radius: 10px; padding: 8px 4px; font-size: 11px; font-weight: 900; cursor: pointer; }
+    .t-sell { background: rgba(239,68,68,0.2); border: 1px solid #ef4444; color: #f87171; border-radius: 10px; padding: 8px 4px; font-size: 11px; font-weight: 900; cursor: pointer; }
+
+    /* PROFIL 5 DEEP SECTIONS + SINDIKAT + ADMIN SMS */
+    .prof-menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .prof-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 13px 10px; display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 8px; }
+
+    /* BOTTOM NAVIGATION */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+      background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+    }
+    body.light-mode .bottom-nav { background: rgba(255, 255, 255, 0.95); }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer;
+    }
+    .nav-btn span { font-size: 19px; }
+    .nav-btn.active { color: var(--gold); transform: translateY(-2px); }
+
+    /* MODALS & ONBOARDING */
+    .modal {
+      position: fixed; inset: 0; z-index: 200; background: rgba(3, 6, 14, 0.86); backdrop-filter: blur(10px);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+      background: #0d1526; border: 1px solid var(--gold); border-radius: 22px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8); color: #f8fafc;
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-x { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-weight: 900; cursor: pointer; }
+
+    .country-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 12px; }
+    .country-btn, .emblem-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; padding: 9px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .country-btn.selected, .emblem-btn.selected { border-color: #fde047; background: rgba(245,158,11,0.25); }
+    .emblem-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 8px 0 14px; }
+    .inp-royal {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--gold);
+      background: rgba(255,255,255,0.07); color: #fff; font-size: 14px; font-weight: 700; outline: none;
+    }
+
+    #toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      z-index: 9000; background: linear-gradient(135deg, #fbbf24, #d97706); color: #090d16;
+      padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 900;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body class="theme-card-1">
+<body class="theme-1">
 
-  <!-- 1. 3.5s SPLASH SCREEN WITH OFFICIAL 3D/7D EMBLEM -->
-  <div id="splash-screen">
-    <div class="splash-emblem">
-      <svg width="76" height="76" viewBox="0 0 80 80" fill="none">
-        <polygon points="40,6 70,23 70,57 40,74 10,57 10,23" stroke="#f5c451" stroke-width="3" fill="rgba(245,196,81,0.12)"/>
-        <path d="M26 56V32L40 20L54 32V56H45V42H35V56H26Z" fill="url(#goldGrad)"/>
-        <circle cx="40" cy="13" r="3.5" fill="#38bdf8"/>
-        <defs>
-          <linearGradient id="goldGrad" x1="26" y1="20" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#fff3b0"/><stop offset="0.5" stop-color="#f5c451"/><stop offset="1" stop-color="#b45309"/>
-          </linearGradient>
-        </defs>
-      </svg>
+  <!-- 3.5 SONIYALIK ROYAL SPLASH SCREEN -->
+  <div id="splashScreen">
+    <div class="royal-emblem">
+      <div class="royal-emblem-inner">
+        <div style="font-size:44px;">🏙️</div>
+        <div style="font-size:9px; font-weight:900; color:#fde047; letter-spacing:1px;">2027 ROYAL AAA</div>
+      </div>
     </div>
     <div class="splash-title">STROY MAGNATE</div>
-    <div class="splash-sub">PRO 7D • ROYAL AAA EDITION</div>
-    <div class="splash-bar-wrap"><div class="splash-bar-fill" id="splash-bar"></div></div>
-    <div class="splash-task" id="splash-task">3D/7D WebGL Studio yuklanmoqda...</div>
+    <div style="font-size:12px; color:#94a3b8; margin-top:4px;">31-Module Autonomous 3D/7D AI Engine</div>
+    <div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div>
+    <div id="splashPct" style="font-size:12px; font-weight:900; color:#fde047;">0%</div>
   </div>
 
-  <!-- 2. NEW PLAYER ONBOARDING (COUNTRY + CONSTRUCTION FIRM) -->
-  <div id="onboarding-modal">
-    <div class="onb-box">
-      <div style="text-align:center; margin-bottom:10px;">
-        <div style="font-size:18px; font-weight:900; color:var(--accent);">🏢 Qurilish Firmangizni Yarating</div>
-        <div style="font-size:11px; color:var(--text-dim); margin-top:3px;">Davlatingizni tanlang va global reytingga qo‘shiling</div>
+  <!-- YANGI O'YINCHI UCHUN DAVLAT & QURILISH FIRMASI RO'YXATDAN O'TKAZISH -->
+  <div class="modal" id="onboardingModal" style="align-items:center; z-index:9500;">
+    <div class="modal-box">
+      <div style="text-align:center; margin-bottom:12px;">
+        <div style="font-size:32px;">👑</div>
+        <div style="font-size:18px; font-weight:900; color:#fde047;">QURILISH IMPERIYANGIZNI OCHING</div>
+        <div style="font-size:12px; color:#94a3b8;">Davlatingiz, firma nomi va gerbingizni tanlang</div>
       </div>
-      <div style="font-size:11px; font-weight:800; color:var(--accent);">1. Mamlakatni tanlang:</div>
-      <div class="country-grid" id="onb-countries"></div>
-      <div style="font-size:11px; font-weight:800; color:var(--accent);">2. Firma gerbini tanlang:</div>
-      <div class="emblem-row" id="onb-emblems">
-        <div class="emb-btn active" data-emb="🏛️">🏛️</div>
-        <div class="emb-btn" data-emb="👑">👑</div>
-        <div class="emb-btn" data-emb="🏙️">🏙️</div>
-        <div class="emb-btn" data-emb="🦅">🦅</div>
-        <div class="emb-btn" data-emb="💎">💎</div>
-      </div>
-      <div style="font-size:11px; font-weight:800; color:var(--accent);">3. Qurilish firmangiz nomi:</div>
-      <input type="text" id="onb-firm-input" class="firm-input" placeholder="Masalan: Golden Tower Group" maxlength="24" />
-      <button class="btn-build-main" style="margin-top:16px; justify-content:center;" onclick="completeOnboarding()">
-        🚀 IMPERIYANI BOSHLASH
-      </button>
+      <div style="font-size:11px; font-weight:800; color:#fde047;">1. DAVLATNI TANLANG:</div>
+      <div class="country-grid" id="countryGrid"></div>
+      <div style="font-size:11px; font-weight:800; color:#fde047;">2. FIRMA GERBI / LOGOTIPI:</div>
+      <div class="emblem-grid" id="emblemGrid"></div>
+      <div style="font-size:11px; font-weight:800; color:#fde047; margin-bottom:6px;">3. QURILISH FIRMASI NOMI:</div>
+      <input type="text" id="companyNameInput" class="inp-royal" placeholder="Masalan: Golden Tower Group" maxlength="24" />
+      <button class="build-main-btn" style="margin-top:14px; justify-content:center;" onclick="completeRegistration()">🚀 IMPERIYANI BOSHLASH</button>
     </div>
   </div>
 
-  <!-- FLYING REWARD PLANE (APPEARS ONLY WHEN AD IS READY) -->
-  <button id="reward-plane-btn" onclick="claimFlyingPlaneReward()">
-    ✈️ <span id="plane-reward-txt">+$50.00K</span>
-  </button>
+  <!-- TOAST -->
+  <div id="toast"></div>
 
-  <!-- TOP HUD -->
-  <header class="top-hud">
-    <div class="hud-row-1">
+  <!-- TOP HEADER -->
+  <header class="top-bar">
+    <div class="top-row">
       <div class="firm-badge">
-        <div class="firm-logo-mini" id="hud-firm-logo">🏛️</div>
+        <div class="firm-ico" id="hdrEmblem">🏛️</div>
         <div>
-          <div class="firm-name-txt" id="hud-firm-name">🇺🇿 Golden Tower</div>
-          <div class="card-rank-pill" id="hud-card-label">1. ODDIY USTA • ×1</div>
+          <div id="hdrCompany" style="font-size:13px; font-weight:900;">🇺🇿 Golden Tower Group</div>
+          <div id="hdrCardRank" style="font-size:10px; font-weight:800; color:var(--gold);">1. ODDIY USTA • ×1</div>
         </div>
       </div>
-      <div class="hud-controls">
-        <button class="icon-pill ai-pill" onclick="openAIModal()">🤖 AI</button>
-        <button class="icon-pill" id="btn-theme-toggle" onclick="toggleDayNight()">🌙</button>
-        <button class="icon-pill" id="btn-sound-toggle" onclick="toggleSound()">🔊</button>
-        <select class="lang-sel" id="lang-select" onchange="changeLang(this.value)">
-          <option value="uz">UZ</option><option value="kz">KZ</option><option value="ru">RU</option>
-          <option value="en">EN</option><option value="tr">TR</option><option value="ar">AR</option>
-          <option value="zh">ZH</option><option value="es">ES</option>
+      <div class="icon-btns">
+        <button class="mini-btn" onclick="openAIModal()">🤖 <span id="aiVerTag">AI v1.0</span></button>
+        <button class="mini-btn" id="btnTheme" onclick="toggleTheme()">🌙</button>
+        <button class="mini-btn" id="btnSound" onclick="toggleSound()">🔊</button>
+        <select class="lang-sel" id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="UZ">UZ</option><option value="KZ">KZ</option><option value="RU">RU</option><option value="EN">EN</option>
+          <option value="TR">TR</option><option value="AR">AR</option><option value="ZH">ZH</option><option value="ES">ES</option>
         </select>
       </div>
     </div>
 
-    <div class="hud-row-2">
-      <div class="balance-main" id="hud-balance">$10,000.00</div>
-      <div class="rates-box">
-        <div class="rate-click" id="hud-click-rate">+$250.00 / klik</div>
-        <div class="rate-hour" id="hud-hour-rate">+$1,200.00 / soat</div>
+    <div class="balance-box">
+      <div>
+        <div class="bal-main" id="mainBalance">$1,000.00</div>
+        <div style="font-size:11px; font-weight:800; color:var(--accent);" id="clickIncomeText">+$25.00 / klik</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:13px; font-weight:900; color:var(--success);" id="hourIncomeText">+$1,200.00 / soat</div>
+        <div style="font-size:10px; color:var(--muted);" id="skyPhaseText">☀️ Kunduz • Gen-1 • 60 FPS</div>
       </div>
     </div>
 
-    <div class="card-progress-wrap">
-      <div class="card-prog-labels">
-        <span id="card-prog-title">Keyingi VIP Karta: 2. TAJRIBALI PRORAB</span>
-        <span id="card-prog-pct">2%</span>
+    <div class="vip-prog-wrap">
+      <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800;">
+        <span id="nextCardLabel">Keyingi VIP Karta: 2. TAJRIBALI PRORAB</span>
+        <span id="nextCardPct" style="color:var(--gold);">0%</span>
       </div>
-      <div class="card-prog-bar"><div class="card-prog-fill" id="card-prog-fill"></div></div>
+      <div class="vip-prog-bar"><div class="vip-prog-fill" id="cardProgressFill"></div></div>
     </div>
   </header>
 
-  <!-- TAB 1: DUNYO (ACTIVE FLOOR-BY-FLOOR 0% -> 10% ... -> 100% CONSTRUCTION) -->
-  <main id="tab-dunyo" class="tab-page active">
-    <div class="stage-wrap">
-      <canvas id="canvas-dunyo"></canvas>
+  <!-- VIEW 1: DUNYO (31-MODUL 3D/7D QURILISH + 360° KAMERA + VIP DRON + SELF-UPDATE) -->
+  <main class="view active" id="view-dunyo">
+    <div class="stage-container" id="dunyoStageWrap">
+      <canvas id="canvasDunyo"></canvas>
+      <div id="vfxOverlay"></div>
       <div class="stage-hud-top">
-        <div class="stage-badge">
-          <div id="active-proj-title" style="color:var(--accent);">🏗️ Zamonaviy Kottej</div>
-          <div id="active-proj-lvl" style="font-size:10px; color:var(--text-dim);">Daraja: L0 • 7D WebGL Studio</div>
+        <div class="hud-pill">
+          <div id="activeProjTitle" style="color:var(--gold-light);">🏗️ Zamonaviy Kottej</div>
+          <div id="activeProjSub" style="font-size:10px; color:var(--muted);">Daraja: L0 • Grafika: Gen-1</div>
+          <div id="hardcoreBadge" class="hardcore-pill">⚠️ AI HARDCORE REJIM ×1.5</div>
         </div>
-        <div class="stage-badge" style="text-align:right;">
-          <div id="ai-builder-badge" style="color:#38bdf8;">🤖 AI: TAYYOR</div>
-          <div id="ai-news-mini" style="font-size:9px; color:var(--green);">Bozor barqaror</div>
+        <div class="hud-pill" style="text-align:right;">
+          <div id="aiStatusBadge" style="color:var(--accent);">🤖 31/31 MODUL FAOL</div>
+          <div style="font-size:9px; color:var(--muted); cursor:pointer;" onclick="captureShareCard()">📸 Foto-Sertifikat</div>
         </div>
       </div>
 
-      <div class="stage-hud-bottom">
-        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
-          <span>Qurilish jarayoni (0% → 100%):</span>
-          <span id="step-pct-txt" style="color:var(--accent);">0% (0/10 qadam)</span>
-        </div>
-        <div class="step-track" id="step-track"></div>
-      </div>
+      <!-- MODUL 31: AI SELF-UPDATE (OBNOVLENIYE) TUGMASI -->
+      <div id="aiUpdatePill" onclick="openAIUpdateModal()">🔄 AI OBNOVLENIYE TAYYOR!</div>
+
+      <!-- MODUL 8: FAQAT REKLAMA TAYYOR BO'LGANDA CHIQADIGAN VIP DRON TUGMASI -->
+      <div id="droneAdPill" onclick="triggerAdReward('drone')">🛸 VIP DRON ▶ +$5,000</div>
     </div>
 
-    <!-- 100% CLICKABLE BUILD FLOOR BUTTON -->
-    <div class="build-action-bar">
-      <button class="btn-build-main" id="btn-build-floor" onclick="buildNextStep()">
-        <span>🏗️ <span id="lbl-build-btn">QAVAT QURISH (+10%)</span></span>
-        <span id="btn-build-cost">$150.00</span>
+    <div class="build-panel">
+      <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
+        <span id="txtProgLabel">Qurilish jarayoni (0% → 100%):</span>
+        <span id="txtProgVal" style="color:var(--gold);">0% (0/10 qadam)</span>
+      </div>
+      <div class="step-segments" id="stepSegments"></div>
+
+      <button class="build-main-btn" id="btnMainBuild" onclick="buildActiveFloor()">
+        <span>🏗️ <span id="txtBuildMain">QAVAT QURISH (+10%)</span></span>
+        <span id="buildStepCost" style="background:rgba(0,0,0,0.22); color:#fff; padding:4px 10px; border-radius:9px;">$150.00</span>
       </button>
-    </div>
 
-    <div class="quick-grid">
-      <div class="q-btn" onclick="activateX2Boost()">
-        <span class="q-ico">⚡</span><span class="q-lbl" id="lbl-x2">×2 Daromad</span><span class="q-sub" id="sub-x2">5 daqiqa</span>
-      </div>
-      <div class="q-btn" onclick="openWheelModal()">
-        <span class="q-ico">🎡</span><span class="q-lbl" id="lbl-wheel">Omad Charxi</span><span class="q-sub">VIP Sovg‘a</span>
-      </div>
-      <div class="q-btn" onclick="openDailyModal()">
-        <span class="q-ico">🎁</span><span class="q-lbl" id="lbl-daily">Kunlik Bonus</span><span class="q-sub" id="sub-daily">7 kunlik</span>
-      </div>
-      <div class="q-btn" onclick="toggleAIAutoBuilder()">
-        <span class="q-ico">🤖</span><span class="q-lbl">AI Quruvchi</span><span class="q-sub" id="sub-ai-auto">O‘chiq</span>
+      <div class="quick-grid">
+        <div class="q-chip" onclick="triggerAdReward('x2')"><span>⚡</span><b id="txtX2">×2 Daromad</b><small style="color:var(--gold);">5 MIN</small></div>
+        <div class="q-chip" onclick="openWheelModal()"><span>🎡</span><b id="txtWheel">Omad Charxi</b><small style="color:var(--success);">BEPUL</small></div>
+        <div class="q-chip" onclick="openDailyModal()"><span>🎁</span><b id="txtDaily">Kunlik Bonus</b><small style="color:var(--accent);">7 KUN</small></div>
+        <div class="q-chip" onclick="toggleAIAuto()"><span>🤖</span><b id="txtAiAuto">AI Quruvchi</b><small id="txtAiAutoState" style="color:var(--muted);">O'chiq</small></div>
       </div>
     </div>
 
-    <div class="sec-card">
-      <div class="sec-title">
-        <span>📰 Stroy AI — Jonli Bozor & Tenderlar</span>
-        <span style="font-size:10px; color:var(--green);" id="ai-ver-tag">AI v1.0</span>
-      </div>
-      <div id="ai-live-feed" style="font-size:11px; color:var(--text-dim); line-height:1.45;">
-        Tahlil: Hozirgi loyihani 100% bitirish uchun 10 ta qadamni yakunlang va shaharchangizda yangi 3D/7D obyekt oching!
-      </div>
+    <div class="news-bar">
+      <div style="flex:1;" id="aiNewsText">📰 AI Bozor & Tender: Qurilish materiallari barqaror, investitsiya uchun qulay vaqt!</div>
+      <button class="mini-btn" style="background:var(--gold); color:#090d16; white-space:nowrap;" onclick="openTenderModal()">🎯 Tender</button>
     </div>
   </main>
 
-  <!-- TAB 2: SHAHRIM (GROWING FROM EMPTY SLOTS TO 7D MEGAPOLIS) -->
-  <main id="tab-shahrim" class="tab-page">
-    <div class="stage-wrap" style="height:230px;">
-      <canvas id="canvas-shahrim"></canvas>
+  <!-- VIEW 2: MENING SHAHARCHAM (BO'SH YERDAN O'SUVCHI 3D/7D MEGAPOLIS) -->
+  <section class="view" id="view-shahrim">
+    <div class="stage-container" style="height:245px;">
+      <canvas id="canvasShahrim"></canvas>
       <div class="stage-hud-top">
-        <div class="stage-badge">
-          <div style="color:var(--accent);">🏙️ Mening Shaharcham (7D)</div>
-          <div id="city-built-count" style="font-size:10px; color:var(--text-dim);">Bitgan binolar: 0 • Bo‘sh yerlar: 8</div>
-        </div>
-        <div class="stage-badge" style="color:var(--green);" id="city-rent-total">+$1.20K/soat</div>
+        <div class="hud-pill">🏙️ Bitgan: <b id="cityCount" style="color:var(--gold);">0</b> • Bo'sh: <b id="cityFree" style="color:var(--success);">8</b></div>
+        <div class="hud-pill" id="cityRentPill" style="color:var(--success);">$1,200.00/soat</div>
       </div>
     </div>
 
-    <div class="zone-strip" id="zone-strip"></div>
+    <div class="zone-scroll" id="zoneBar"></div>
 
-    <div style="display:flex; gap:6px; margin-top:8px;">
-      <button class="zone-chip active" id="subtab-bldgs" onclick="switchCitySub('bldgs')">🏢 Binolar (∞ AI)</button>
-      <button class="zone-chip" id="subtab-pudrat" onclick="switchCitySub('pudrat')">👷 Pudrat & Direktorlar</button>
+    <div class="sub-tabs">
+      <button class="sub-btn active" id="subBtnBld" onclick="switchCitySub('buildings')">🏢 Binolar (∞ AI)</button>
+      <button class="sub-btn" id="subBtnCon" onclick="switchCitySub('contractors')">👷 Pudrat & Direktorlar</button>
     </div>
 
-    <div id="city-bldgs-panel" class="bldg-grid"></div>
-    <div id="city-pudrat-panel" style="display:none; margin-top:8px;"></div>
-  </main>
+    <div class="cards-grid" id="cityListGrid"></div>
+  </section>
 
-  <!-- TAB 3: PREDMETLAR (3D CAROUSEL VIP COLLECTIONS) -->
-  <main id="tab-predmetlar" class="tab-page">
-    <div class="sec-card">
-      <div class="sec-title">
-        <span>💎 VIP Kolleksiyalar (3D Karusel)</span>
-        <span style="color:var(--green); font-size:11px;" id="garage-bonus-lbl">Bonus: +0%</span>
-      </div>
-      <div class="bldg-grid" id="garage-list"></div>
-    </div>
-  </main>
-
-  <!-- TAB 4: BIRJA (BUSINESS WORLD EXCHANGE) -->
-  <main id="tab-birja" class="tab-page">
-    <div class="sec-card" style="display:flex; justify-content:space-between; align-items:center;">
+  <!-- VIEW 3: PREDMETLAR (3D KARUSELLI VIP KOLLEKSIYALAR) -->
+  <section class="view" id="view-predmetlar">
+    <div class="stat-card" style="display:flex; justify-content:space-between; align-items:center;">
       <div>
-        <div style="font-size:11px; color:var(--text-dim);">Aksiyalar Portfeli Qiymati</div>
-        <div style="font-size:22px; font-weight:900;" id="portfolio-val">$0.00</div>
+        <div style="font-size:15px; font-weight:900; color:var(--gold);">💎 VIP Kolleksiyalar (3D Karusel)</div>
+        <div style="font-size:11px; color:var(--muted);">Har bir predmet doimiy daromad foizini oshiradi</div>
+      </div>
+      <div id="itemsTotalBonus" style="font-weight:900; color:var(--success); font-size:13px;">Bonus: +0%</div>
+    </div>
+    <div class="cards-grid" id="collectionsGrid"></div>
+  </section>
+
+  <!-- VIEW 4: BIRJA (BUSINESS WORLD STYLE) -->
+  <section class="view" id="view-birja">
+    <div class="stat-card" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:11px; color:var(--muted); font-weight:800;">AKSIYALAR PORTFELI</div>
+        <div id="portfolioTotalVal" style="font-size:21px; font-weight:900;">$0.00</div>
       </div>
       <div style="text-align:right;">
-        <div style="font-size:11px; font-weight:800;" id="portfolio-pnl" style="color:var(--green);">+$0.00 (0.0%)</div>
-        <button class="zone-chip active" style="margin-top:4px; font-size:10px;" onclick="aiAutoTradeSmart()">🤖 AI Treyd</button>
+        <div style="font-size:11px; color:var(--muted);">JAMI FOYDA / ZARAR</div>
+        <div id="portfolioProfitVal" style="font-size:13px; font-weight:900; color:var(--success);">+$0.00 (0.0%)</div>
       </div>
     </div>
-    <div style="font-size:11px; color:var(--text-dim); margin:8px 2px;">Arzon oling, qimmat soting (Aksiya ustiga bosing):</div>
-    <div id="stock-list"></div>
-  </main>
+    <div id="stockListContainer"></div>
+  </section>
 
-  <!-- TAB 5: PROFIL (DEEP 5-SECTION ARCHITECTURE) -->
-  <main id="tab-profil" class="tab-page">
-    <div class="sec-card" style="display:flex; align-items:center; gap:12px;">
-      <div style="width:54px; height:54px; border-radius:16px; background:rgba(245,196,81,0.2); border:1.5px solid var(--accent); display:flex; align-items:center; justify-content:center; font-size:28px;" id="prof-avatar-big">🏛️</div>
-      <div style="flex:1;">
-        <div style="font-size:16px; font-weight:900;" id="prof-firm-title">🇺🇿 Golden Tower Group</div>
-        <div style="font-size:11px; color:var(--accent); font-weight:700;" id="prof-rank-sub">1. ODDIY USTA • Prestij 0</div>
+  <!-- VIEW 5: PROFIL (5 CHUQUR BO'LIM + SINDIKAT + ADMIN SMS JURNAL) -->
+  <section class="view" id="view-profil">
+    <div id="profileHomeView">
+      <div class="stat-card" style="display:flex; align-items:center; gap:12px;">
+        <div class="firm-ico" id="profEmblem" style="width:48px; height:48px; font-size:24px;">🏛️</div>
+        <div>
+          <div id="profCompany" style="font-size:16px; font-weight:900;">🇺🇿 Golden Tower Group</div>
+          <div id="profSub" style="font-size:11px; color:var(--gold); font-weight:800;">1. ODDIY USTA • Prestij 0</div>
+        </div>
       </div>
-    </div>
 
-    <div style="margin-top:10px;">
-      <div class="prof-menu-item" onclick="openProfileSub('shop')">
-        <div class="prof-left"><div class="prof-ico-box">🏪</div><div><div style="font-size:13px; font-weight:800;">Magazin</div><div style="font-size:10px; color:var(--text-dim);">Reklamasiz VIP • Mega To‘plamlar</div></div></div>
-        <span>›</span>
+      <div class="prof-menu-grid">
+        <div class="prof-tile" onclick="openProfileSub('shop')">🛍️ Magazin (VIP)</div>
+        <div class="prof-tile" onclick="openProfileSub('prestige')">🎖 Prestij & Ko'nikma</div>
+        <div class="prof-tile" onclick="openProfileSub('forbes')">🏆 Forbes 100</div>
+        <div class="prof-tile" onclick="openProfileSub('rating')">📊 Reyting (AI Liga)</div>
+        <div class="prof-tile" onclick="openProfileSub('syndicate')">🌐 AI Sindikat & Mo'jiza</div>
+        <div class="prof-tile" onclick="openProfileSub('achievements')">🏅 Yutuqlar (46 ta)</div>
       </div>
-      <div class="prof-menu-item" onclick="openProfileSub('prestige')">
-        <div class="prof-left"><div class="prof-ico-box">🎖️</div><div><div style="font-size:13px; font-weight:800;">Prestij & Ko‘nikmalar Daraxti</div><div style="font-size:10px; color:var(--text-dim);" id="prof-empire-pts">Imperiya ochkolari: 0</div></div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="openProfileSub('forbes')">
-        <div class="prof-left"><div class="prof-ico-box">🏆</div><div><div style="font-size:13px; font-weight:800;">Forbes 100</div><div style="font-size:10px; color:var(--text-dim);">Jahon milliarderlari reytingi</div></div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="openProfileSub('rating')">
-        <div class="prof-left"><div class="prof-ico-box">📊</div><div><div style="font-size:13px; font-weight:800;">Reyting (Liga • Davlat • Dunyo)</div><div style="font-size:10px; color:var(--text-dim);">Bronza → Imperator ligasi</div></div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="openProfileSub('achievements')">
-        <div class="prof-left"><div class="prof-ico-box">🏅</div><div><div style="font-size:13px; font-weight:800;">Yutuqlar (46 ta)</div><div style="font-size:10px; color:var(--text-dim);" id="prof-ach-count">0 / 46 bajarildi</div></div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="shareInvite()">
-        <div class="prof-left"><div class="prof-ico-box">🤝</div><div><div style="font-size:13px; font-weight:800;">Do‘stlarni Taklif Qilish</div><div style="font-size:10px; color:var(--green);">Har bir do‘st uchun +$50,000 bonus</div></div></div>
-        <span>📤</span>
+
+      <div class="stat-card">
+        <div style="font-weight:900; margin-bottom:8px; color:var(--gold);">📈 Imperiya Statistikasi</div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span>Jami ishlangan kapital:</span><b id="stTotalCap">$1,000.00</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span>Bitgan binolar soni:</span><b id="stBldCnt">0</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px;"><span>VIP Kolleksiya predmetlari:</span><b id="stItemCnt">0 / 24</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px;"><span>Stroy AI Core versiyasi:</span><b id="stAiLvl" style="color:var(--accent);">v1.0 (31 Modul)</b></div>
       </div>
     </div>
 
-    <div class="sec-card">
-      <div class="sec-title"><span>📈 Umumiy Statistika</span></div>
-      <div id="prof-stats-list" style="font-size:11px; color:var(--text-dim); line-height:1.7;"></div>
+    <div id="profileSubView" style="display:none;">
+      <button class="mini-btn" style="margin-bottom:10px;" onclick="openProfileSub('home')">← Orqaga (Profil)</button>
+      <div id="profileSubContent"></div>
     </div>
-  </main>
+  </section>
 
-  <!-- UNIVERSAL MODAL SHEET -->
-  <div class="modal-overlay" id="universal-modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div style="font-size:16px; font-weight:900; color:var(--accent);" id="modal-title">Sarlavha</div>
-        <button class="modal-close" onclick="closeModal()">✕</button>
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" id="nav-profil" onclick="switchTab('profil')"><span>👤</span><b id="txtNavProfil">Profil</b></button>
+    <button class="nav-btn" id="nav-predmetlar" onclick="switchTab('predmetlar')"><span>💎</span><b id="txtNavPredmetlar">Predmetlar</b></button>
+    <button class="nav-btn active" id="nav-dunyo" onclick="switchTab('dunyo')"><span>🌍</span><b id="txtNavDunyo">Dunyo</b></button>
+    <button class="nav-btn" id="nav-shahrim" onclick="switchTab('shahrim')"><span>🏙️</span><b id="txtNavShahrim">Shahrim</b></button>
+    <button class="nav-btn" id="nav-birja" onclick="switchTab('birja')"><span>📈</span><b id="txtNavBirja">Birja</b></button>
+  </nav>
+
+  <!-- MODAL: BIRJA TRADE -->
+  <div class="modal" id="modalStock">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <b id="stModalTitle">🔲 Nvizia Chips</b>
+        <button class="close-x" onclick="closeModal('modalStock')">✕</button>
       </div>
-      <div id="modal-body"></div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <div id="stModalPrice" style="font-size:24px; font-weight:900;">$25.00</div>
+        <div id="stModalChg" style="font-size:12px; font-weight:800; color:var(--success);">+0.0%</div>
+      </div>
+      <div class="tf-row">
+        <button class="tf-btn active" id="tf_Live" onclick="setStockTf('Live')">Live</button>
+        <button class="tf-btn" id="tf_1H" onclick="setStockTf('1H')">1H</button>
+        <button class="tf-btn" id="tf_1M" onclick="setStockTf('1M')">1M</button>
+        <button class="tf-btn" id="tf_6M" onclick="setStockTf('6M')">6M</button>
+      </div>
+      <canvas id="stockChartCanvas" width="380" height="145" style="width:100%; background:rgba(0,0,0,0.3); border-radius:12px; border:1px solid var(--border);"></canvas>
+      <div id="stPositionBox" style="font-size:11px; margin:10px 0; padding:8px; background:rgba(255,255,255,0.05); border-radius:10px;"></div>
+      <div style="font-size:11px; font-weight:900; color:var(--success);">SOTIB OLISH (Balansdan):</div>
+      <div class="trade-grid">
+        <button class="t-buy" onclick="tradeStock('buy', 25)">25%<br><small id="buyUsd25">$0</small></button>
+        <button class="t-buy" onclick="tradeStock('buy', 50)">50%<br><small id="buyUsd50">$0</small></button>
+        <button class="t-buy" onclick="tradeStock('buy', 100)">100%<br><small id="buyUsd100">$0</small></button>
+      </div>
+      <div style="font-size:11px; font-weight:900; color:var(--danger); margin-top:8px;">SOTISH (Portfeldan):</div>
+      <div class="trade-grid">
+        <button class="t-sell" onclick="tradeStock('sell', 25)">25%<br><small id="sellUsd25">$0</small></button>
+        <button class="t-sell" onclick="tradeStock('sell', 50)">50%<br><small id="sellUsd50">$0</small></button>
+        <button class="t-sell" onclick="tradeStock('sell', 100)">100%<br><small id="sellUsd100">$0</small></button>
+      </div>
     </div>
   </div>
 
-  <!-- BOTTOM 5-TAB LIQUID GLASS DOCK -->
-  <nav class="bottom-nav">
-    <div class="nav-item" id="nav-profil" onclick="switchTab('profil')"><span class="nav-ico">👤</span><span id="nav-txt-profil">Profil</span></div>
-    <div class="nav-item" id="nav-predmetlar" onclick="switchTab('predmetlar')"><span class="nav-ico">💎</span><span id="nav-txt-predmetlar">Predmetlar</span></div>
-    <div class="nav-item active" id="nav-dunyo" onclick="switchTab('dunyo')"><span class="nav-ico">🌍</span><span id="nav-txt-dunyo">Dunyo</span></div>
-    <div class="nav-item" id="nav-shahrim" onclick="switchTab('shahrim')"><span class="nav-ico">🏙️</span><span id="nav-txt-shahrim">Shahrim</span></div>
-    <div class="nav-item" id="nav-birja" onclick="switchTab('birja')"><span class="nav-ico">📈</span><span id="nav-txt-birja">Birja</span></div>
-  </nav>
+  <!-- MODAL: 3D CAROUSEL COLLECTION -->
+  <div class="modal" id="modalCollection">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-hdr">
+        <b id="colModalTitle">🏎️ Kolleksiya</b>
+        <button class="close-x" onclick="closeModal('modalCollection')">✕</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0;">
+        <button class="mini-btn" style="font-size:20px; padding:12px;" onclick="stepCarousel(-1)">‹</button>
+        <div id="carItem3D" style="flex:1; display:flex; justify-content:center;"></div>
+        <button class="mini-btn" style="font-size:20px; padding:12px;" onclick="stepCarousel(1)">›</button>
+      </div>
+      <div id="carItemName" style="font-size:17px; font-weight:900; color:var(--gold);"></div>
+      <div id="carItemIdx" style="font-size:12px; color:var(--muted); margin:4px 0 12px;"></div>
+      <button class="build-main-btn" id="carBuyBtn" style="justify-content:center;" onclick="buyCarouselItem()">SOTIB OLISH</button>
+      <button class="mini-btn" id="carFavBtn" style="width:100%; margin-top:8px; padding:9px;" onclick="toggleFavCarouselItem()">☆ Tanlangan</button>
+    </div>
+  </div>
 
-  <script src="engine7d.js?v=2027_3d"></script>
+  <!-- MODAL: STROY AI PRO (31-MODUL DIAGNOSTIKA + CHAT + ADMIN SMS JURNAL) -->
+  <div class="modal" id="modalAI">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <b>🤖 Stroy AI PRO (<span id="aiModalVer">AI v1.0</span>)</b>
+        <button class="close-x" onclick="closeModal('modalAI')">✕</button>
+      </div>
+      <div style="font-size:11px; color:var(--success); font-weight:800; margin-bottom:8px;">
+        ✅ 31/31 AI Modul Ishlamoqda • Uslub: <span id="aiPersonaTag">Balanslangan</span>
+      </div>
+      <div id="aiChatBox" style="height:140px; overflow-y:auto; background:rgba(0,0,0,0.35); border:1px solid var(--border); border-radius:12px; padding:8px; font-size:12px; margin-bottom:8px;">
+        <div style="background:rgba(245,158,11,0.14); padding:8px; border-radius:9px; border-left:3px solid var(--gold);">
+          🤖 Stroy AI: Salom! 31 ta modulning barchasi real rejimda faol. Buyruq bering (masalan: "Arzon aksiya ol", "Tungi rejim", "Karta", "SMS hisobot")!
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <input type="text" id="aiChatInput" class="inp-royal" style="padding:8px 10px; font-size:12px;" placeholder="AI ga buyruq yoki savol yozing..." />
+        <button class="mini-btn" style="background:var(--gold); color:#090d16;" onclick="sendAIChat()">Yuborish</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+        <button class="mini-btn" onclick="toggleAIAuto()">⚡ Avto-Quruvchi</button>
+        <button class="mini-btn" onclick="toggleAITrader()">📈 AI Trader: <b id="aiTraderTag">OFF</b></button>
+        <button class="mini-btn" onclick="sendAdminSMSReport()">📲 Admin SMS Hisobot</button>
+        <button class="mini-btn" onclick="openAIUpdateModal()">🔄 AI Obnovleniye</button>
+      </div>
+      <button class="build-main-btn" id="aiUpgradeBtn" style="justify-content:center; font-size:13px;" onclick="upgradeAI()">🧬 AI Kuchaytirish</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MODUL 31 AI SELF-UPDATE (OBNOVLENIYE) -->
+  <div class="modal" id="modalAIUpdate" style="align-items:center;">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-hdr"><b>🔄 AI Avtonom Obnovleniye</b><button class="close-x" onclick="closeModal('modalAIUpdate')">✕</button></div>
+      <div style="font-size:46px; margin:6px 0;">🧬</div>
+      <div id="aiUpdateTitle" style="font-size:16px; font-weight:900; color:var(--gold);">Yangi Patch v2027.2 Tayyor!</div>
+      <div id="aiUpdateDesc" style="font-size:12px; color:var(--muted); margin:8px 0 12px;">AI yangi 3D/7D osmono'par minoralar, kuchaytirilgan PBR grafika va yangi tenderlarni generatsiya qildi.</div>
+      <div id="aiUpdateBarWrap" style="display:none; margin-bottom:12px;">
+        <div class="splash-bar" style="width:100%; margin:6px 0;"><div class="splash-fill" id="aiUpdateFill"></div></div>
+        <div id="aiUpdatePct" style="font-size:12px; font-weight:900; color:var(--accent);">0%</div>
+      </div>
+      <button class="build-main-btn" id="btnRunAIUpdate" style="justify-content:center;" onclick="installAIUpdate()">⚡ OBNOVLENIYENI O'RNATISH (+Bonus)</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MODUL 23 TENDER & DAILY & WHEEL -->
+  <div class="modal" id="modalTender" style="align-items:center;">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-hdr"><b>🎯 Xalqaro AI Tender</b><button class="close-x" onclick="closeModal('modalTender')">✕</button></div>
+      <div id="tenderInfoBox" style="font-size:13px; margin:10px 0;"></div>
+      <button class="build-main-btn" style="justify-content:center;" onclick="claimTenderReward()">🏆 MUKOFOTNI OLISH</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modalDaily">
+    <div class="modal-box">
+      <div class="modal-hdr"><b>🎁 7 Kunlik Kunlik Bonus</b><button class="close-x" onclick="closeModal('modalDaily')">✕</button></div>
+      <div id="dailyGrid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px;"></div>
+      <button class="build-main-btn" style="justify-content:center;" onclick="claimDaily()">🎁 BUGUNGI BONUSNI OLISH</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modalWheel">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-hdr"><b>🎡 VIP Omad Charxpalagi</b><button class="close-x" onclick="closeModal('modalWheel')">✕</button></div>
+      <div style="font-size:64px; margin:10px 0;">🎡</div>
+      <div id="wheelResultText" style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:12px;">Charxpalakni aylantiring va katta yutuq yuting!</div>
+      <button class="build-main-btn" style="justify-content:center;" onclick="spinWheel()">🔥 AYLANTIRISH</button>
+    </div>
+  </div>
+
+  <script src="engine7d.js?v=2027_aaa31"></script>
 </body>
 </html>
