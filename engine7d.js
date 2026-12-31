@@ -318,129 +318,362 @@ function checkCardUpgrade() {
   }
 }
 
-// ASL ARXITEKTURA SVG KARTOCHKALARI
+// ULTRA-DETAILED 7D FOTOREALISTIK SVG KARTOCHKALAR (BINOLAR UCHUN)
 function getArchSVG(arch) {
+  const skyBg = `<defs>
+    <linearGradient id="sG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#09152b"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+    <linearGradient id="glG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+    <linearGradient id="auG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+  </defs>
+  <rect width="160" height="92" fill="url(#sG)"/>
+  <circle cx="24" cy="16" r="1.2" fill="#fff" opacity="0.7"/><circle cx="136" cy="14" r="1.4" fill="#fde047" opacity="0.8"/>
+  <rect x="0" y="74" width="160" height="18" fill="#0b1120"/>`;
+
   if (arch === "cottage") {
-    return `<svg viewBox="0 0 140 85" width="125" height="78">
-      <polygon points="70,12 22,42 118,42" fill="#b45309" stroke="#fde047" stroke-width="1.5"/>
-      <rect x="30" y="42" width="80" height="36" fill="#1e293b" stroke="#64748b"/>
-      <rect x="42" y="50" width="16" height="14" fill="#fde047"/><rect x="82" y="50" width="16" height="14" fill="#fde047"/>
-      <rect x="63" y="54" width="14" height="24" fill="#92400e"/>
+    return `<svg viewBox="0 0 160 92" width="145" height="86">${skyBg}
+      <polygon points="34,46 80,22 108,38 62,62" fill="#b45309" stroke="#fde047" stroke-width="1"/>
+      <polygon points="80,22 126,46 108,38" fill="#78350f"/>
+      <polygon points="38,45 64,59 64,78 38,65" fill="#1e293b" stroke="#64748b" stroke-width="0.8"/>
+      <polygon points="64,59 120,45 120,66 64,78" fill="#0f172a" stroke="#475569" stroke-width="0.8"/>
+      <polygon points="44,53 56,59 56,68 44,62" fill="#fde047"/>
+      <polygon points="72,58 88,54 88,65 72,69" fill="#38bdf8"/>
+      <polygon points="96,52 112,48 112,59 96,63" fill="#fde047"/>
+      <circle cx="22" cy="66" r="9" fill="#15803d"/><circle cx="138" cy="64" r="10" fill="#166534"/>
     </svg>`;
   }
   if (arch === "villa") {
-    return `<svg viewBox="0 0 140 85" width="125" height="78">
-      <rect x="18" y="26" width="66" height="44" rx="4" fill="#334155" stroke="#94a3b8"/>
-      <rect x="25" y="34" width="22" height="14" fill="#38bdf8"/><rect x="54" y="34" width="22" height="14" fill="#fde047"/>
-      <ellipse cx="106" cy="60" rx="26" ry="12" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
+    return `<svg viewBox="0 0 160 92" width="145" height="86">${skyBg}
+      <polygon points="22,38 78,26 106,36 50,48" fill="#e2e8f0"/>
+      <polygon points="24,38 50,48 50,72 24,62" fill="#334155"/>
+      <polygon points="50,48 104,36 104,60 50,72" fill="#1e293b"/>
+      <polygon points="58,49 96,41 96,53 58,61" fill="#fde047" opacity="0.9"/>
+      <polygon points="74,72 138,58 152,68 88,84" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+      <line x1="88" y1="73" x2="132" y2="63" stroke="#bae6fd" stroke-width="1" opacity="0.7"/>
+    </svg>`;
+  }
+  if (arch === "hotel" || arch === "school") {
+    return `<svg viewBox="0 0 160 92" width="145" height="86">${skyBg}
+      <polygon points="42,24 80,14 80,78 42,68" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+      <polygon points="80,14 118,24 118,68 80,78" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+      <polygon points="48,30 74,24 74,32 48,38" fill="#fde047"/><polygon points="48,44 74,38 74,46 48,52" fill="#38bdf8"/>
+      <polygon points="86,24 112,30 112,38 86,32" fill="#fde047"/><polygon points="86,38 112,44 112,52 86,46" fill="#fde047"/>
+      <ellipse cx="80" cy="78" rx="22" ry="5" fill="#0ea5e9" opacity="0.7"/>
     </svg>`;
   }
   if (arch === "dome" || arch === "torus") {
-    return `<svg viewBox="0 0 140 85" width="125" height="78">
-      <path d="M25,65 Q70,8 115,65 Z" fill="url(#goldGrad)" opacity="0.85" stroke="#38bdf8" stroke-width="2"/>
-      <rect x="20" y="62" width="100" height="16" rx="4" fill="#0f172a" stroke="#f5c451"/>
+    return `<svg viewBox="0 0 160 92" width="145" height="86">${skyBg}
+      <path d="M32,64 Q80,6 128,64 Z" fill="url(#glG)" stroke="#fde047" stroke-width="1.6"/>
+      <path d="M52,64 Q80,16 108,64" fill="none" stroke="#bae6fd" stroke-width="1"/>
+      <polygon points="24,62 80,72 136,62 136,76 80,86 24,76" fill="#0f172a" stroke="url(#auG)" stroke-width="1.2"/>
     </svg>`;
   }
   if (arch === "sail") {
-    return `<svg viewBox="0 0 140 85" width="125" height="78">
-      <line x1="55" y1="8" x2="55" y2="80" stroke="#e2e8f0" stroke-width="3"/>
-      <path d="M55,12 Q108,42 55,76 Z" fill="#0284c7" stroke="#fde047" stroke-width="1.5"/>
+    return `<svg viewBox="0 0 160 92" width="145" height="86">${skyBg}
+      <ellipse cx="80" cy="80" rx="58" ry="8" fill="#0369a1" opacity="0.5"/>
+      <line x1="62" y1="8" x2="62" y2="80" stroke="#f8fafc" stroke-width="3"/>
+      <path d="M62,12 Q122,42 62,76 Z" fill="url(#glG)" stroke="#fde047" stroke-width="1.4"/>
+      <line x1="62" y1="30" x2="94" y2="30" stroke="#bae6fd" stroke-width="1"/>
+      <line x1="62" y1="48" x2="98" y2="48" stroke="#bae6fd" stroke-width="1"/>
     </svg>`;
   }
-  if (arch === "burj" || arch === "spire" || arch === "twist") {
-    return `<svg viewBox="0 0 140 85" width="125" height="78">
-      <line x1="70" y1="3" x2="70" y2="18" stroke="#fde047" stroke-width="2"/>
-      <circle cx="70" cy="3" r="2.5" fill="#ef4444"/>
-      <polygon points="70,15 80,45 88,80 52,80 60,45" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2"/>
-      <line x1="70" y1="15" x2="70" y2="80" stroke="#fde047" stroke-width="1"/>
-    </svg>`;
-  }
-  return `<svg viewBox="0 0 140 85" width="125" height="78">
-    <rect x="32" y="22" width="76" height="56" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
-    <rect x="44" y="32" width="14" height="12" fill="#fde047"/><rect x="64" y="32" width="14" height="12" fill="#fde047"/><rect x="84" y="32" width="14" height="12" fill="#fde047"/>
-    <rect x="44" y="52" width="14" height="12" fill="#38bdf8"/><rect x="64" y="52" width="14" height="12" fill="#fde047"/><rect x="84" y="52" width="14" height="12" fill="#38bdf8"/>
+  return `<svg viewBox="0 0 160 92" width="145" height="86">${skyBg}
+    <line x1="80" y1="2" x2="80" y2="18" stroke="#fde047" stroke-width="2"/>
+    <circle cx="80" cy="2" r="2.5" fill="#ef4444"/>
+    <polygon points="80,14 91,42 102,78 80,84 58,78 69,42" fill="url(#glG)" stroke="#bae6fd" stroke-width="1.2"/>
+    <polygon points="80,14 80,84 58,78 69,42" fill="rgba(255,255,255,0.18)"/>
+    <line x1="80" y1="14" x2="80" y2="84" stroke="#fde047" stroke-width="1.2"/>
+    <polygon points="48,56 62,52 62,78 48,75" fill="#1e293b" stroke="#38bdf8" stroke-width="0.8"/>
+    <polygon points="112,56 98,52 98,78 112,75" fill="#0f172a" stroke="#fde047" stroke-width="0.8"/>
   </svg>`;
 }
 
-// 7D JONLI SAHNA RENDER (DUNYO: FAOL QAVAT KO'TARILISHI + 6 BOSQICHLI ATROF-MUHIT + 7D DRON)
+// =========================================================================
+// ULTRA-REALISTIC 7D ISOMETRIC MEGAPOLIS RENDERER (DUNYO & MENING SHAHARCHAM)
+// =========================================================================
 let animTick = 0;
 function render7DScenes() {
-  animTick += 0.04;
+  animTick += 0.035;
   drawDunyoCanvas();
   drawShahrimCanvas();
   requestAnimationFrame(render7DScenes);
 }
 
-function drawEnvBackground(ctx, w, h) {
-  const sky = ctx.createLinearGradient(0, 0, 0, h);
-  if (state.isDay) {
-    sky.addColorStop(0, "#0284c7"); sky.addColorStop(0.6, "#7dd3fc"); sky.addColorStop(1, "#1e293b");
-  } else {
-    const envColors = ["#060b19", "#130d08", "#041226", "#041c18", "#160826", "#1a1305"];
-    sky.addColorStop(0, envColors[state.tier - 1] || "#060b19");
-    sky.addColorStop(0.65, "#0f172a");
-    sky.addColorStop(1, "#020617");
-  }
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+// 3D Izometrik Bino Chizish Yordamchisi (3 tomonlama hajmli soya, oyna, favvora va arxitektura)
+function drawIsoBuilding7D(ctx, cx, baseY, bw, bd, bh, arch, isUnderConst, pct) {
+  ctx.save();
+  const h = isUnderConst ? Math.max(24, bh * pct) : bh;
+  const topY = baseY - h;
 
-  // Ufqdagi megapolis silueti (Karta darajasi oshgan sari ko'payadi)
-  const skylineCount = 6 + state.tier * 3;
-  for (let i = 0; i < skylineCount; i++) {
-    const bx = (i * (w / skylineCount));
-    const bh = 35 + ((i * 29 + state.tier * 17) % (55 + state.tier * 14));
-    ctx.fillStyle = state.isDay ? "rgba(15,23,42,0.28)" : "rgba(30,41,59,0.55)";
-    ctx.fillRect(bx, h * 0.56 - bh, (w / skylineCount) - 3, bh);
-    if (!state.isDay && i % 2 === 0) {
-      ctx.fillStyle = state.tier === 6 ? "#fde047" : "#38bdf8";
-      ctx.fillRect(bx + 5, h * 0.56 - bh + 8, 3, 3);
+  // Yerdagi yumshoq 3D soya
+  ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
+  ctx.beginPath();
+  ctx.ellipse(cx + 8, baseY + 4, bw * 0.95, bd * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Chap (Yorug' shisha/devor) fasad
+  const leftGrad = ctx.createLinearGradient(cx - bw, topY, cx, baseY);
+  if (arch === "cottage" || arch === "villa") {
+    leftGrad.addColorStop(0, "#334155"); leftGrad.addColorStop(1, "#1e293b");
+  } else {
+    leftGrad.addColorStop(0, "#0284c7"); leftGrad.addColorStop(0.5, "#1d4ed8"); leftGrad.addColorStop(1, "#0f172a");
+  }
+  ctx.fillStyle = leftGrad;
+  ctx.beginPath();
+  ctx.moveTo(cx - bw, topY);
+  ctx.lineTo(cx, topY + bd);
+  ctx.lineTo(cx, baseY + bd);
+  ctx.lineTo(cx - bw, baseY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = isUnderConst ? "#f59e0b" : "rgba(186, 230, 253, 0.45)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // O'ng (Soyali) fasad
+  const rightGrad = ctx.createLinearGradient(cx, topY, cx + bw, baseY);
+  rightGrad.addColorStop(0, "#0f172a"); rightGrad.addColorStop(1, "#020617");
+  ctx.fillStyle = rightGrad;
+  ctx.beginPath();
+  ctx.moveTo(cx, topY + bd);
+  ctx.lineTo(cx + bw, topY);
+  ctx.lineTo(cx + bw, baseY);
+  ctx.lineTo(cx, baseY + bd);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Yorug' deraza qatorlari
+  for (let wy = topY + 10; wy < baseY - 6; wy += 12) {
+    ctx.fillStyle = (Math.floor(wy + animTick * 2) % 3 === 0) ? "#fde047" : "#38bdf8";
+    ctx.beginPath();
+    ctx.moveTo(cx - bw + 6, wy);
+    ctx.lineTo(cx - 5, wy + bd - 3);
+    ctx.lineTo(cx - 5, wy + bd + 2);
+    ctx.lineTo(cx - bw + 6, wy + 5);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath();
+    ctx.moveTo(cx + 5, wy + bd - 3);
+    ctx.lineTo(cx + bw - 6, wy);
+    ctx.lineTo(cx + bw - 6, wy + 5);
+    ctx.lineTo(cx + 5, wy + bd + 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Arxitekturaga qarab maxsus 3D Tom / Gumbaz / Shpil
+  if (arch === "cottage") {
+    ctx.fillStyle = "#b45309";
+    ctx.beginPath();
+    ctx.moveTo(cx, topY - 18);
+    ctx.lineTo(cx - bw - 4, topY + 2);
+    ctx.lineTo(cx, topY + bd + 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#78350f";
+    ctx.beginPath();
+    ctx.moveTo(cx, topY - 18);
+    ctx.lineTo(cx + bw + 4, topY + 2);
+    ctx.lineTo(cx, topY + bd + 3);
+    ctx.closePath();
+    ctx.fill();
+  } else if (arch === "villa") {
+    ctx.fillStyle = "#475569";
+    ctx.beginPath();
+    ctx.moveTo(cx, topY - bd); ctx.lineTo(cx + bw, topY); ctx.lineTo(cx, topY + bd); ctx.lineTo(cx - bw, topY);
+    ctx.closePath(); ctx.fill();
+
+    // 3D Moviy basseyn
+    ctx.fillStyle = "#0ea5e9"; ctx.strokeStyle = "#bae6fd"; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + bw + 4, baseY - 2);
+    ctx.lineTo(cx + bw + 34, baseY - 14);
+    ctx.lineTo(cx + bw + 48, baseY - 5);
+    ctx.lineTo(cx + bw + 18, baseY + 7);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (arch === "dome" || arch === "torus") {
+    const gGrad = ctx.createRadialGradient(cx - 6, topY - 12, 3, cx, topY, bw);
+    gGrad.addColorStop(0, "#fde047"); gGrad.addColorStop(0.6, "#0284c7"); gGrad.addColorStop(1, "#0f172a");
+    ctx.fillStyle = gGrad;
+    ctx.beginPath();
+    ctx.arc(cx, topY + 2, bw * 0.88, Math.PI, 0);
+    ctx.fill();
+  } else if (arch === "burj" || arch === "spire" || arch === "twist") {
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.moveTo(cx, topY - 36);
+    ctx.lineTo(cx + bw * 0.45, topY);
+    ctx.lineTo(cx, topY + bd * 0.5);
+    ctx.lineTo(cx - bw * 0.45, topY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, topY - 36); ctx.lineTo(cx, topY - 58); ctx.stroke();
+    if (Math.sin(animTick * 5) > 0) {
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath(); ctx.arc(cx, topY - 59, 3, 0, Math.PI * 2); ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.moveTo(cx, topY - bd); ctx.lineTo(cx + bw, topY); ctx.lineTo(cx, topY + bd); ctx.lineTo(cx - bw, topY);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Qurilish lesalari, minora kran va uchqunlar
+  if (isUnderConst) {
+    ctx.strokeStyle = "rgba(251, 146, 60, 0.85)";
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 3]);
+    ctx.strokeRect(cx - bw - 4, topY - 6, bw * 2 + 8, h + bd + 6);
+    ctx.setLineDash([]);
+
+    const kx = cx + bw + 14;
+    const kTop = topY - 34;
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(kx, kTop, 5, (baseY - kTop) + 4);
+    ctx.fillRect(kx - bw - 26, kTop + 4, bw + 42, 4);
+    const hookY = kTop + 14 + Math.sin(animTick * 2.2) * 8;
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(kx - bw - 8, kTop + 8); ctx.lineTo(kx - bw - 8, hookY); ctx.stroke();
+    ctx.fillStyle = "#cbd5e1"; ctx.fillRect(kx - bw - 15, hookY, 14, 7);
+
+    if (Math.sin(animTick * 9) > 0.2) {
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath(); ctx.arc(cx - 4, topY + 2, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// 3D Daraxt va Favvora
+function drawTree3D(ctx, x, y) {
+  ctx.fillStyle = "rgba(0,0,0,0.4)";
+  ctx.beginPath(); ctx.ellipse(x + 3, y + 3, 9, 4, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#78350f"; ctx.fillRect(x - 2, y - 8, 4, 9);
+  const g = ctx.createRadialGradient(x - 3, y - 16, 2, x, y - 13, 12);
+  g.addColorStop(0, "#4ade80"); g.addColorStop(1, "#14532d");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y - 13, 10, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawFountain3D(ctx, x, y) {
+  ctx.fillStyle = "#0284c7"; ctx.strokeStyle = "#bae6fd"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(x, y, 22, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  const spH = 12 + Math.sin(animTick * 6) * 3;
+  ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - spH); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y - spH, 6, Math.PI, 0); ctx.stroke();
+}
+
+function drawEnvBackground(ctx, w, h) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.62);
+  if (state.isDay) {
+    sky.addColorStop(0, "#0369a1"); sky.addColorStop(0.55, "#38bdf8"); sky.addColorStop(1, "#bae6fd");
+  } else {
+    const topCols = ["#050914", "#140b06", "#041126", "#031b18", "#150726", "#1a1204"];
+    const midCols = ["#0f172a", "#291509", "#0c2d48", "#064e3b", "#3b0764", "#422006"];
+    sky.addColorStop(0, topCols[state.tier - 1] || "#050914");
+    sky.addColorStop(1, midCols[state.tier - 1] || "#0f172a");
+  }
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h * 0.62);
+
+  if (state.isDay) {
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(w - 48, 38, 18, 0, Math.PI * 2); ctx.fill();
+  } else {
+    for (let i = 0; i < 18; i++) {
+      ctx.fillStyle = i % 3 === 0 ? "#fde047" : "#ffffff";
+      ctx.globalAlpha = 0.4 + 0.5 * Math.sin(animTick * 2 + i);
+      ctx.fillRect((i * 53) % w, (i * 29) % (h * 0.42), 2, 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Ufqdagi megapolis silueti
+  const count = 8 + state.tier * 2;
+  const step = w / count;
+  for (let i = 0; i < count; i++) {
+    const bh = 36 + ((i * 37 + state.tier * 19) % (58 + state.tier * 12));
+    const bx = i * step;
+    const by = h * 0.56 - bh;
+    ctx.fillStyle = state.isDay ? "rgba(15, 23, 42, 0.35)" : "rgba(15, 23, 42, 0.85)";
+    ctx.fillRect(bx, by, step - 2, bh);
+    if (!state.isDay) {
+      ctx.fillStyle = state.tier >= 5 ? "#fde047" : "#38bdf8";
+      ctx.fillRect(bx + 4, by + 7, 3, 3);
+      ctx.fillRect(bx + 10, by + 15, 3, 3);
     }
   }
 
-  // 4-6 Kartada Waterfront Ko'rfaz & Oltin Arkalar
-  if (state.tier >= 4) {
-    ctx.fillStyle = "rgba(14, 165, 233, 0.25)";
-    ctx.fillRect(0, h * 0.56, w, 18);
-  }
+  // Ko'rfaz suvi
+  const waterGrad = ctx.createLinearGradient(0, h * 0.55, 0, h * 0.64);
+  waterGrad.addColorStop(0, "#0284c7"); waterGrad.addColorStop(1, "#082f49");
+  ctx.fillStyle = waterGrad;
+  ctx.fillRect(0, h * 0.55, w, h * 0.09);
+
+  // Yashil bog'lar va prospekt
+  const groundGrad = ctx.createLinearGradient(0, h * 0.63, 0, h);
+  groundGrad.addColorStop(0, "#064e3b");
+  groundGrad.addColorStop(0.28, "#0f172a");
+  groundGrad.addColorStop(1, "#020617");
+  ctx.fillStyle = groundGrad;
+  ctx.fillRect(0, h * 0.63, w, h * 0.37);
+
   if (state.tier === 6) {
-    ctx.strokeStyle = "rgba(250, 204, 21, 0.5)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(w * 0.5, h * 0.62, 115, Math.PI, 0); ctx.stroke();
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.65)"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(w * 0.5, h * 0.65, 130, Math.PI, 0); ctx.stroke();
   }
 
-  // Qurilish maydoni & Yo'l
-  ctx.fillStyle = state.tier >= 2 ? "#1e293b" : "#1c1917";
-  ctx.fillRect(0, h * 0.62, w, h * 0.38);
-  ctx.strokeStyle = "#f5c451"; ctx.setLineDash([12, 10]); ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, h * 0.86); ctx.lineTo(w, h * 0.86); ctx.stroke();
+  ctx.fillStyle = "#1e293b";
+  ctx.fillRect(0, h * 0.83, w, h * 0.14);
+  ctx.strokeStyle = "#f5c451"; ctx.setLineDash([14, 10]); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, h * 0.90); ctx.lineTo(w, h * 0.90); ctx.stroke();
   ctx.setLineDash([]);
 
-  // Harakatlanuvchi mashina
-  const carX = ((animTick * 45) % (w + 60)) - 30;
+  drawTree3D(ctx, 22, h * 0.81);
+  drawTree3D(ctx, w - 24, h * 0.81);
+  if (state.tier >= 3) drawFountain3D(ctx, 64, h * 0.79);
+
+  // Harakatlanuvchi mashinalar
+  const car1X = ((animTick * 55) % (w + 80)) - 40;
   ctx.fillStyle = state.tier >= 5 ? "#fde047" : "#ef4444";
-  ctx.fillRect(carX, h * 0.82, 26, 9);
-  ctx.fillStyle = "#fef08a"; ctx.fillRect(carX + 24, h * 0.84, 8, 4);
+  ctx.beginPath(); ctx.roundRect(car1X, h * 0.85, 28, 9, 3); ctx.fill();
+  ctx.fillStyle = "#fef08a"; ctx.fillRect(car1X + 26, h * 0.87, 10, 4);
+
+  const car2X = w - (((animTick * 42) % (w + 80)) - 40);
+  ctx.fillStyle = "#38bdf8";
+  ctx.beginPath(); ctx.roundRect(car2X, h * 0.91, 26, 8, 3); ctx.fill();
 }
 
+// 4 PARRAKLI HAJMLI 7D KVADROKOPTER DRON
 function drawDrone7D(ctx, w) {
-  const dx = w * 0.5 + Math.sin(animTick * 0.9) * (w * 0.32);
-  const dy = 48 + Math.cos(animTick * 1.4) * 10;
+  const dx = w * 0.5 + Math.sin(animTick * 0.85) * (w * 0.30);
+  const dy = 48 + Math.cos(animTick * 1.3) * 9;
   ctx.save(); ctx.translate(dx, dy);
-  // Lazer skaner nuri
-  const beam = ctx.createLinearGradient(0, 6, 0, 95);
-  beam.addColorStop(0, "rgba(250, 204, 21, 0.35)"); beam.addColorStop(1, "transparent");
+
+  const beam = ctx.createLinearGradient(0, 8, 0, 105);
+  beam.addColorStop(0, "rgba(250, 204, 21, 0.38)"); beam.addColorStop(1, "transparent");
   ctx.fillStyle = beam;
-  ctx.beginPath(); ctx.moveTo(-6, 6); ctx.lineTo(6, 6); ctx.lineTo(28, 95); ctx.lineTo(-28, 95); ctx.fill();
-  // 4 ta qo'l va aylanuvchi parraklar
-  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(-22, -6); ctx.lineTo(22, 6); ctx.moveTo(-22, 6); ctx.lineTo(22, -6); ctx.stroke();
-  const propW = 12 * Math.abs(Math.cos(animTick * 12));
-  ctx.fillStyle = "#38bdf8";
-  [[-22, -6], [22, -6], [-22, 6], [22, 6]].forEach(([px, py]) => {
-    ctx.fillRect(px - propW / 2, py - 2, propW, 2.5);
+  ctx.beginPath(); ctx.moveTo(-7, 8); ctx.lineTo(7, 8); ctx.lineTo(34, 105); ctx.lineTo(-34, 105); ctx.fill();
+
+  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-26, -8); ctx.lineTo(26, 8); ctx.moveTo(-26, 8); ctx.lineTo(26, -8); ctx.stroke();
+
+  const propW = 16 * Math.abs(Math.cos(animTick * 14));
+  [[-26, -8, "#ef4444"], [26, -8, "#22c55e"], [-26, 8, "#38bdf8"], [26, 8, "#38bdf8"]].forEach(([px, py, col]) => {
+    ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
+    ctx.fillRect(px - propW / 2, py - 2.5, propW, 2.5);
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(px, py + 1, 2.2, 0, Math.PI * 2); ctx.fill();
   });
-  // Oltin korpus & yuk qutisi
-  ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#f5c451"; ctx.lineWidth = 1.5;
-  ctx.fillRect(-10, -5, 20, 10); ctx.strokeRect(-10, -5, 20, 10);
-  ctx.fillStyle = "#f5c451"; ctx.fillRect(-6, 6, 12, 8);
+
+  ctx.fillStyle = "#090d16"; ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.roundRect(-13, -6, 26, 12, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#f59e0b"; ctx.fillRect(-7, 7, 14, 9);
+  ctx.strokeStyle = "#fef08a"; ctx.strokeRect(-7, 7, 14, 9);
   ctx.restore();
 }
 
@@ -452,44 +685,16 @@ function drawDunyoCanvas() {
   const w = c.width, h = c.height;
   drawEnvBackground(ctx, w, h);
 
-  // Markazda faol qurilayotgan bino (Noldan qavatma-qavat ko'tariladi!)
   const proj = BUILDINGS.find(b => b.id === state.activeProjId) || BUILDINGS[0];
   const pct = Math.min(1, state.projFloorsDone / proj.floors);
-  const maxH = 125;
-  const curH = Math.max(22, maxH * pct);
-  const bx = w * 0.5 - 42, by = h * 0.76 - curH;
+  drawIsoBuilding7D(ctx, w * 0.48, h * 0.78, 44, 15, 118, proj.arch, true, pct);
 
-  // Bino korpusi
-  ctx.fillStyle = "#1e3a8a"; ctx.strokeStyle = "#60a5fa"; ctx.lineWidth = 2;
-  ctx.fillRect(bx, by, 84, curH); ctx.strokeRect(bx, by, 84, curH);
-  // Derazalar
-  for (let wy = by + 8; wy < h * 0.76 - 10; wy += 16) {
-    ctx.fillStyle = "#fde047";
-    ctx.fillRect(bx + 12, wy, 14, 9); ctx.fillRect(bx + 35, wy, 14, 9); ctx.fillRect(bx + 58, wy, 14, 9);
-  }
-  // Qizil-oq qurilish lesalari (scaffolding)
-  ctx.strokeStyle = "rgba(248, 113, 113, 0.85)"; ctx.lineWidth = 1.5;
-  ctx.strokeRect(bx - 5, by - 6, 94, curH + 6);
-
-  // Sariq minora kran
-  const kx = bx + 98;
-  ctx.fillStyle = "#f59e0b";
-  ctx.fillRect(kx, h * 0.76 - 155, 7, 155);
-  ctx.fillRect(kx - 75, h * 0.76 - 150, 95, 5);
-  const hookY = h * 0.76 - 145 + Math.sin(animTick * 2) * 14;
-  ctx.strokeStyle = "#e2e8f0"; ctx.beginPath(); ctx.moveTo(kx - 50, h * 0.76 - 145); ctx.lineTo(kx - 50, hookY); ctx.stroke();
-  ctx.fillStyle = "#94a3b8"; ctx.fillRect(kx - 60, hookY, 20, 10);
-
-  // Uchqunlar (Payvandlash)
-  if (Math.sin(animTick * 8) > 0.3) {
-    ctx.fillStyle = "#fef08a";
-    ctx.beginPath(); ctx.arc(bx + 42, by, 5, 0, Math.PI * 2); ctx.fill();
-  }
-
-  // Foiz shkalasi
-  ctx.fillStyle = "rgba(9,14,28,0.85)"; ctx.fillRect(bx - 8, by - 28, 100, 18);
+  const badgeY = Math.max(76, h * 0.78 - Math.max(24, 118 * pct) - 34);
+  ctx.fillStyle = "rgba(9, 14, 28, 0.9)";
+  ctx.beginPath(); ctx.roundRect(w * 0.48 - 54, badgeY, 108, 20, 8); ctx.fill();
+  ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1; ctx.stroke();
   ctx.fillStyle = "#fde047"; ctx.font = "bold 10px sans-serif";
-  ctx.fillText(`🏗️ ${Math.round(pct * 100)}% (${state.projFloorsDone}/${proj.floors})`, bx - 2, by - 16);
+  ctx.fillText(`🏗️ ${Math.round(pct * 100)}% (${state.projFloorsDone}/${proj.floors})`, w * 0.48 - 46, badgeY + 13);
 
   drawDrone7D(ctx, w);
 }
@@ -502,28 +707,18 @@ function drawShahrimCanvas() {
   const w = c.width, h = c.height;
   drawEnvBackground(ctx, w, h);
 
-  // Chap tomonda: 100% Bitgan binolar
   const doneList = BUILDINGS.filter(b => (state.bldLevels[b.id] || 0) >= 1);
-  doneList.slice(0, 4).forEach((b, idx) => {
-    const x = 18 + idx * 46;
-    const bh = 48 + idx * 16;
-    const y = h * 0.76 - bh;
-    ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 1.5;
-    ctx.fillRect(x, y, 36, bh); ctx.strokeRect(x, y, 36, bh);
-    ctx.fillStyle = "#fde047";
-    ctx.fillRect(x + 6, y + 8, 8, 8); ctx.fillRect(x + 20, y + 8, 8, 8);
-    ctx.fillStyle = "#4ade80"; ctx.font = "bold 8px sans-serif";
-    ctx.fillText("L" + state.bldLevels[b.id], x + 10, y - 4);
+  doneList.slice(0, 3).forEach((b, idx) => {
+    const cx = 56 + idx * 66;
+    const bh = 54 + idx * 22;
+    drawIsoBuilding7D(ctx, cx, h * 0.78, 24, 9, bh, b.arch, false, 1);
+    ctx.fillStyle = "#4ade80"; ctx.font = "bold 9px sans-serif";
+    ctx.fillText("L" + state.bldLevels[b.id], cx - 8, h * 0.78 - bh - 12);
   });
 
-  // O'ng tomonda: Kranli-lesali qurilayotgan loyiha
-  const rx = w - 95, ry = h * 0.76 - 78;
-  ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#f59e0b"; ctx.setLineDash([4, 3]);
-  ctx.fillRect(rx, ry, 58, 78); ctx.strokeRect(rx, ry, 58, 78); ctx.setLineDash([]);
-  ctx.fillStyle = "#f59e0b"; ctx.fillRect(rx + 64, h * 0.76 - 105, 5, 105);
-  ctx.fillRect(rx + 25, h * 0.76 - 102, 48, 4);
-  ctx.fillStyle = "#fde047"; ctx.font = "bold 9px sans-serif";
-  ctx.fillText("QURILMOQDA", rx + 2, ry - 6);
+  const proj = BUILDINGS.find(b => b.id === state.activeProjId) || BUILDINGS[0];
+  const pct = Math.max(0.35, state.projFloorsDone / proj.floors);
+  drawIsoBuilding7D(ctx, w - 68, h * 0.78, 28, 10, 86, proj.arch, true, pct);
 
   drawDrone7D(ctx, w);
 }
@@ -552,7 +747,6 @@ function buildActiveFloor(ev) {
       playTone(920, 0.25, "sine");
     }
   } else {
-    // Oddiy klik daromadi
     state.balance += clickVal;
     state.turnover += clickVal;
     state.totalClicks += 1;
